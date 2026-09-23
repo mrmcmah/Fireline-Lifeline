@@ -1,0 +1,4 @@
+(fp_lib_table
+	(version 7)
+	(lib (name "E22-900M22S") (type "KiCad") (uri "C:/Users/nicho/OneDrive/Documents/UMich/EECS473/Firefighter/hardware/libraries/footprints/E22-900M22S.pretty") (options "") (descr ""))
+)
