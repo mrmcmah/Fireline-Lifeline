@@ -11,12 +11,24 @@ setup.
 hardware/libraries/
   symbols/
     E22-900M22S.kicad_sym       <- Ebyte E22-900M22S LoRa module (from SnapMagic)
+    BA1AAPC.kicad_sym           <- MPD BA1AAPC AA battery contact set, through-hole (from Digikey CAD download)
+    1088.kicad_sym              <- Keystone 1088 AA battery holder, SMD (from Digikey CAD download)
+    USB4085-GF-A_REVB.kicad_sym <- GCT USB4085-GF-A USB-C receptacle (from Digikey/SnapMagic CAD download)
   footprints/
     E22-900M22S.pretty/
       E22-900M22S.kicad_mod
+    BA1AAPC.pretty/
+      BAT_BA1AAPC.kicad_mod
+    1088.pretty/
+      BAT_1088.kicad_mod
+    USB4085-GF-A_REVB.pretty/
+      GCT_USB4085-GF-A_REVB.kicad_mod
   3dmodels/
     E22-900M22S.step
     ANT-916-CW-HW-SMA.stp       <- Linx/TE whip antenna, mechanical only (from Mouser CAD download)
+    BA1AAPC.step
+    1088.step
+    USB4085-GF-A_REVB.step
 ```
 Each new part goes in the same pattern: one `.kicad_sym` per part (or grouped
 into a shared file later if you prefer), footprints inside a `.pretty` folder
@@ -37,6 +49,33 @@ symbol's Footprint field, or the footprint link won't resolve automatically).
 Specific Libraries tab -> add -> browse to
 `hardware/libraries/footprints/E22-900M22S.pretty`. Nickname it
 `E22-900M22S` as well, same reason.
+
+Same process for `BA1AAPC`: symbol at `hardware/libraries/symbols/BA1AAPC.kicad_sym`,
+footprint folder at `hardware/libraries/footprints/BA1AAPC.pretty`, nickname
+both `BA1AAPC`. This part is the MPD BA1AAPC PC-mount battery contact set for
+a single AA cell (two through-hole spring contacts, ref BT, pins "+"/"-"),
+used for the wearable node's battery connection if you're not using a
+pre-wired battery holder with pigtail leads instead.
+
+Same process for `1088`: symbol at `hardware/libraries/symbols/1088.kicad_sym`,
+footprint folder at `hardware/libraries/footprints/1088.pretty`, nickname
+both `1088`. This is the Keystone 1088, an SMD equivalent to BA1AAPC, a
+single-part AA cell holder with two SMD pads (ref BT, pins "P"/"N") instead
+of through-hole pins. Use this instead of BA1AAPC if the design calls for
+surface mount; both hold the actual AA cell mechanically (unlike bare SMD
+contact springs such as MPD's BK-57, which need the enclosure itself to
+retain the cell). This is the part currently in the BOM.
+
+Same process for `USB4085-GF-A_REVB`: symbol at
+`hardware/libraries/symbols/USB4085-GF-A_REVB.kicad_sym`, footprint folder at
+`hardware/libraries/footprints/USB4085-GF-A_REVB.pretty`, nickname both
+`USB4085-GF-A_REVB`. This is the GCT USB4085-GF-A USB-C receptacle already
+in the BOM (through-hole right-angle, USB2.0-only pinout). Confirmed 16 real
+signal pins (A1, A4-A9, A12, B1, B4-B9, B12) plus 4 shield pins (S1-S4), no
+SuperSpeed pairs, matching the earlier decision to treat this as equivalent
+to KiCad's built-in `Connector:USB_C_Receptacle_USB2.0` symbol; this custom
+symbol/footprint from the manufacturer's own CAD download is more accurate
+than that generic placeholder, so prefer this one on the schematic.
 
 KiCad stores these as relative paths using `${KIPRJMOD}` (a built-in
 variable meaning "this project's folder"), so as long as `libraries/` stays
