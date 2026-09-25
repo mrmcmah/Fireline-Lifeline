@@ -1,1 +1,57 @@
-test
+## Simon Habard: Civil Protection spokesperson (France)
+Is real-time localization of firefighters valuable?
+Real-time localization is valuable, to localize a firefighter that can be calling for help
+Historic localization can be used to understand the evolution of the fire. However, when depicting the history of localization, it is difficult to see the current localization. Therefore, these two use cases should be displayed in different windows.
+What should the system do?
+The system shall be compact, and if possible concentrate all features needed.
+The system shall allow for a manipulation with firefighters gloves
+The system shall be simple to use and implement
+The system can be rechargeable, as long as it is easy to recharge (if complicated, personnel may forget to recharge it)
+The system should be extremely reliable.
+In what conditions will the system operate?
+The system can be placed inside the firefighters vest. Indeed, France is developing phones that can be kept by the firefighters inside their vest. It means it is possible to make it safe, and there exists a battery that can withstand the temperature inside the vest.
+	The system may be placed under the vest
+In France the organisation is that a group chief manages about 20/25 firefighters. He is usually within 1km of its personnel, so the communication needs to be done at least up to 1km away.
+	Communication within a range of 1/2km is sufficient
+In France, firefighters move but not significantly, so it may be hard to know when to trigger the no-motion beacon.
+Firefighters are engaged for up to 24 continuous hours. 
+Battery should withstand 24h of opération.
+What does already exist?
+Vehicles are already geolocalised 
+Some devices already exist for X,Y,Z localization in a confined environment. I may have a discussion with the person that worked on it.
+They plan to distribute phones to the firefighters. Phones that would enable geolocalisation and other features.
+Phones are therefore a real competitor, we will have to find a way to justify our device. Phones rely on mobile service, which may not be available in the forests, at least in the USA.
+
+Conclusion
+
+There is a need for geolocalisation of firefighters. The requirements for such a system seems to be realisable. A particular importance needs to be put in the reliability of the data and how it is displayed. The technology gap is already filling, thus we need to act quickly, and show that our device has better performance than other technologies such as phones. Finally it would be a huge plus if our system could be modular: embed new features, concentrate all features needed, and be integrated with existing technologies.
+
+
+
+Christian Fraudet: (France)
+If we keep it under $200, it would be a good selling point, we could even push toward $400 by saying that only one tracker is needed per pair of firefighters (in France, firefighters always stay with their pair)
+What does already exist?
+Sysnav
+Track
+Wearin
+RRF (Réseau Radio du Futur) 4G/5G network for communications in france
+What should the system do?
+The system shall be ergonomic
+The system shall be lightweight, and unbothering for the user, otherwise they won’t use it
+The system shall transmit the SOS call from the firefighter to the base station
+The system shall transmit the location
+The system shall transmit an alarm if a retreat is called
+No need to focus on humidity/temperature in the first place. It is not necessary for protection, and can be confusing, make the system more complex
+Transmit user’s telemetry ?
+
+
+In what conditions will the system operate?
+Temperature conditions can be hot, but not for a long time. 
+15 min max at 90°C (194°F) (This is the operational temperature/duration)
+15 min max at 76°C (169°F) (This is the training temperature.duration, and firefighters are already suffering)
+60 min max at 60°C (140°F)
+Firefighters equipments are made for 90°C (194°F)  max
+How to attach our system?
+On the Helmet
+On a attaching vest over their vest
+In a pocket inside their vest (should be flat)
