@@ -14,6 +14,7 @@ hardware/libraries/
     BA1AAPC.kicad_sym           <- MPD BA1AAPC AA battery contact set, through-hole (from Digikey CAD download)
     1088.kicad_sym              <- Keystone 1088 AA battery holder, SMD (from Digikey CAD download)
     USB4085-GF-A_REVB.kicad_sym <- GCT USB4085-GF-A USB-C receptacle (from Digikey/SnapMagic CAD download)
+    BQ25071QWDQCRQ1.kicad_sym   <- TI BQ25071QWDQCRQ1 linear battery charger (from SnapMagic CAD download)
   footprints/
     E22-900M22S.pretty/
       E22-900M22S.kicad_mod
@@ -23,12 +24,15 @@ hardware/libraries/
       BAT_1088.kicad_mod
     USB4085-GF-A_REVB.pretty/
       GCT_USB4085-GF-A_REVB.kicad_mod
+    BQ25071QWDQCRQ1.pretty/
+      SON50P200X300X80-11N.kicad_mod
   3dmodels/
     E22-900M22S.step
     ANT-916-CW-HW-SMA.stp       <- Linx/TE whip antenna, mechanical only (from Mouser CAD download)
     BA1AAPC.step
     1088.step
     USB4085-GF-A_REVB.step
+    BQ25071QWDQCRQ1.step
 ```
 Each new part goes in the same pattern: one `.kicad_sym` per part (or grouped
 into a shared file later if you prefer), footprints inside a `.pretty` folder
@@ -76,6 +80,27 @@ SuperSpeed pairs, matching the earlier decision to treat this as equivalent
 to KiCad's built-in `Connector:USB_C_Receptacle_USB2.0` symbol; this custom
 symbol/footprint from the manufacturer's own CAD download is more accurate
 than that generic placeholder, so prefer this one on the schematic.
+
+Same process for `BQ25071QWDQCRQ1`: symbol at
+`hardware/libraries/symbols/BQ25071QWDQCRQ1.kicad_sym`, footprint folder at
+`hardware/libraries/footprints/BQ25071QWDQCRQ1.pretty`, nickname both
+`BQ25071QWDQCRQ1`. This is the TI BQ25071QWDQCRQ1, a linear Li-ion/LiPo
+battery charger in a VSON/SON-11 package (ref IC, pins IN/ISET/GND/LDO/TS on
+one side, OUT/GND/~{CHG}/EN/BAT on the other, plus an EPAD thermal pad).
+
+**Heads up — this may not match the part in the BOM.** The BOM's charger row
+currently specifies **BQ25171QWDRCRQ1** (the BQ25171-Q1, TI's *automotive-grade*
+part, chosen earlier in this project specifically to replace an original
+BQ25071 selection). What you just downloaded, **BQ25071QWDQCRQ1**, is the
+plain (non-automotive) **BQ25071-Q1** — a different, older part number, not
+just a revision of the same one. Both are single-cell linear chargers with
+similar pinouts, but they're not drop-in identical (different qualification
+grade, and TI's site lists them as separate products with their own
+datasheets/electrical specs). This library entry has been added as-is since
+that's what you downloaded, but before using it on the schematic, confirm
+whether you meant to go back to the plain BQ25071 (and want the BOM updated
+to match), or actually wanted the BQ25171-Q1 that's currently in the BOM, in
+which case download that part's CAD files instead.
 
 KiCad stores these as relative paths using `${KIPRJMOD}` (a built-in
 variable meaning "this project's folder"), so as long as `libraries/` stays
