@@ -10,7 +10,7 @@ hardware.
 Personnel node (GPS + BME280 temp, BLE radio)  ◀── mesh peers ──▶  Personnel node
         │  LoRa mesh (multi-hop)
         ▼
-Gateway node — on the vehicle, wired to the bridge machine
+Base node — MeshStick (USB LoRa radio) driven by meshtasticd on the bridge machine
         │
         ▼
 CoT bridge — translates mesh telemetry into TAK's data format,
@@ -32,10 +32,16 @@ together.
 
 ## Software components
 
-- **Meshtastic** — the firmware running on every node (personnel and gateway).
+- **Meshtastic** — the firmware running on every node (personnel and base).
   Open source, handles the LoRa mesh itself, GPS reporting, environmental
   telemetry (temperature via a BME280 or similar), and BLE pairing for
   phone-side visualization. No custom firmware needed to start.
+- **MeshStick (base node)** — an off-the-shelf Elecrow USB LoRa radio
+  (CH341 USB-to-SPI + SX1262) that plugs into the bridge machine. It has no
+  processor of its own: **meshtasticd**, Meshtastic running natively on
+  Linux, drives it and makes the host a full mesh node. The CoT bridge
+  connects to meshtasticd's local TCP API, so we don't design or build a
+  custom base-station board.
 - **CoT (Cursor on Target)** — the XML message format TAK-family software
   (FreeTAKServer, ATAK, WinTAK) uses to represent a position/entity on the
   map. This is the common language everything downstream speaks.
@@ -64,8 +70,9 @@ together.
    hardware is involved, this can be validated by sending a hand-crafted CoT
    event straight to FTS and watching it appear as a marker — proves the
    server and UI are wired correctly.
-3. **Connect one gateway node** to the machine running FTS and confirm it's
-   recognized, then build/run the CoT bridge so live mesh telemetry starts
+3. **Plug in the MeshStick and start meshtasticd** on the machine running
+   FTS, put it on the same channel as the personnel nodes, and confirm it
+   hears the mesh, then build/run the CoT bridge so live mesh telemetry starts
    flowing into FTS and showing up on the Webmap.
 4. **(Stretch) Connect a real ATAK client** to the same FTS instance — either
    by importing a server-generated connection profile, or by manually adding
@@ -74,10 +81,12 @@ together.
 
 ## Resilience & Failure Modes
 
-The vehicle-mounted gateway (LoRa radio + WiFi/cell/satcomm backhaul) is the
-one expensive, non-redundant piece of hardware in this system. Personnel nodes
-are cheap and plentiful. Everything below is designed around that asymmetry —
-we don't buy a second gateway, we make the one gateway's failure survivable.
+The vehicle-mounted gateway (MeshStick + bridge machine + WiFi/cell/satcomm
+backhaul) is the one non-redundant piece of the system. The MeshStick itself
+is cheap and off-the-shelf; the bridge host and backhaul radio are the
+expensive parts. Personnel nodes are cheap and plentiful. Everything below is
+designed around that asymmetry — we don't build a second gateway, we make the
+one gateway's failure survivable.
 
 Three independent tiers, each covering a different failure:
 
@@ -98,12 +107,14 @@ but nothing reaches the gateway until it's back in range or power-cycled, so
 FTS stops receiving updates for that window.
 
 - **Meshtastic's Store & Forward module**, enabled on a well-positioned node
-  (or the gateway itself, storage permitting), buffers mesh traffic and
+  (or the MeshStick itself, storage permitting), buffers mesh traffic and
   replays missed history once the gateway reconnects — a temporary dropout
   becomes a delayed catch-up instead of a permanent gap.
 - **We don't duplicate the gateway.** It's the one piece of hardware we've
   decided not to make redundant. Recovery here is "wait for it to reconnect,"
-  not "fail over to a second unit."
+  not "fail over to a second unit." The one exception is a dead MeshStick:
+  since it's a cheap USB stick, carrying a pre-configured spare in the
+  vehicle turns a radio fault into a plug-swap.
 - **Staging discipline (operational, not software):** the vehicle needs to
   stay within mesh hop range of personnel. A fully partitioned gateway is a
   total outage no software fixes — this is a procedure for whoever positions
@@ -135,7 +146,7 @@ whether a remote WFTAK server or command post sees a live copy.
 
 ### Failure: total loss of the gateway or local FTS (worst case)
 
-If the base station itself is gone — dead radio, dead bridge, dead FTS host —
+If the base station itself is gone — dead MeshStick, dead bridge, dead FTS host —
 Tiers 1 and 2 both go dark. Personnel still need to know where their team is.
 
 - Every personnel node already carries a **BLE radio**, built into the
@@ -160,3 +171,5 @@ Tiers 1 and 2 both go dark. Personnel still need to know where their team is.
 - [FreeTAKServer Installation docs](https://freetakteam.github.io/FreeTAKServer-User-Docs/Installation/mechanism/Manual/Installation/)
 - [Connecting ATAK/WinTAK/iTAK clients](https://freetakteam-freetakserver.mintlify.app/guides/connecting-clients)
 - [Meshtastic](https://meshtastic.org/)
+- [Meshtastic Python CLI](https://meshtastic.org/docs/software/python/cli/)
+- [meshtasticd: MeshStick](https://meshtastic.org/docs/meshtasticd/hardware/radios/usb/meshstick/)
