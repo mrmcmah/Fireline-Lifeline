@@ -661,13 +661,41 @@
         "uuid": "92d0ab08-6e72-49a1-a8f3-636b46addeb8"
       }
     ],
-    "used_designators": "U1-2,J1-2,IC1,R1-2,BT1-2,AE1,#PWR1-10,SW1",
+    "used_designators": "U1-2,J1-5,IC1,#FLG1,R1-7,BT1-2,AE1,#PWR1-22,SW1,C1-5",
     "variants": []
   },
   "sheets": [
     [
       "92d0ab08-6e72-49a1-a8f3-636b46addeb8",
       "Root"
+    ],
+    [
+      "c91406e5-120f-48a8-b97a-0986d3c6f3a9",
+      "Processor"
+    ],
+    [
+      "f2fd4656-e8fc-41f0-9605-6dc7f9afada3",
+      "PowerSupply"
+    ],
+    [
+      "39148910-cb20-42cc-9555-d75f446c4c95",
+      "LoRa"
+    ],
+    [
+      "df261bc8-316f-4bf3-ac32-e842355480ae",
+      "GPS"
+    ],
+    [
+      "389797a8-d983-4587-a210-a856fe3f04b4",
+      "Sensors"
+    ],
+    [
+      "22d97297-0573-4344-aed4-0f7bfe74db5c",
+      "Indicators"
+    ],
+    [
+      "258d1c87-52eb-4db1-a08b-034d459ad8b6",
+      "USB"
     ]
   ],
   "text_variables": {},
