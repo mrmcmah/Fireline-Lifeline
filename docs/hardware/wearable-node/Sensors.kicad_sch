@@ -5,7 +5,7 @@
 	(uuid "59dbca3d-0139-4a49-af50-169fa46d275e")
 	(paper "A4")
 	(lib_symbols
-		(symbol "Connector:Conn_01x05_Pin"
+		(symbol "Connector:Conn_01x04_Pin"
 			(pin_names
 				(offset 1.016)
 				(hide yes)
@@ -16,7 +16,7 @@
 			(in_pos_files yes)
 			(duplicate_pin_numbers_are_jumpers no)
 			(property "Reference" "J"
-				(at 0 7.62 0)
+				(at 0 5.08 0)
 				(show_name no)
 				(do_not_autoplace no)
 				(effects
@@ -25,7 +25,7 @@
 					)
 				)
 			)
-			(property "Value" "Conn_01x05_Pin"
+			(property "Value" "Conn_01x04_Pin"
 				(at 0 -7.62 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -57,7 +57,7 @@
 					)
 				)
 			)
-			(property "Description" "Generic connector, single row, 01x05, script generated"
+			(property "Description" "Generic connector, single row, 01x04, script generated"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -100,18 +100,7 @@
 					)
 				)
 			)
-			(symbol "Conn_01x05_Pin_1_1"
-				(rectangle
-					(start 0.8636 5.207)
-					(end 0 4.953)
-					(stroke
-						(width 0.1524)
-						(type default)
-					)
-					(fill
-						(type outline)
-					)
-				)
+			(symbol "Conn_01x04_Pin_1_1"
 				(rectangle
 					(start 0.8636 2.667)
 					(end 0 2.413)
@@ -154,18 +143,6 @@
 					)
 					(fill
 						(type outline)
-					)
-				)
-				(polyline
-					(pts
-						(xy 1.27 5.08) (xy 0.8636 5.08)
-					)
-					(stroke
-						(width 0.1524)
-						(type default)
-					)
-					(fill
-						(type none)
 					)
 				)
 				(polyline
@@ -217,7 +194,7 @@
 					)
 				)
 				(pin passive line
-					(at 5.08 5.08 180)
+					(at 5.08 2.54 180)
 					(length 3.81)
 					(name "Pin_1"
 						(effects
@@ -235,7 +212,7 @@
 					)
 				)
 				(pin passive line
-					(at 5.08 2.54 180)
+					(at 5.08 0 180)
 					(length 3.81)
 					(name "Pin_2"
 						(effects
@@ -253,7 +230,7 @@
 					)
 				)
 				(pin passive line
-					(at 5.08 0 180)
+					(at 5.08 -2.54 180)
 					(length 3.81)
 					(name "Pin_3"
 						(effects
@@ -271,7 +248,7 @@
 					)
 				)
 				(pin passive line
-					(at 5.08 -2.54 180)
+					(at 5.08 -5.08 180)
 					(length 3.81)
 					(name "Pin_4"
 						(effects
@@ -281,24 +258,6 @@
 						)
 					)
 					(number "4"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at 5.08 -5.08 180)
-					(length 3.81)
-					(name "Pin_5"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "5"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -564,6 +523,17 @@
 			(embedded_fonts no)
 		)
 	)
+	(text "Connect to SHT45 breakout 5-pin header (I2C):\nVIN -> 3V3\n3V -> X : 3.3 V regulator output from the breakout. Not needed, the board is powered through VIN\nGND -> GND\nSCL -> I2C_SCL\nSDA -> I2C_SDA\nI2C address 0x44. The breakout has its own 10k pull-ups on SCL and SDA"
+		(exclude_from_sim no)
+		(at 50.8 84.328 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "22f52d20-424b-49e4-a19c-fc080851a401")
+	)
 	(text_box "SHT45: Temp & Humidity Sensor (I2C)"
 		(exclude_from_sim no)
 		(at 50.8 48.26 0)
@@ -584,53 +554,77 @@
 		)
 		(uuid "db84022b-bb43-48a9-94d4-e5b3953a1a64")
 	)
-	(no_connect
-		(at 66.04 63.5)
-		(uuid "15431289-fb45-4c0b-9cb6-dee3fe890423")
-	)
 	(wire
 		(pts
-			(xy 66.04 60.96) (xy 76.2 60.96)
+			(xy 69.85 63.5) (xy 83.82 63.5)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "5445dfab-81cc-494c-a064-2e1a268c44e2")
+		(uuid "613da462-031f-4ff1-9e8d-9d500d27b996")
 	)
 	(wire
 		(pts
-			(xy 66.04 66.04) (xy 82.55 66.04)
+			(xy 69.85 60.96) (xy 78.74 60.96)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "7f4f3e0f-4d88-48e8-b2dd-4838af2b49ef")
+		(uuid "8ae5641e-086c-40b4-89bf-ae85e7ab7c31")
 	)
-	(label "I2C_SDA"
-		(at 66.04 71.12 0)
+	(global_label "I2C_SDA"
+		(shape bidirectional)
+		(at 69.85 68.58 0)
+		(fields_autoplaced yes)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
-			(justify left bottom)
+			(justify left)
 		)
-		(uuid "1c3a995a-693a-4d4a-82ae-1f897b90a7da")
+		(uuid "034ef6c9-99ae-42db-a355-54e4c2f2e5ba")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 81.5665 68.58 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
 	)
-	(label "I2C_SCL"
-		(at 66.04 68.58 0)
+	(global_label "I2C_SCL"
+		(shape input)
+		(at 69.85 66.04 0)
+		(fields_autoplaced yes)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
-			(justify left bottom)
+			(justify left)
 		)
-		(uuid "cc22839c-bffb-4b87-a44d-0811775f55d7")
+		(uuid "2dfaefe0-2378-4090-9671-f2a953c6a8df")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 80.3947 66.04 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
 	)
 	(symbol
 		(lib_id "power:+3V3")
-		(at 76.2 60.96 0)
+		(at 78.74 60.96 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -638,10 +632,9 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "4b0c2757-e58d-4bcd-a951-a7f2846c800b")
-		(property "Reference" "#PWR016"
-			(at 76.2 64.77 0)
+		(uuid "2c0eef95-f999-4daf-bf05-f1ec09cdf14d")
+		(property "Reference" "#PWR019"
+			(at 78.74 64.77 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -652,7 +645,7 @@
 			)
 		)
 		(property "Value" "+3V3"
-			(at 76.2 55.88 0)
+			(at 78.74 56.896 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -662,7 +655,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 76.2 60.96 0)
+			(at 78.74 60.96 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -673,7 +666,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 76.2 60.96 0)
+			(at 78.74 60.96 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -684,7 +677,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"+3V3\""
-			(at 76.2 60.96 0)
+			(at 78.74 60.96 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -695,101 +688,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "f88a260c-2cc3-4f7b-8b2e-817e1203f9af")
+			(uuid "2936a29b-88fa-469c-a115-5b3092cffe6b")
 		)
 		(instances
 			(project "wearable-node"
 				(path "/92d0ab08-6e72-49a1-a8f3-636b46addeb8/389797a8-d983-4587-a210-a856fe3f04b4"
-					(reference "#PWR016")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Connector:Conn_01x05_Pin")
-		(at 60.96 66.04 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "9073e1dc-3d62-4213-8eab-0a5a7f787f34")
-		(property "Reference" "J2"
-			(at 61.595 55.88 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "Conn_01x05_Pin"
-			(at 61.595 58.42 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "Connector_PinHeader_1.00mm:PinHeader_1x05_P1.00mm_Vertical"
-			(at 60.96 66.04 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 60.96 66.04 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Generic connector, single row, 01x05, script generated"
-			(at 60.96 66.04 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "9d9d0df4-3184-4634-9509-1e1cbc831d7f")
-		)
-		(pin "3"
-			(uuid "3da14d0e-39b3-4534-a4cf-918cb990ae3c")
-		)
-		(pin "4"
-			(uuid "fdd6c383-709b-4ff9-a61f-1b45d905e8aa")
-		)
-		(pin "5"
-			(uuid "05b79fcf-aa43-4488-8d49-6f64ee8c550c")
-		)
-		(pin "2"
-			(uuid "a43b56e9-d9c4-4c57-a669-b9cb86f48a09")
-		)
-		(instances
-			(project "wearable-node"
-				(path "/92d0ab08-6e72-49a1-a8f3-636b46addeb8/389797a8-d983-4587-a210-a856fe3f04b4"
-					(reference "J2")
+					(reference "#PWR019")
 					(unit 1)
 				)
 			)
@@ -797,7 +701,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 82.55 66.04 0)
+		(at 83.82 63.5 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -805,10 +709,9 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "a9246b1e-f038-476a-8881-edd083c96097")
-		(property "Reference" "#PWR015"
-			(at 82.55 72.39 0)
+		(uuid "6bfd7e25-be6a-44be-8350-be81b1858d3c")
+		(property "Reference" "#PWR038"
+			(at 83.82 69.85 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -819,7 +722,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 82.55 71.12 0)
+			(at 83.82 67.564 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -829,7 +732,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 82.55 66.04 0)
+			(at 83.82 63.5 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -840,7 +743,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 82.55 66.04 0)
+			(at 83.82 63.5 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -851,7 +754,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 82.55 66.04 0)
+			(at 83.82 63.5 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -862,12 +765,98 @@
 			)
 		)
 		(pin "1"
-			(uuid "cc584a66-99d5-438a-a28d-06ddaec6c42c")
+			(uuid "623468df-544b-4d51-a520-8ec332957273")
 		)
 		(instances
 			(project "wearable-node"
 				(path "/92d0ab08-6e72-49a1-a8f3-636b46addeb8/389797a8-d983-4587-a210-a856fe3f04b4"
-					(reference "#PWR015")
+					(reference "#PWR038")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Connector:Conn_01x04_Pin")
+		(at 64.77 63.5 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "b6471130-93de-47fc-acd9-014af91b8ebd")
+		(property "Reference" "J3"
+			(at 65.405 55.88 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "Conn_01x04_Pin"
+			(at 65.405 58.42 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Connector_PinHeader_2.54mm:PinHeader_1x04_P2.54mm_Vertical"
+			(at 64.77 63.5 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 64.77 63.5 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Generic connector, single row, 01x04, script generated"
+			(at 64.77 63.5 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "3"
+			(uuid "763edbc1-85d5-4adc-85a7-4f342523f7a8")
+		)
+		(pin "4"
+			(uuid "66d77f11-4276-413f-b460-de5ef42b7118")
+		)
+		(pin "1"
+			(uuid "f2d0dedb-65a6-400c-8433-3abe2d79ff34")
+		)
+		(pin "2"
+			(uuid "eb037a67-f387-4932-94f6-ed562d324795")
+		)
+		(instances
+			(project "wearable-node"
+				(path "/92d0ab08-6e72-49a1-a8f3-636b46addeb8/389797a8-d983-4587-a210-a856fe3f04b4"
+					(reference "J3")
 					(unit 1)
 				)
 			)
