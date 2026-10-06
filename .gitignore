@@ -15,3 +15,9 @@ fp-info-cache
 .DS_Store
 Thumbs.db
 desktop.ini
+
+# Python virtual environments
+.venv/
+
+# Downloaded Meshtastic firmware (docs/devboard_bootstrap.sh)
+.firmware/
