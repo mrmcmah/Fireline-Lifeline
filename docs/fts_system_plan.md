@@ -22,7 +22,7 @@ now (Section 9).
 | CoT bridge | Converts Meshtastic position and telemetry packets into CoT events and sends them to FTS | **We build this** (Python, `base_station/bridge/`) |
 | FreeTAKServer | Local TAK server and the on-scene source of truth | FreeTAKTeam, open source |
 | FTS UI | Admin dashboard for users, data packages and server health | Installed with FTS |
-| Webmap | Browser map of live CoT events | Installed by ZeroTouch |
+| Webmap | Browser map of live CoT events (`http://<ip>:1880/tak-map`) | Node-RED flow installed by ZeroTouch |
 
 ## 2. Bridge host hardware
 
@@ -90,8 +90,12 @@ MeshStick inside the vehicle and run coax to an antenna on the roof.**
 
 ### Option A: ZeroTouch installer (recommended)
 
-Installs FTS, the FTS UI, the Webmap, Node-RED, a video server and a Mumble
-voice server, and sets them all up as systemd services.
+Installs FTS, the FTS UI, Node-RED, a video server and a Mumble voice server,
+and sets them all up as systemd services. The Webmap is not a separate
+service: it is a Node-RED flow
+([FreeTAKHub-Webmap](https://github.com/FreeTAKTeam/FreeTAKHub-Webmap)) that
+the installer imports into Node-RED. Besides apt and pip, the install pulls
+from GitHub and npm, so it needs internet access.
 
 ```bash
 sudo apt update && sudo apt upgrade -y
@@ -102,6 +106,34 @@ wget -qO - bit.ly/freetakhub2 | sudo bash -s -- --ip-addr <BRIDGE_HOST_LAN_IP>
 
 The same script without the short link:
 `https://raw.githubusercontent.com/FreeTAKTeam/FreeTAKHub-Installation/main/scripts/easy_install.sh`
+
+Always pass `--ip-addr`. Without it, the installer looks up the host's
+*public* IP from `ifconfig.me` and configures FTS and Node-RED with that.
+
+Then disable the extras we don't use (Section 9):
+
+```bash
+sudo systemctl disable --now mumble-server.service rtsp-simple-server.service
+```
+
+#### Check the Webmap's FTS address
+
+The Webmap flow ships with two config nodes that both set its FTS address: one
+points at `127.0.0.1`, the other at a public FreeTAK server (`204.48.30.216`).
+Whichever runs last wins. After install, open the Node-RED editor
+(`http://<ip>:1880`), find the **FTH Global Config** nodes, and make sure
+`FTH_FTS_URL` is `127.0.0.1` in both. Set `FTH_FTS_API_Auth` to a real FTS API
+token instead of the placeholder `token`. Deploy, then confirm markers appear
+(Section 5).
+
+#### Offline map tiles
+
+The Webmap's base layers (Esri, OpenStreetMap, OpenTopoMap) are all online
+tile servers. **Without internet, markers draw on a blank background.** Before
+deployment, download tiles for the operating area (for example as an MBTiles
+file covering Michigan at the zoom levels crews need), store them on the host,
+and point the Webmap's worldmap node at the local tiles. Which tile source and
+how much coverage to take are still open (Section 9).
 
 ### Option B: Manual pip install (FTS + UI only)
 
@@ -149,13 +181,13 @@ three have to be updated.
 
 | Port | Service | Who connects |
 |---|---|---|
-| 8087/tcp | CoT, plaintext | CoT bridge, ATAK (test/dev) |
+| 8087/tcp | CoT, plaintext | CoT bridge, Webmap, ATAK (test/dev) |
 | 8089/tcp | CoT, SSL | ATAK (normal use) |
 | 8080/tcp | Data packages, plaintext | ATAK |
 | 8443/tcp | Data packages, SSL | ATAK |
 | 19023/tcp | REST API + websocket | FTS UI, Webmap |
 | 5000/tcp | FTS UI (`http://<ip>:5000/index`) | Browser |
-| 1880/tcp | Node-RED (ZeroTouch only) | Browser |
+| 1880/tcp | Node-RED editor and Webmap (`/tak-map`), ZeroTouch only | Browser |
 | 4403/tcp | meshtasticd client API | CoT bridge, Meshtastic CLI (localhost only) |
 
 Open these ports to the vehicle LAN only, never to any internet-facing
@@ -179,7 +211,9 @@ Each step proves one link in the pipeline before the next one is added.
 2. **The UI is reachable.** Open `http://<ip>:5000/index` from another device
    on the vehicle LAN and log in.
 3. **FTS accepts CoT.** Without any radio hardware, send a hand-written CoT
-   event and check that the marker appears on the Webmap:
+   event and check that the marker appears on the Webmap
+   (`http://<ip>:1880/tak-map`). If it doesn't, recheck the Webmap's FTS
+   address (Section 3):
    ```bash
    cat <<'EOF' | nc -q 1 <ip> 8087
    <event version="2.0" uid="test-node-01" type="a-f-G-U-C" how="m-g"
@@ -233,7 +267,9 @@ Each step proves one link in the pipeline before the next one is added.
   over TCP, so USB renumbering doesn't affect it.
 - **Health check before going in:** all five services show `active (running)`,
   the Webmap shows every crew node, and the bridge heartbeat marker is
-  current.
+  current. Check the heartbeat in ATAK if one is connected. The Webmap ignores
+  CoT `stale` times and only drops a marker after a fixed timer (Section 7),
+  so a marker still on the Webmap doesn't prove the bridge is alive.
 - **Logs:** `journalctl -u fts -u meshtasticd -u cot-bridge -f` and `/opt/fts/Logs`.
 - **Clean shutdown:** shut the laptop down normally at the end of an incident.
   Don't let the battery run flat while it's running, because a hard power cut
@@ -260,6 +296,19 @@ Meshtastic client library is Python. It needs to do the following:
   marker shows that the bridge is down.
 - Read its configuration (FTS host/port, meshtasticd host, heartbeat interval)
   from a config file, not hard-coded values.
+- **Give every node a unique callsign.** The Webmap uses the callsign as each
+  marker's unique key, so two nodes with the same name overwrite each other.
+  If two Meshtastic names collide, add a suffix such as the last four hex
+  digits of the node ID.
+- **Skip positions without a GPS fix.** Don't send an event for a node that
+  reports 0,0 or has no position. The Webmap scatters 0,0 points around Null
+  Island in the Gulf of Guinea instead of hiding them.
+- Always include `<point>` and a `<detail>` with `<contact callsign=…>`. The
+  Webmap drops events that are missing either one.
+
+Note that the Webmap does not honor CoT `stale` times. It removes a marker on
+its own fixed timer (600 s or 3600 s, depending on the flow version), so
+"stale marker means silent node" holds in ATAK but not on the Webmap.
 
 Deferred with the remote relay: a persistent local queue that holds events
 until a remote WFTAK confirms receipt (see
@@ -273,6 +322,9 @@ until a remote WFTAK confirms receipt (see
 | Hand-written CoT doesn't appear | `stale` time is in the past, or the event was sent to the wrong IP/port |
 | `meshtastic --host localhost --info` fails | meshtasticd isn't running, or the MeshStick config isn't in `config.d`: check `journalctl -u meshtasticd` |
 | Nodes appear in the Meshtastic node list but not on the map | Bridge isn't running or can't reach FTS on 8087: check `journalctl -u cot-bridge` |
+| Webmap shows no markers, but ATAK or the FTS UI does | Webmap is pointed at the wrong FTS: check `FTH_FTS_URL` in Node-RED (Section 3) |
+| Webmap markers on a blank background | No internet and no offline tiles loaded (Section 3) |
+| Two nodes flicker into one marker on the Webmap | Duplicate callsigns (Section 7) |
 | ATAK won't connect over SSL | Server IP in the certificate/data package doesn't match the host's current IP |
 
 ## 9. Decisions
@@ -285,22 +337,33 @@ until a remote WFTAK confirms receipt (see
   on-scene picture only. Revisit federation versus a bridge-side relay queue
   if command-post visibility becomes a requirement.
 - **CoT bridge:** Python, in `base_station/bridge/` (Section 7).
+- **ZeroTouch extras:** keep Node-RED, because the Webmap is a Node-RED flow.
+  Disable Mumble (`mumble-server.service`) and the video server
+  (`rtsp-simple-server.service`), since we have no IP voice or video sources.
+  Service names confirmed against the installer's Ansible roles
+  (FreeTAKHub-Installation, Sep 2024).
 
 ### Open
 
 - **Antenna:** baseline is a roof-mounted 915 MHz antenna fed by coax. Kept
   open: which antenna (gain/pattern) to use, and whether to add a telescoping
   mast if field tests show range is lacking.
-- **ZeroTouch extras:** recommendation is to keep Node-RED (the Webmap runs on
-  it) and disable Mumble and the video server
-  (`sudo systemctl disable --now mumble-server.service rtsp-simple-server.service`).
-  Not yet confirmed.
+- **Offline map tiles:** which source (imagery vs. topo; USGS topo suits
+  wildland work) and what coverage (whole state at low zoom plus high zoom
+  for DNR fire regions, or loaded per incident). This drives disk space and
+  how much prep happens before deployment.
+- **Webmap flow version:** the installer imports `freetakhub_webmap.json`,
+  which the Webmap repo marks deprecated in favor of
+  `freetakhub_webmap_v5.json`. Decide whether to stay on the installed flow or
+  import v5 by hand.
 
 ## References
 
 - [FTS manual installation](https://freetakteam.github.io/FreeTAKServer-User-Docs/Installation/mechanism/Manual/Installation/)
 - [FTS ZeroTouch installation](https://freetakteam.github.io/FreeTAKServer-User-Docs/Installation/mechanism/Ansible/ZeroTouchInstall/)
 - [FreeTAKHub-Installation repo](https://github.com/FreeTAKTeam/FreeTAKHub-Installation)
+- [FreeTAKHub-Webmap flows](https://github.com/FreeTAKTeam/FreeTAKHub-Webmap)
+- [node-red-contrib-web-worldmap](https://flows.nodered.org/node/node-red-contrib-web-worldmap) (map node the Webmap is built on, including local tile options)
 - [FTS MainConfig reference (ports)](https://freetakteam-freetakserver.mintlify.app/configuration/main-config)
 - [Connecting ATAK/WinTAK/iTAK clients](https://freetakteam-freetakserver.mintlify.app/guides/connecting-clients)
 - [Meshtastic Python CLI](https://meshtastic.org/docs/software/python/cli/)
