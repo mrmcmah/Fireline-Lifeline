@@ -3,14 +3,15 @@
 # board with Meshtastic. See devboard_bootstrap.md for the full walkthrough.
 #
 # Creates <repo>/.venv with esptool and the Meshtastic CLI, then downloads the
-# latest seeed-xiao-s3 firmware into <repo>/.firmware/<version>/ and verifies
+# latest seeed-xiao-s3 firmware into .firmware/<version>/ next to this script and verifies
 # its checksums. Doesn't touch the board; it prints the flash commands at the end.
 
 set -euo pipefail
 
-REPO="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+REPO="$(cd "$SCRIPT_DIR/.." && pwd)"
 VENV="$REPO/.venv"
-FW_DIR="$REPO/.firmware"
+FW_DIR="$SCRIPT_DIR/.firmware"
 TARGET=seeed-xiao-s3
 
 step() { printf '\n==> %s\n' "$*"; }
@@ -84,7 +85,7 @@ step "Done"
 cat <<EOF
 Firmware files: $DEST
 
-Flash the board (erases all settings and keys on it):
+Flash the board with Meshtastic firmware if necessary:
   source "$VENV/bin/activate"
   esptool --port /dev/ttyACM0 erase-flash
   esptool --port /dev/ttyACM0 --after no-reset write-flash \\

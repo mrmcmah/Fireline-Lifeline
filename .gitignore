@@ -19,5 +19,8 @@ desktop.ini
 # Python virtual environments
 .venv/
 
-# Downloaded Meshtastic firmware (docs/devboard_bootstrap.sh)
+# Downloaded Meshtastic firmware (node/devboard_bootstrap.sh)
 .firmware/
+
+# vscode sutff
+.vscode/
