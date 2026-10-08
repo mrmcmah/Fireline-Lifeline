@@ -19312,17 +19312,6 @@
 		)
 	)
 	(gr_rect
-		(start 131.9 33.7)
-		(end 158.95 49.6)
-		(stroke
-			(width 0.2)
-			(type default)
-		)
-		(fill no)
-		(layer "F.Cu")
-		(uuid "33a89aba-54a5-43f8-b567-9a91a66b8c9f")
-	)
-	(gr_rect
 		(start 104.5 76.5)
 		(end 195.75 110.5)
 		(stroke
