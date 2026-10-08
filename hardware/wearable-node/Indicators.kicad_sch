@@ -4757,7 +4757,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "CMI-1295IC-0385T"
+		(property "Value" "BUZZER"
 			(at 91.44 96.5199 0)
 			(show_name no)
 			(do_not_autoplace no)

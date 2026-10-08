@@ -3165,7 +3165,7 @@
 	(text_box "1042: 18650 Battery Holder"
 		(exclude_from_sim no)
 		(at 194.31 17.78 0)
-		(size 50.8 22.86)
+		(size 71.12 22.86)
 		(margins 0.9525 0.9525 0.9525 0.9525)
 		(stroke
 			(width 0)
@@ -3251,6 +3251,18 @@
 		(uuid "3c597770-21b4-4612-bb6d-442340c1be30")
 	)
 	(junction
+		(at 234.95 31.75)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "41214e82-5fbc-457e-98bd-e00ec28eb34e")
+	)
+	(junction
+		(at 83.82 38.1)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "52d70dbc-ada4-4cfb-9af8-7bbb343a556e")
+	)
+	(junction
 		(at 76.2 130.81)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -3321,12 +3333,6 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "944216df-2650-469a-abc8-9e3bcb606798")
-	)
-	(junction
-		(at 241.3 57.15)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "9926e430-d724-4eac-8add-5b5636312f31")
 	)
 	(junction
 		(at 29.21 38.1)
@@ -3483,6 +3489,16 @@
 			(type default)
 		)
 		(uuid "197878dd-dcdc-4b11-b95a-364da6144b88")
+	)
+	(wire
+		(pts
+			(xy 234.95 31.75) (xy 252.73 31.75)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "2220de29-843f-49dd-8e73-a1e87e5e9cbc")
 	)
 	(wire
 		(pts
@@ -3816,7 +3832,7 @@
 	)
 	(wire
 		(pts
-			(xy 77.47 38.1) (xy 99.06 38.1)
+			(xy 77.47 38.1) (xy 83.82 38.1)
 		)
 		(stroke
 			(width 0)
@@ -3876,7 +3892,7 @@
 	)
 	(wire
 		(pts
-			(xy 226.06 31.75) (xy 237.49 31.75)
+			(xy 226.06 31.75) (xy 234.95 31.75)
 		)
 		(stroke
 			(width 0)
@@ -4053,6 +4069,16 @@
 			(type default)
 		)
 		(uuid "d138a2b2-290d-49a7-b01a-c9fdf88cf13b")
+	)
+	(wire
+		(pts
+			(xy 83.82 38.1) (xy 99.06 38.1)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "d372cc23-3d27-42bc-ad80-f1f769f64bff")
 	)
 	(wire
 		(pts
@@ -4771,85 +4797,6 @@
 		)
 	)
 	(symbol
-		(lib_id "Connector:TestPoint")
-		(at 241.3 57.15 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "23febae4-4473-44bd-9848-6cf61ce3ae6d")
-		(property "Reference" "TP2"
-			(at 243.84 52.5779 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "+BATT"
-			(at 243.84 55.1179 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "TestPoint:TestPoint_Keystone_5000-5004_Miniature"
-			(at 246.38 57.15 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 246.38 57.15 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "test point"
-			(at 241.3 57.15 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "65831a6e-86b5-47f9-ac4e-88e64c76bedd")
-		)
-		(instances
-			(project "wearable-node"
-				(path "/92d0ab08-6e72-49a1-a8f3-636b46addeb8/f2fd4656-e8fc-41f0-9605-6dc7f9afada3"
-					(reference "TP2")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "Device:C")
 		(at 66.04 120.65 0)
 		(unit 1)
@@ -5322,6 +5269,85 @@
 			(project "wearable-node"
 				(path "/92d0ab08-6e72-49a1-a8f3-636b46addeb8/f2fd4656-e8fc-41f0-9605-6dc7f9afada3"
 					(reference "C12")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Connector:TestPoint")
+		(at 83.82 38.1 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "43d47c49-3c74-432f-b702-65f3d792bf3b")
+		(property "Reference" "TP2"
+			(at 86.36 33.5279 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "+BATT"
+			(at 86.36 36.0679 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "TestPoint:TestPoint_Keystone_5000-5004_Miniature"
+			(at 88.9 38.1 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 88.9 38.1 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "test point"
+			(at 83.82 38.1 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "2edfb198-b360-43a7-a76e-561156c2b894")
+		)
+		(instances
+			(project "wearable-node"
+				(path "/92d0ab08-6e72-49a1-a8f3-636b46addeb8/f2fd4656-e8fc-41f0-9605-6dc7f9afada3"
+					(reference "TP2")
 					(unit 1)
 				)
 			)
@@ -6338,7 +6364,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "72f9300b-f197-44a4-a971-6fed21a495c5")
-		(property "Reference" "TP7"
+		(property "Reference" "TP8"
 			(at 148.59 37.3379 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6349,7 +6375,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "VBAT_SENSE"
+		(property "Value" "VBAT_DIV"
 			(at 148.59 39.8779 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6399,7 +6425,7 @@
 		(instances
 			(project "wearable-node"
 				(path "/92d0ab08-6e72-49a1-a8f3-636b46addeb8/f2fd4656-e8fc-41f0-9605-6dc7f9afada3"
-					(reference "TP7")
+					(reference "TP8")
 					(unit 1)
 				)
 			)
@@ -6728,7 +6754,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "8e14b88c-5d85-41ba-8b4b-82bf9f14016e")
-		(property "Reference" "TP4"
+		(property "Reference" "TP5"
 			(at 114.3 104.6479 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6789,7 +6815,7 @@
 		(instances
 			(project "wearable-node"
 				(path "/92d0ab08-6e72-49a1-a8f3-636b46addeb8/f2fd4656-e8fc-41f0-9605-6dc7f9afada3"
-					(reference "TP4")
+					(reference "TP5")
 					(unit 1)
 				)
 			)
@@ -7035,7 +7061,7 @@
 	)
 	(symbol
 		(lib_id "power:+BATT")
-		(at 237.49 31.75 0)
+		(at 252.73 31.75 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -7046,7 +7072,7 @@
 		(fields_autoplaced yes)
 		(uuid "9f352ffe-5ca5-493b-97ee-ef3b9b86fde0")
 		(property "Reference" "#PWR02"
-			(at 237.49 35.56 0)
+			(at 252.73 35.56 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7057,7 +7083,7 @@
 			)
 		)
 		(property "Value" "BATT_RAW"
-			(at 237.49 26.67 0)
+			(at 252.73 26.67 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -7067,7 +7093,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 237.49 31.75 0)
+			(at 252.73 31.75 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7078,7 +7104,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 237.49 31.75 0)
+			(at 252.73 31.75 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7089,7 +7115,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"+BATT\""
-			(at 237.49 31.75 0)
+			(at 252.73 31.75 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7826,6 +7852,85 @@
 		)
 	)
 	(symbol
+		(lib_id "Connector:TestPoint")
+		(at 234.95 31.75 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "b1bfdbf4-f584-48ba-9987-7eaaccf28790")
+		(property "Reference" "TP3"
+			(at 237.49 27.1779 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "BATT_RAW"
+			(at 237.49 29.7179 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "TestPoint:TestPoint_Keystone_5000-5004_Miniature"
+			(at 240.03 31.75 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 240.03 31.75 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "test point"
+			(at 234.95 31.75 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "543048c2-58ff-4d1d-87a7-2777e728b130")
+		)
+		(instances
+			(project "wearable-node"
+				(path "/92d0ab08-6e72-49a1-a8f3-636b46addeb8/f2fd4656-e8fc-41f0-9605-6dc7f9afada3"
+					(reference "TP3")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "power:+BATT")
 		(at 204.47 57.15 0)
 		(unit 1)
@@ -7915,7 +8020,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "b717d76f-509f-426d-97a4-b55504b7b944")
-		(property "Reference" "TP3"
+		(property "Reference" "TP4"
 			(at 237.49 85.5979 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7976,7 +8081,7 @@
 		(instances
 			(project "wearable-node"
 				(path "/92d0ab08-6e72-49a1-a8f3-636b46addeb8/f2fd4656-e8fc-41f0-9605-6dc7f9afada3"
-					(reference "TP3")
+					(reference "TP4")
 					(unit 1)
 				)
 			)
@@ -8472,7 +8577,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "cbc43691-e9a3-4f96-9049-0f380721c881")
-		(property "Reference" "TP5"
+		(property "Reference" "TP6"
 			(at 234.95 142.7479 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8533,7 +8638,7 @@
 		(instances
 			(project "wearable-node"
 				(path "/92d0ab08-6e72-49a1-a8f3-636b46addeb8/f2fd4656-e8fc-41f0-9605-6dc7f9afada3"
-					(reference "TP5")
+					(reference "TP6")
 					(unit 1)
 				)
 			)
@@ -9180,7 +9285,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "ec3ef2b3-e23e-41a9-98a8-2f4bc1226cab")
-		(property "Reference" "TP6"
+		(property "Reference" "TP7"
 			(at 82.55 53.8479 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9191,7 +9296,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "CHG_STAT"
+		(property "Value" "~CHG"
 			(at 82.55 56.3879 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9241,7 +9346,7 @@
 		(instances
 			(project "wearable-node"
 				(path "/92d0ab08-6e72-49a1-a8f3-636b46addeb8/f2fd4656-e8fc-41f0-9605-6dc7f9afada3"
-					(reference "TP6")
+					(reference "TP7")
 					(unit 1)
 				)
 			)

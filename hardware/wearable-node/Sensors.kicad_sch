@@ -798,7 +798,7 @@
 				)
 			)
 		)
-		(property "Value" "Conn_01x04_Pin"
+		(property "Value" "TEMP"
 			(at 65.405 58.42 0)
 			(show_name no)
 			(do_not_autoplace no)
