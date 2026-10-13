@@ -907,7 +907,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "051222cb-3de7-48a8-a8a4-ca032a494019")
-		(property "Reference" "TP9"
+		(property "Reference" "TP10"
 			(at 147.32 42.418 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -968,7 +968,7 @@
 		(instances
 			(project "wearable-node"
 				(path "/92d0ab08-6e72-49a1-a8f3-636b46addeb8/5b4e183e-18c3-4874-b569-8f08c13d4df8"
-					(reference "TP9")
+					(reference "TP10")
 					(unit 1)
 				)
 			)
@@ -986,7 +986,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "44aabbf3-4f72-4c96-8fb6-8b9f5fc5648c")
-		(property "Reference" "TP10"
+		(property "Reference" "TP11"
 			(at 157.48 42.4179 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1047,7 +1047,7 @@
 		(instances
 			(project "wearable-node"
 				(path "/92d0ab08-6e72-49a1-a8f3-636b46addeb8/5b4e183e-18c3-4874-b569-8f08c13d4df8"
-					(reference "TP10")
+					(reference "TP11")
 					(unit 1)
 				)
 			)
@@ -1064,7 +1064,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "53086319-9ec9-4fad-bfc2-57a2bbc76089")
-		(property "Reference" "#PWR060"
+		(property "Reference" "#PWR085"
 			(at 86.36 62.23 0)
 			(hide yes)
 			(show_name no)
@@ -1124,7 +1124,7 @@
 		(instances
 			(project "wearable-node"
 				(path "/92d0ab08-6e72-49a1-a8f3-636b46addeb8/5b4e183e-18c3-4874-b569-8f08c13d4df8"
-					(reference "#PWR060")
+					(reference "#PWR085")
 					(unit 1)
 				)
 			)
@@ -1142,7 +1142,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "557bd7c1-f221-473d-9590-d6518dd46d2c")
-		(property "Reference" "TP11"
+		(property "Reference" "TP12"
 			(at 167.64 42.4179 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1203,7 +1203,7 @@
 		(instances
 			(project "wearable-node"
 				(path "/92d0ab08-6e72-49a1-a8f3-636b46addeb8/5b4e183e-18c3-4874-b569-8f08c13d4df8"
-					(reference "TP11")
+					(reference "TP12")
 					(unit 1)
 				)
 			)
@@ -1221,7 +1221,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "60eecc00-c8d3-483d-b526-750a8abb7cb9")
-		(property "Reference" "J4"
+		(property "Reference" "J9"
 			(at 80.01 39.37 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1241,7 +1241,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Connector_PinHeader_2.54mm:PinHeader_2x05_P2.54mm_Vertical_SMD"
+		(property "Footprint" "Connector_PinSocket_2.54mm:PinSocket_2x05_P2.54mm_Vertical_SMD"
 			(at 78.74 50.8 0)
 			(hide yes)
 			(show_name no)
@@ -1307,7 +1307,7 @@
 		(instances
 			(project "wearable-node"
 				(path "/92d0ab08-6e72-49a1-a8f3-636b46addeb8/5b4e183e-18c3-4874-b569-8f08c13d4df8"
-					(reference "J4")
+					(reference "J9")
 					(unit 1)
 				)
 			)
@@ -1324,7 +1324,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "638739ad-030a-488d-b73b-dea8bea49c39")
-		(property "Reference" "#PWR061"
+		(property "Reference" "#PWR084"
 			(at 154.94 53.34 0)
 			(hide yes)
 			(show_name no)
@@ -1384,7 +1384,7 @@
 		(instances
 			(project "wearable-node"
 				(path "/92d0ab08-6e72-49a1-a8f3-636b46addeb8/5b4e183e-18c3-4874-b569-8f08c13d4df8"
-					(reference "#PWR061")
+					(reference "#PWR084")
 					(unit 1)
 				)
 			)
