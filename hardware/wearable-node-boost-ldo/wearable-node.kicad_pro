@@ -723,7 +723,7 @@
         "uuid": "92d0ab08-6e72-49a1-a8f3-636b46addeb8"
       }
     ],
-    "used_designators": "U1-9,#FLG1-11,R1-32,IC1,J1-9,L1-2,AE1,BT1-2,#PWR1-85,SW1-4,C1-22,MK1,D1-8,BATTERY1,BOOT1,RESET1,TP1-13,H1-4,Q1-2,F1,LS1,JP1-3,FB1,TH1",
+    "used_designators": "R29,R32,C23-25,D4-5,#PWR79,#PWR82,FB1,J10",
     "variants": []
   },
   "sheets": [

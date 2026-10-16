@@ -3987,6 +3987,17 @@
 			(embedded_fonts no)
 		)
 	)
+	(text "TODO: double check current calculations here"
+		(exclude_from_sim no)
+		(at 254.762 15.24 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+				(color 255 43 58 1)
+			)
+		)
+		(uuid "05d7d08f-98a9-440b-a8b1-1bf7df17cd74")
+	)
 	(text "VIN: VBAT_SW, 2x 10 uF to GND. Power input from the battery switch\nVINA: VBAT_SW, 0.1 uF to GND. Supply for the control circuit\nEN: REG_EN from U5 TPS3839. High enables the regulator, low on battery undervoltage\nPS/SYNC: GND. Low enables power-save mode\nL1, L2: 1.5 uH inductor between them\nFB: 1.13 MΩ to 3V3_BB, 200 kΩ to GND. VOUT = 0.5 V x (1 + 1.13 MΩ / 200 kΩ) = 3.325 V\nVOUT: 3V3_BB, 3x 22 uF and 0.1 uF to GND. Reaches +3V3 through JP1 pins 1-2\nPG: 1 MΩ to 3V3_BB. Open-drain power good, high when the output is in regulation\nGND, EPAD: GND"
 		(exclude_from_sim no)
 		(at 16.51 204.47 0)
@@ -3997,6 +4008,17 @@
 			(justify left)
 		)
 		(uuid "1fa0e12d-3f40-46fa-9c12-7c08b12331ce")
+	)
+	(text "TODO: BATTERY TEMPERATURE AND FUSE REVIEW\n\nPROBLEM 1: TS pin sees a fixed 10k (R7)\nThe BQ25171 thinks the battery is always 25 C, so it will charge a cell that is too hot or too cold. This board is worn near fires.\nFIX: Replace R7 with a 10k NTC thermistor touching the battery cell (wire to a small header, or place beside the holder). Check the BQ25171-Q1 datasheet for the TS thresholds and the NTC curve it expects.\n\nPROBLEM 2: F1 (MF-NSMF150-2) hold current derates with heat\nAbout 1.5 A hold at 23 C, about 1 A at 60 C (approximate, check the datasheet curve). Peak battery current is about 0.9 A at 2.5 V, so margin is thin when hot and the fuse could nuisance-trip during a LoRa TX burst.\nFIX: Use a fuse with 2 A hold, or cut peak current (fewer LEDs, lower TX power, firmware limit), or accept and document the temperature limit."
+		(exclude_from_sim no)
+		(at 13.716 -5.08 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "7aacd994-6a65-47d8-b714-326b2f428908")
 	)
 	(text "IN+ = CHGMOD_IN, IN- = GND, B+ = +BATT, B- = GND\nSet module to 3.6 V (LiFePO4) by unsoldering pads marked F. \nNo thermistor or CHG_STAT on this path."
 		(exclude_from_sim no)
@@ -4051,7 +4073,7 @@
 		)
 		(uuid "c664d090-9949-44d5-bf1c-d5bca57015d1")
 	)
-	(text "IN: VBUS, 1 uF to GND. 5 V input from USB-C\nISET: 604 Ω to GND. Charge current = 300 AΩ / 604 Ω = 0.497 A\nCE: GND. Low enables charging\nTS: 10 kΩ NTC (103AT-2, β 3435) to GND via TH1, taped to the cell. Charging allowed 0 to 45 °C. Pauses outside this range and resumes automatically.\nCHM_TMR: 100 kΩ to GND. Lithium chemistry, 5 hour safety timer\nVSET: 82 kΩ to GND. 1-cell LiFePO4: 3.60 V\nSTAT1: Not connected. Low = fault\nSTAT2: Yellow LED and 560 Ω from +BATT. Low = charging\nOUT: +BATT, 1 uF to GND. Charge output to the battery\nGND, EP: GND"
+	(text "IN: VBUS, 1 uF to GND. 5 V input from USB-C\nISET: 604 Ω to GND. Charge current = 300 AΩ / 604 Ω = 0.497 A\nCE: GND. Low enables charging\nTS: 10 kΩ NTC (103AT-2, β 3435) to GND via TH1, taped to the cell. Charging allowed 0 to 45 °C. Pauses outside this range and resumes automatically.\nCHM_TMR: 100 kΩ to GND. Lithium chemistry, 5 hour safety timer\nVSET: 82 kΩ to GND. 1-cell LiFePO4: 3.60 V\nSTAT1: Not connected. Low = fault\nSTAT2: Yellow LED and 330 Ω from +BATT. Low = charging\nOUT: +BATT, 1 uF to GND. Charge output to the battery\nGND, EP: GND"
 		(exclude_from_sim no)
 		(at 16.51 72.39 0)
 		(effects
@@ -4409,6 +4431,12 @@
 		(uuid "635eef09-e4ab-4699-8712-fa46ccb027e6")
 	)
 	(junction
+		(at 135.89 167.64)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "6802736e-2351-4bbc-997c-8445aea16654")
+	)
+	(junction
 		(at 62.23 175.26)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -4443,12 +4471,6 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "9418c9d7-c649-4713-9088-fcd9924d813c")
-	)
-	(junction
-		(at 135.89 167.64)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "944216df-2650-469a-abc8-9e3bcb606798")
 	)
 	(junction
 		(at 25.4 31.75)
@@ -4527,6 +4549,12 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "d4408b1a-f0cf-4fa7-8f36-d54c4e13b44d")
+	)
+	(junction
+		(at 140.97 163.83)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "d5d7d61e-74f6-46da-80c7-c1869098ca81")
 	)
 	(junction
 		(at 24.13 109.22)
@@ -4667,6 +4695,16 @@
 			(type default)
 		)
 		(uuid "280c1942-cf78-48c1-85d0-7ef90bbc743a")
+	)
+	(wire
+		(pts
+			(xy 147.32 156.21) (xy 147.32 158.75)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "2820307f-5c33-4bdf-8c29-bdf34fa9f27b")
 	)
 	(wire
 		(pts
@@ -5260,7 +5298,17 @@
 	)
 	(wire
 		(pts
-			(xy 135.89 167.64) (xy 148.59 167.64)
+			(xy 140.97 163.83) (xy 118.11 163.83)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "ac76b347-5364-426e-828f-4b8a8fded821")
+	)
+	(wire
+		(pts
+			(xy 135.89 167.64) (xy 156.21 167.64)
 		)
 		(stroke
 			(width 0)
@@ -5287,6 +5335,16 @@
 			(type default)
 		)
 		(uuid "b35c0e21-fa84-4310-98c1-73115f00f5aa")
+	)
+	(wire
+		(pts
+			(xy 142.24 163.83) (xy 140.97 163.83)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "b53d92cf-cd68-4c89-ae92-9bbf80d7a858")
 	)
 	(wire
 		(pts
@@ -5337,6 +5395,16 @@
 			(type default)
 		)
 		(uuid "be64dc77-08b8-419f-be8a-28f26065eb64")
+	)
+	(wire
+		(pts
+			(xy 140.97 158.75) (xy 147.32 158.75)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "bfd9b436-4593-48c5-afb8-0a835e6ef82f")
 	)
 	(wire
 		(pts
@@ -5457,6 +5525,16 @@
 			(type default)
 		)
 		(uuid "df2e07d7-c57a-4bc5-8ac9-4d21eedf1c91")
+	)
+	(wire
+		(pts
+			(xy 140.97 163.83) (xy 140.97 158.75)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e16229dd-6317-4c4e-babb-a8ca368fcb82")
 	)
 	(wire
 		(pts
@@ -5676,7 +5754,7 @@
 	)
 	(global_label "REG_EN"
 		(shape input)
-		(at 118.11 163.83 0)
+		(at 142.24 163.83 0)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -5686,7 +5764,7 @@
 		)
 		(uuid "8f732afc-afca-491b-b881-30e1d2e0daf5")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 128.2313 163.83 0)
+			(at 152.3613 163.83 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9082,6 +9160,87 @@
 	)
 	(symbol
 		(lib_id "Device:R_US")
+		(at 147.32 152.4 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "895b6c17-790d-48e4-96d9-d5ebc00ea154")
+		(property "Reference" "R29"
+			(at 149.098 151.13 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "100k"
+			(at 149.098 153.67 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+			(at 148.336 152.654 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 147.32 152.4 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Resistor, US symbol"
+			(at 147.32 152.4 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "6a03b895-4abe-417d-8487-af5814978121")
+		)
+		(pin "2"
+			(uuid "5461d6f5-6ac5-4bf4-90a5-14d1429a23b2")
+		)
+		(instances
+			(project "wearable-node"
+				(path "/92d0ab08-6e72-49a1-a8f3-636b46addeb8/f2fd4656-e8fc-41f0-9605-6dc7f9afada3"
+					(reference "R29")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R_US")
 		(at 59.69 165.1 0)
 		(unit 1)
 		(body_style 1)
@@ -11370,7 +11529,7 @@
 	)
 	(symbol
 		(lib_id "power:+BATT")
-		(at 148.59 167.64 0)
+		(at 156.21 167.64 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -11378,10 +11537,9 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(fields_autoplaced yes)
 		(uuid "d3dafd5f-b4e7-4e40-9170-062cbffac3c3")
 		(property "Reference" "#PWR045"
-			(at 148.59 171.45 0)
+			(at 156.21 171.45 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11392,7 +11550,7 @@
 			)
 		)
 		(property "Value" "VBAT_SW"
-			(at 148.59 162.56 0)
+			(at 156.21 162.814 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -11402,7 +11560,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 148.59 167.64 0)
+			(at 156.21 167.64 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11413,7 +11571,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 148.59 167.64 0)
+			(at 156.21 167.64 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11424,7 +11582,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"+BATT\""
-			(at 148.59 167.64 0)
+			(at 156.21 167.64 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11674,6 +11832,83 @@
 			(project "wearable-node"
 				(path "/92d0ab08-6e72-49a1-a8f3-636b46addeb8/f2fd4656-e8fc-41f0-9605-6dc7f9afada3"
 					(reference "#PWR044")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:+BATT")
+		(at 147.32 148.59 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "de402928-228f-49c4-8b52-d05d1b2cbdf5")
+		(property "Reference" "#PWR082"
+			(at 147.32 152.4 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "VBAT_SW"
+			(at 147.32 143.764 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 147.32 148.59 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 147.32 148.59 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"+BATT\""
+			(at 147.32 148.59 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "d224351b-1ae8-433e-9bec-4c3334718d40")
+		)
+		(instances
+			(project "wearable-node"
+				(path "/92d0ab08-6e72-49a1-a8f3-636b46addeb8/f2fd4656-e8fc-41f0-9605-6dc7f9afada3"
+					(reference "#PWR082")
 					(unit 1)
 				)
 			)

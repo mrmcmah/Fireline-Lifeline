@@ -1005,6 +1005,17 @@
 		)
 		(uuid "b952927d-8238-47ae-bfeb-82f7b05e3e3d")
 	)
+	(text "TODO: confirm how we want to attach antenna and upd sch"
+		(exclude_from_sim no)
+		(at 70.612 29.21 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+				(color 255 25 14 1)
+			)
+		)
+		(uuid "fb7dabe2-e683-4bab-8c41-0eba2b1ff72c")
+	)
 	(text_box "Wio-SX1262: LoRa Module (SPI)"
 		(exclude_from_sim no)
 		(at 41.91 38.1 0)

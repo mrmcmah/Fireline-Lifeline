@@ -534,6 +534,17 @@
 		)
 		(uuid "22f52d20-424b-49e4-a19c-fc080851a401")
 	)
+	(text "TODO: any opposition to adding PU/PD res for debuggin?"
+		(exclude_from_sim no)
+		(at 78.74 97.028 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+				(color 255 42 49 1)
+			)
+		)
+		(uuid "4cc2d5b0-4277-4311-ad3a-51c188cd83e6")
+	)
 	(text_box "SHT45: Temp & Humidity Sensor (I2C)"
 		(exclude_from_sim no)
 		(at 50.8 48.26 0)

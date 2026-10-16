@@ -1728,6 +1728,10 @@
 		(at 92.71 113.03)
 		(uuid "c7e90264-c61e-4396-87c9-d290ea0886be")
 	)
+	(no_connect
+		(at 92.71 118.11)
+		(uuid "c91e4ed2-b2fe-4152-8054-3e9a7ed4f0f2")
+	)
 	(wire
 		(pts
 			(xy 74.93 87.63) (xy 92.71 87.63)
@@ -2307,30 +2311,6 @@
 					(size 1.27 1.27)
 				)
 				(justify left)
-			)
-		)
-	)
-	(global_label "RED_LED"
-		(shape output)
-		(at 92.71 118.11 180)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "c2eba436-7dba-4429-9ee4-73530edfc6e5")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 81.6211 118.11 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
 			)
 		)
 	)
