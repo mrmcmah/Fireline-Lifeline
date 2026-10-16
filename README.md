@@ -95,3 +95,4 @@ the MeshStick) and converts them into Cursor-on-Target events for a local
 - `main` — integrated project state
 - `nicgab` — hardware/schematic work
 - `meshtastic-time` — Meshtastic-based firmware work
+- `software` - Server backend work
