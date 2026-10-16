@@ -22,5 +22,10 @@ desktop.ini
 # Downloaded Meshtastic firmware (node/devboard_bootstrap.sh)
 .firmware/
 
+# deployment 
+.env
+.env.*
+!.env.example
+
 # vscode sutff
 .vscode/
