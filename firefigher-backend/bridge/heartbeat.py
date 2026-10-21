@@ -1,1 +1,6 @@
-# Monitors gateway status
+"""
+heartbeat.py
+
+Monitors gateway status
+
+"""

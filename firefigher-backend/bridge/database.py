@@ -1,1 +1,7 @@
-# Stores telemetry/history
+"""
+database.py
+
+Stores telemetry/history
+
+"""
+
