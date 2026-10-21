@@ -1,3 +1,4 @@
+# syntax=docker/dockerfile:1.4
 # Author: 9M2PJU - https://hamradio.my
 
 # ---- Builder stage: install OTS into a venv with all build deps ------------
@@ -18,26 +19,59 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
 # Create a venv and install OTS + all deps into it.
 RUN python -m venv /opt/venv
 ENV PATH="/opt/venv/bin:$PATH"
+
 RUN pip install --no-cache-dir --upgrade pip wheel \
-    && pip install --no-cache-dir "opentakserver==${OTS_VERSION}" \
-    && python -c "
-import os, site
+    && pip install --no-cache-dir "opentakserver==${OTS_VERSION}"
+
+# Patch RabbitMQ URLs so they include (URL-encoded) credentials.
+# Uses a heredoc (BuildKit / Dockerfile syntax >= 1.4) so no shell quoting is
+# involved and the script is real, readable Python.
+RUN python - <<'PYEOF'
+import os
+import re
+import site
+import sys
+
 site_packages = site.getsitepackages()[0]
-for file_rel in ['opentakserver/app.py', 'opentakserver/cot_parser/cot_parser.py']:
-    path = os.path.join(site_packages, file_rel)
-    if os.path.exists(path):
-        with open(path, 'r') as f:
-            c = f.read()
-        c = c.replace(
-            'message_queue=\"amqp://\" + app.config.get(\"OTS_RABBITMQ_SERVER_ADDRESS\"),',
-            'message_queue=f\"amqp://{__import__(\x27urllib.parse\x27).parse.quote_plus(str(app.config.get(\x27OTS_RABBITMQ_USERNAME\x27, \x27guest\x27)))}:{__import__(\x27urllib.parse\x27).parse.quote_plus(str(app.config.get(\x27OTS_RABBITMQ_PASSWORD\x27, \x27guest\x27)))}@{app.config.get(\x27OTS_RABBITMQ_SERVER_ADDRESS\x27, \x27127.0.0.1\x27)}\",'
-        ).replace(
-            'sio = SocketIO(message_queue=\"amqp://\" + app.config.get(\"OTS_RABBITMQ_SERVER_ADDRESS\"))',
-            'sio = SocketIO(message_queue=f\"amqp://{__import__(\x27urllib.parse\x27).parse.quote_plus(str(app.config.get(\x27OTS_RABBITMQ_USERNAME\x27, \x27guest\x27)))}:{__import__(\x27urllib.parse\x27).parse.quote_plus(str(app.config.get(\x27OTS_RABBITMQ_PASSWORD\x27, \x27guest\x27)))}@{app.config.get(\x27OTS_RABBITMQ_SERVER_ADDRESS\x27, \x27127.0.0.1\x27)}\")'
-        )
-        with open(path, 'w') as f:
-            f.write(c)
-"
+targets = ["opentakserver/app.py", "opentakserver/cot_parser/cot_parser.py"]
+
+# Matches:  "amqp://" + app.config.get("OTS_RABBITMQ_SERVER_ADDRESS")
+# (either quote style, flexible whitespace). This covers both the
+# `message_queue=...,` and `SocketIO(message_queue=...)` forms.
+pattern = re.compile(
+    r"""(["'])amqp://\1\s*\+\s*app\.config\.get\(\s*["']OTS_RABBITMQ_SERVER_ADDRESS["']\s*\)"""
+)
+
+quote = '__import__("urllib.parse").parse.quote_plus'
+replacement = (
+    '"amqp://"'
+    f' + {quote}(str(app.config.get("OTS_RABBITMQ_USERNAME", "guest")))'
+    ' + ":"'
+    f' + {quote}(str(app.config.get("OTS_RABBITMQ_PASSWORD", "guest")))'
+    ' + "@"'
+    ' + str(app.config.get("OTS_RABBITMQ_SERVER_ADDRESS", "127.0.0.1"))'
+)
+
+total = 0
+for rel in targets:
+    path = os.path.join(site_packages, rel)
+    if not os.path.exists(path):
+        print(f"skip (missing): {path}")
+        continue
+    with open(path) as f:
+        src = f.read()
+    new_src, n = pattern.subn(lambda m: replacement, src)
+    if n == 0:
+        print(f"WARNING: no match in {path}")
+        continue
+    with open(path, "w") as f:
+        f.write(new_src)
+    print(f"patched {n} occurrence(s) in {path}")
+    total += n
+
+if total == 0:
+    sys.exit("ERROR: nothing was patched; upstream source likely changed")
+PYEOF
 
 # ---- Final stage: runtime image without compiler toolchain ------------------
 FROM python:3.13-slim
