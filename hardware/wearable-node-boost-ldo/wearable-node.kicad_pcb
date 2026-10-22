@@ -25410,6 +25410,15 @@
 		(uuid "2f625d91-b1ba-46b1-941d-b51cf79eeeb9")
 	)
 	(via
+		(at 128.5 76.5)
+		(size 0.6)
+		(drill 0.3)
+		(layers "F.Cu" "B.Cu")
+		(free yes)
+		(net "GND")
+		(uuid "31ae6732-83aa-4b1d-a3f0-a4f151ef9c1f")
+	)
+	(via
 		(at 106.5 61)
 		(size 0.6)
 		(drill 0.3)
