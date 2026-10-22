@@ -1,0 +1,29 @@
+# Meshtastic config for the base node: the MeshStick USB LoRa radio, run by
+# meshtasticd on the bridge machine.
+#
+# Apply with: node/configure_node.py node/base_config.yaml localhost "Base"
+#
+# meshtasticd's own hardware config (/etc/meshtasticd/config.yaml, which tells
+# it the radio is a MeshStick) is set up separately on the bridge machine.
+
+# Same team channel as the wearables, so the base is on the same mesh.
+channel_url: https://meshtastic.org/e/#CiYSIMKHbfzy7G7gd3cBzlzb7v1FblmcZrbpWownKiFK1uc_OgIIIBITCAEY-gEgCygFOAFAA0gBUBZoAQ
+
+config:
+  device:
+    role: CLIENT
+    nodeInfoBroadcastSecs: 10800
+
+  # Must match the wearables, or the base can't hear them.
+  lora:
+    region: US
+    usePreset: true
+    modemPreset: LONG_FAST
+    hopLimit: 3
+    txEnabled: true
+    txPower: 22 # MeshStick maximum
+    sx126xRxBoostedGain: true
+
+  # No GPS on the MeshStick.
+  position:
+    gpsMode: NOT_PRESENT

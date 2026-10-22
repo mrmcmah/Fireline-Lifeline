@@ -24,7 +24,7 @@ config:
     hopLimit: 3
     txEnabled: true
     txPower: 22 # SX1262 maximum
-    sx126xRxBoostedGain: true
+    sx126xRxBoostedGain: true 
 
   position:
     gpsMode: ENABLED
@@ -34,7 +34,7 @@ config:
     txGpio: 43                # XIAO D6 -> GPS RX
     # seconds between GPS reads (Wakes up the GPS module, reads a position, then powers it down again).
     gpsUpdateInterval: 30
-    # set to true to use stored values for position
+    # set to true to use stored values for position (module not moving)
     fixedPosition: false
     # Only send position when the wearer has moved enough,
     # to reduce mesh traffic and save battery.
@@ -63,3 +63,24 @@ module_config:
     environmentMeasurementEnabled: true
     environmentUpdateInterval: 300
     deviceUpdateInterval: 1800  # battery/voltage reports
+
+  # Panic button
+  detectionSensor:
+    enabled: true 
+    name: SOS                   # The message that get's sent when the button is pressed.
+    monitorPin: 4               # XIAO D3
+    detectionTriggerType: FALLING_EDGE 
+    usePullup: true             # There's a 10k pull-up on the PCB
+    sendBell: false             # a panic must not sound every node's retreat buzzer
+    minimumBroadcastSecs: 15    # rate limit if the button is pressed repeatedly
+    stateBroadcastSecs: 0       # no periodic "still not pressed" messages
+
+
+  # Buzzer: it's a plain on/off output not a PWM buzzer output.
+  externalNotification:
+    enabled: true
+    output: 2                   # XIAO D1
+    active: true                # pin high = buzzer on
+    outputMs: 1000              # beep length
+    alertBell: true             # buzz on messages with a bell (base retreat call)
+    alertMessage: false         # don't buzz on every ordinary text message

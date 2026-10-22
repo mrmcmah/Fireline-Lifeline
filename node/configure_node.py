@@ -121,8 +121,11 @@ def meshtastic(port, *args):
             time.sleep(5)
             continue
         output = result.stdout + result.stderr
-        if result.returncode == 0 and "Connection timed out" not in output \
-                and "Error" not in output:
+        # Over TCP (meshtasticd) the CLI often exits while its heartbeat is
+        # still being sent and logs a BrokenPipeError; the command worked.
+        errors = [line for line in output.splitlines()
+                  if "Error" in line and "Broken pipe" not in line and "BrokenPipeError" not in line]
+        if result.returncode == 0 and "Connection timed out" not in output and not errors:
             return output
         if attempt < RETRIES:
             time.sleep(5)
@@ -130,23 +133,40 @@ def meshtastic(port, *args):
 
 
 def read_config(port):
-    """Current radio config, flattened, via --export-config."""
-    output = meshtastic(port, "--export-config")
-    start = output.find("# start of Meshtastic configure yaml")
-    if start < 0:
-        sys.exit(f"error: unexpected --export-config output:\n{output}")
-    exported = yaml.safe_load(output[start:]) or {}
-    current = flatten(exported.get("config"))
-    current.update(flatten(exported.get("module_config")))
-    current["channel_url"] = exported.get("channel_url") or exported.get("channelUrl")
-    current["owner"] = exported.get("owner")
-    current["owner_short"] = exported.get("owner_short") or exported.get("ownerShort")
-    return current
+    """Current radio config, flattened, read through the Python API.
+
+    Not --export-config: that also asks for the canned messages, which
+    meshtasticd (2.7.26) never answers, and the CLI waits for the reply forever.
+    """
+    from google.protobuf.json_format import MessageToDict
+    from meshtastic.serial_interface import SerialInterface
+    from meshtastic.tcp_interface import TCPInterface
+    for attempt in range(1, RETRIES + 1):
+        try:
+            iface = TCPInterface(port) if is_host(port) else SerialInterface(port)
+        except Exception as e:  # radio mid-reboot or busy
+            error = e
+            time.sleep(5)
+            continue
+        try:
+            node = iface.localNode
+            current = flatten(MessageToDict(node.localConfig))
+            current.update(flatten(MessageToDict(node.moduleConfig)))
+            current["channel_url"] = node.getURL()
+            current["owner"] = iface.getLongName()
+            current["owner_short"] = iface.getShortName()
+            return current
+        finally:
+            # Closing straight after connecting races the library's first
+            # heartbeat and prints a BrokenPipeError traceback.
+            time.sleep(1)
+            iface.close()
+    sys.exit(f"error: couldn't read the radio's config: {error}")
 
 
 def default_for(key):
-    """Protobuf default for "section.field". --export-config leaves out settings
-    at their default (0, false, or an enum's first value such as CLIENT)."""
+    """Protobuf default for "section.field". The radio's config leaves out
+    settings at their default (0, false, or an enum's first value such as CLIENT)."""
     from meshtastic.protobuf import localonly_pb2
     section, field = key.split(".", 1)
     for root in (localonly_pb2.LocalConfig, localonly_pb2.LocalModuleConfig):
