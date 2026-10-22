@@ -2167,9 +2167,9 @@
 			(embedded_fonts no)
 		)
 	)
-	(text "GREEN LED: Powered On (+3V3 Rail)\n\n\n\n\n\n\n\nPOWER LED: GREEN = Full Battery \n	TODO: logic for blinking/ off/ check w team\n\n\n\n\n\n\n\nORANGE LED: Charging"
+	(text "GREEN LED (D3): Powered On (+3V3 Rail)\n\n\n\n\n\n\n\nBATTERY LED (GREEN_LED GPIO): blink pattern = state\nsteady = good | slow blink = low\nfast blink = critical | off = shut down\nThresholds and rates set in firmware\n\n\n\n\nORANGE LED: Charging (charger STAT pulls low = on)\nCHG_STAT also read by MCU; 100k pull-up to 3V3"
 		(exclude_from_sim no)
-		(at 213.614 66.548 0)
+		(at 221.488 72.39 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -2191,7 +2191,7 @@
 	)
 	(text_box "LED Indicators"
 		(exclude_from_sim no)
-		(at 156.21 111.76 0)
+		(at 156.21 124.46 0)
 		(size 128.27 74.93)
 		(margins 0.9525 0.9525 0.9525 0.9525)
 		(stroke
@@ -2262,6 +2262,12 @@
 		(uuid "675aec1d-c1f6-4770-a6cd-103ba7789c2f")
 	)
 	(junction
+		(at 177.8 100.33)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "8b0c17a4-84da-4b55-b242-af036316a200")
+	)
+	(junction
 		(at 77.47 90.17)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -2278,6 +2284,16 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "d9d15e3f-ebf3-45e7-a55a-32464b86f747")
+	)
+	(wire
+		(pts
+			(xy 193.04 100.33) (xy 177.8 100.33)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "0263fa2b-5bd4-4167-8db8-8dbe42b0cf5b")
 	)
 	(wire
 		(pts
@@ -2301,13 +2317,13 @@
 	)
 	(wire
 		(pts
-			(xy 163.83 80.01) (xy 171.45 80.01)
+			(xy 184.15 63.5) (xy 187.96 63.5)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "191d4883-e1b7-4279-b754-cac1d5adf987")
+		(uuid "1d5b5a8d-8c51-49fd-a06d-3af5c87d6e97")
 	)
 	(wire
 		(pts
@@ -2341,6 +2357,16 @@
 	)
 	(wire
 		(pts
+			(xy 193.04 110.49) (xy 189.23 110.49)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "3dbdad8e-b932-4c67-96e3-443a770d36ea")
+	)
+	(wire
+		(pts
 			(xy 59.69 48.26) (xy 68.58 48.26)
 		)
 		(stroke
@@ -2351,23 +2377,13 @@
 	)
 	(wire
 		(pts
-			(xy 170.18 82.55) (xy 181.61 82.55)
+			(xy 179.07 110.49) (xy 181.61 110.49)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "4dc08181-aa3e-4670-8558-392f12803323")
-	)
-	(wire
-		(pts
-			(xy 184.15 63.5) (xy 186.69 63.5)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "52e5ad76-f43c-438f-8c2c-8c43dcb70c56")
+		(uuid "5901c12a-e3bb-4666-87b4-52586b58a477")
 	)
 	(wire
 		(pts
@@ -2381,6 +2397,16 @@
 	)
 	(wire
 		(pts
+			(xy 193.04 110.49) (xy 193.04 100.33)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "7588bc90-2f12-4883-a67c-8821bf1ab4ca")
+	)
+	(wire
+		(pts
 			(xy 77.47 100.33) (xy 77.47 105.41)
 		)
 		(stroke
@@ -2391,6 +2417,16 @@
 	)
 	(wire
 		(pts
+			(xy 195.58 63.5) (xy 198.12 63.5)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "928d4954-1036-450a-bf48-57a7fcf9fcce")
+	)
+	(wire
+		(pts
 			(xy 69.85 99.06) (xy 69.85 100.33)
 		)
 		(stroke
@@ -2398,16 +2434,6 @@
 			(type default)
 		)
 		(uuid "94e3c966-f72f-466c-8f4e-c80fd0b975bb")
-	)
-	(wire
-		(pts
-			(xy 162.56 66.04) (xy 186.69 66.04)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "9fe453c0-8a48-40bf-b397-184ea2988a2f")
 	)
 	(wire
 		(pts
@@ -2461,6 +2487,26 @@
 	)
 	(wire
 		(pts
+			(xy 170.18 100.33) (xy 177.8 100.33)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "db4cc31c-5d1d-4266-bb35-3410fe48ab85")
+	)
+	(wire
+		(pts
+			(xy 163.83 110.49) (xy 171.45 110.49)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "db798549-a8d6-42d7-90e0-dad2a07a2234")
+	)
+	(wire
+		(pts
 			(xy 77.47 115.57) (xy 77.47 118.11)
 		)
 		(stroke
@@ -2478,16 +2524,6 @@
 			(type default)
 		)
 		(uuid "eeea75f0-bfe7-44a9-a0c7-84b08edcc86a")
-	)
-	(wire
-		(pts
-			(xy 179.07 80.01) (xy 181.61 80.01)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "f067d291-df63-4798-853c-68b37b65f543")
 	)
 	(wire
 		(pts
@@ -2583,7 +2619,7 @@
 	)
 	(global_label "CHG_STAT"
 		(shape output)
-		(at 170.18 82.55 180)
+		(at 170.18 100.33 180)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -2593,7 +2629,7 @@
 		)
 		(uuid "f81fbb97-8e18-4e2a-8402-6d46a180c1e9")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 158.1234 82.55 0)
+			(at 158.1234 100.33 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2602,6 +2638,86 @@
 					(size 1.27 1.27)
 				)
 				(justify right)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R_US")
+		(at 177.8 96.52 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "078bca24-4ae3-4d65-9986-521f4cc59c87")
+		(property "Reference" "R11"
+			(at 180.34 96.52 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "100k"
+			(at 175.26 96.52 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+			(at 177.8 96.52 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 177.8 96.52 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Resistor, US symbol"
+			(at 177.8 96.52 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "37a29c83-7e52-473a-b6ac-cb51737e13d5")
+		)
+		(pin "2"
+			(uuid "839d385c-489f-45b4-a549-2d711a039933")
+		)
+		(instances
+			(project "wearable-node"
+				(path "/92d0ab08-6e72-49a1-a8f3-636b46addeb8/22d97297-0573-4344-aed4-0f7bfe74db5c"
+					(reference "R11")
+					(unit 1)
+				)
 			)
 		)
 	)
@@ -2710,8 +2826,8 @@
 		)
 	)
 	(symbol
-		(lib_id "Device:R_US")
-		(at 175.26 80.01 90)
+		(lib_id "power:+BATT")
+		(at 163.83 110.49 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -2719,9 +2835,10 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "0f26e948-f714-46f9-abb6-7c673f4bf5fe")
-		(property "Reference" "R30"
-			(at 170.942 78.994 90)
+		(uuid "0a4f66df-9d6b-4fbc-83ee-0eaee6d9f3dc")
+		(property "Reference" "#PWR036"
+			(at 163.83 106.68 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2730,8 +2847,8 @@
 				)
 			)
 		)
-		(property "Value" "330"
-			(at 179.07 78.994 90)
+		(property "Value" "+BATT"
+			(at 163.83 114.046 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2740,8 +2857,8 @@
 				)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
-			(at 175.514 78.994 90)
+		(property "Footprint" ""
+			(at 163.83 110.49 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2752,7 +2869,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 175.26 80.01 0)
+			(at 163.83 110.49 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2762,8 +2879,173 @@
 				)
 			)
 		)
-		(property "Description" "Resistor, US symbol"
-			(at 175.26 80.01 0)
+		(property "Description" "Power symbol creates a global label with name \"+BATT\""
+			(at 163.83 110.49 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "c31ced66-8a9e-42dc-9327-1ac5500c2e41")
+		)
+		(instances
+			(project "wearable-node"
+				(path "/92d0ab08-6e72-49a1-a8f3-636b46addeb8/22d97297-0573-4344-aed4-0f7bfe74db5c"
+					(reference "#PWR036")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:+3V3")
+		(at 177.8 92.71 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "17a3783d-01aa-44e3-b14f-9476cddd0470")
+		(property "Reference" "#PWR033"
+			(at 177.8 88.9 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "+3V3"
+			(at 177.546 88.646 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 177.8 92.71 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 177.8 92.71 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"+3V3\""
+			(at 177.8 92.71 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "e8b355de-2174-4b3b-b1ef-139f2a9c1064")
+		)
+		(instances
+			(project "wearable-node"
+				(path "/92d0ab08-6e72-49a1-a8f3-636b46addeb8/22d97297-0573-4344-aed4-0f7bfe74db5c"
+					(reference "#PWR033")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:LED")
+		(at 185.42 110.49 180)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "1c720ece-1fc7-43fa-8c9b-f3519e322599")
+		(property "Reference" "D7"
+			(at 187.0075 102.87 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "ORANGE"
+			(at 187.0075 105.41 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "LED_SMD:LED_0805_2012Metric"
+			(at 185.42 110.49 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 185.42 110.49 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Light emitting diode"
+			(at 185.42 110.49 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Sim.Pins" "1=K 2=A"
+			(at 185.42 110.49 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2774,15 +3056,15 @@
 			)
 		)
 		(pin "2"
-			(uuid "02157b09-c2b5-44dd-966d-af1e3058e6cf")
+			(uuid "578b0512-8133-4145-a28c-627b809f9c95")
 		)
 		(pin "1"
-			(uuid "e53b7d81-1359-4327-8f90-d1b581662641")
+			(uuid "c5f4ad80-3b18-44ff-93ff-b017d9256cfa")
 		)
 		(instances
 			(project "wearable-node"
 				(path "/92d0ab08-6e72-49a1-a8f3-636b46addeb8/22d97297-0573-4344-aed4-0f7bfe74db5c"
-					(reference "R30")
+					(reference "D7")
 					(unit 1)
 				)
 			)
@@ -2870,8 +3152,8 @@
 		)
 	)
 	(symbol
-		(lib_id "Connector:Conn_01x02_Pin")
-		(at 191.77 66.04 180)
+		(lib_id "Device:R_US")
+		(at 175.26 110.49 90)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -2880,31 +3162,29 @@
 		(in_pos_files yes)
 		(dnp no)
 		(fields_autoplaced yes)
-		(uuid "2f7fd04c-d20d-411b-ac35-e55632e96044")
-		(property "Reference" "J10"
-			(at 193.04 63.4999 0)
+		(uuid "30f53179-ea29-40b4-bf33-aff2db4969fc")
+		(property "Reference" "R30"
+			(at 175.26 106.68 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify right)
 			)
 		)
-		(property "Value" "Conn_01x02_Pin"
-			(at 193.04 66.0399 0)
+		(property "Value" "330"
+			(at 175.26 114.3 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify right)
 			)
 		)
-		(property "Footprint" "Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical"
-			(at 191.77 66.04 0)
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+			(at 175.26 110.49 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2915,7 +3195,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 191.77 66.04 0)
+			(at 175.26 110.49 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2925,8 +3205,8 @@
 				)
 			)
 		)
-		(property "Description" "Generic connector, single row, 01x02, script generated"
-			(at 191.77 66.04 0)
+		(property "Description" "Resistor, US symbol"
+			(at 175.26 110.49 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2937,15 +3217,15 @@
 			)
 		)
 		(pin "1"
-			(uuid "7330915f-35e3-40e9-9aed-b5b9007eb8cd")
+			(uuid "602a88c0-7729-43e2-a5ae-a91eda66c7ad")
 		)
 		(pin "2"
-			(uuid "977b84fc-3edd-4ef8-9ba3-f505a8513068")
+			(uuid "e27bf9c3-f938-4517-b1fa-233ab3717525")
 		)
 		(instances
 			(project "wearable-node"
 				(path "/92d0ab08-6e72-49a1-a8f3-636b46addeb8/22d97297-0573-4344-aed4-0f7bfe74db5c"
-					(reference "J10")
+					(reference "R30")
 					(unit 1)
 				)
 			)
@@ -3031,8 +3311,8 @@
 		)
 	)
 	(symbol
-		(lib_id "Connector:Conn_01x02_Pin")
-		(at 186.69 82.55 180)
+		(lib_id "power:GND")
+		(at 198.12 63.5 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -3040,32 +3320,30 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "47f406da-740f-49c4-a9b9-24b11b2803ed")
-		(property "Reference" "J8"
-			(at 187.96 80.0099 0)
+		(uuid "4bdcb663-f480-4619-9554-86c210d164bb")
+		(property "Reference" "#PWR081"
+			(at 198.12 69.85 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify right)
 			)
 		)
-		(property "Value" "Conn_01x02_Pin"
-			(at 187.96 82.5499 0)
+		(property "Value" "GND"
+			(at 198.12 67.564 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify right)
 			)
 		)
-		(property "Footprint" "Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical"
-			(at 186.69 82.55 0)
+		(property "Footprint" ""
+			(at 198.12 63.5 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3076,7 +3354,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 186.69 82.55 0)
+			(at 198.12 63.5 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3086,8 +3364,8 @@
 				)
 			)
 		)
-		(property "Description" "Generic connector, single row, 01x02, script generated"
-			(at 186.69 82.55 0)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 198.12 63.5 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3098,15 +3376,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "4f51220c-37aa-48ad-8f0b-722b75cc2676")
-		)
-		(pin "2"
-			(uuid "d7f44550-197a-4426-b9d7-16137e9113fe")
+			(uuid "c734cc80-80ce-4c34-b6ab-743b9830e41f")
 		)
 		(instances
 			(project "wearable-node"
 				(path "/92d0ab08-6e72-49a1-a8f3-636b46addeb8/22d97297-0573-4344-aed4-0f7bfe74db5c"
-					(reference "J8")
+					(reference "#PWR081")
 					(unit 1)
 				)
 			)
@@ -3355,83 +3630,6 @@
 			(project "wearable-node"
 				(path "/92d0ab08-6e72-49a1-a8f3-636b46addeb8/22d97297-0573-4344-aed4-0f7bfe74db5c"
 					(reference "D3")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:GND")
-		(at 162.56 66.04 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "6b22ac97-c431-40e1-b65d-c06c57495e7a")
-		(property "Reference" "#PWR081"
-			(at 162.56 72.39 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "GND"
-			(at 162.56 70.104 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 162.56 66.04 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 162.56 66.04 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 162.56 66.04 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "2f440372-423b-455e-8269-4dba34c8edcf")
-		)
-		(instances
-			(project "wearable-node"
-				(path "/92d0ab08-6e72-49a1-a8f3-636b46addeb8/22d97297-0573-4344-aed4-0f7bfe74db5c"
-					(reference "#PWR081")
 					(unit 1)
 				)
 			)
@@ -4152,84 +4350,6 @@
 		)
 	)
 	(symbol
-		(lib_id "power:+BATT")
-		(at 163.83 80.01 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "f2cd3c1c-4685-498f-a1c0-0200aaacd7c6")
-		(property "Reference" "#PWR078"
-			(at 163.83 83.82 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "+BATT"
-			(at 163.83 74.93 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 163.83 80.01 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 163.83 80.01 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"+BATT\""
-			(at 163.83 80.01 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "22331eb7-f197-43f3-9465-6d542cd04def")
-		)
-		(instances
-			(project "wearable-node"
-				(path "/92d0ab08-6e72-49a1-a8f3-636b46addeb8/22d97297-0573-4344-aed4-0f7bfe74db5c"
-					(reference "#PWR078")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "power:+3V3")
 		(at 77.47 90.17 0)
 		(unit 1)
@@ -4505,6 +4625,97 @@
 			(project "wearable-node"
 				(path "/92d0ab08-6e72-49a1-a8f3-636b46addeb8/22d97297-0573-4344-aed4-0f7bfe74db5c"
 					(reference "LS1")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:LED")
+		(at 191.77 63.5 180)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "f8b54102-3774-47c8-a950-19fc2188097e")
+		(property "Reference" "D4"
+			(at 193.3575 55.88 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GREEN"
+			(at 193.3575 58.42 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "LED_SMD:LED_0805_2012Metric"
+			(at 191.77 63.5 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 191.77 63.5 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Light emitting diode"
+			(at 191.77 63.5 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Sim.Pins" "1=K 2=A"
+			(at 191.77 63.5 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "2"
+			(uuid "d41b87be-fc1e-4540-afba-76851dc3b610")
+		)
+		(pin "1"
+			(uuid "ed1648db-6b67-44bb-a169-b850edbf28d6")
+		)
+		(instances
+			(project "wearable-node"
+				(path "/92d0ab08-6e72-49a1-a8f3-636b46addeb8/22d97297-0573-4344-aed4-0f7bfe74db5c"
+					(reference "D4")
 					(unit 1)
 				)
 			)

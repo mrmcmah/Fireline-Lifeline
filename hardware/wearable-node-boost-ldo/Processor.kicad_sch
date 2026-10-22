@@ -1693,6 +1693,10 @@
 		(uuid "385df848-b3ac-4259-adbc-0ce4a2ad205e")
 	)
 	(no_connect
+		(at 92.71 92.71)
+		(uuid "41273b18-4b00-405d-a25e-15afd6b1dea0")
+	)
+	(no_connect
 		(at 123.19 95.25)
 		(uuid "459eb464-f0f2-4d3c-a402-99d860fa98e8")
 	)
@@ -1705,8 +1709,8 @@
 		(uuid "5be0d2d3-1dfa-49aa-b762-52e9372f233c")
 	)
 	(no_connect
-		(at 92.71 120.65)
-		(uuid "7695914a-cfc6-4fc2-8ac7-5c070f9463b2")
+		(at 92.71 115.57)
+		(uuid "62859eea-46b6-4e76-af3b-f07052d728bc")
 	)
 	(no_connect
 		(at 92.71 110.49)
@@ -1721,10 +1725,6 @@
 		(uuid "a4e24c48-6d10-4616-9be0-886c00832424")
 	)
 	(no_connect
-		(at 92.71 90.17)
-		(uuid "ac854cfb-9be7-4fc3-b2f3-6d548ebcb4ba")
-	)
-	(no_connect
 		(at 92.71 113.03)
 		(uuid "c7e90264-c61e-4396-87c9-d290ea0886be")
 	)
@@ -1734,7 +1734,7 @@
 	)
 	(wire
 		(pts
-			(xy 74.93 87.63) (xy 92.71 87.63)
+			(xy 73.66 90.17) (xy 92.71 90.17)
 		)
 		(stroke
 			(width 0)
@@ -1814,7 +1814,7 @@
 	)
 	(wire
 		(pts
-			(xy 64.77 87.63) (xy 67.31 87.63)
+			(xy 63.5 90.17) (xy 66.04 90.17)
 		)
 		(stroke
 			(width 0)
@@ -1884,17 +1884,17 @@
 	)
 	(global_label "LORA_MISO"
 		(shape input)
-		(at 92.71 102.87 180)
+		(at 123.19 77.47 0)
 		(fields_autoplaced yes)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
-			(justify right)
+			(justify left)
 		)
 		(uuid "004bf3ba-a1ad-4374-ab15-c4579d2b288e")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 79.4438 102.87 0)
+			(at 136.4562 77.47 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1902,7 +1902,7 @@
 				(font
 					(size 1.27 1.27)
 				)
-				(justify right)
+				(justify left)
 			)
 		)
 	)
@@ -1980,7 +1980,7 @@
 	)
 	(global_label "GREEN_LED"
 		(shape output)
-		(at 92.71 115.57 180)
+		(at 92.71 120.65 180)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -1990,7 +1990,7 @@
 		)
 		(uuid "26e5ef68-7ddc-463c-8a6e-d4422802432f")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 79.1416 115.57 0)
+			(at 79.1416 120.65 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2028,7 +2028,7 @@
 	)
 	(global_label "CHG_STAT"
 		(shape input)
-		(at 64.77 87.63 180)
+		(at 63.5 90.17 180)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -2038,7 +2038,7 @@
 		)
 		(uuid "4a7f751e-c8b3-453e-8626-3566395faac5")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 52.7134 87.63 0)
+			(at 51.4434 90.17 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2052,17 +2052,17 @@
 	)
 	(global_label "GPS_RXI"
 		(shape output)
-		(at 123.19 77.47 0)
+		(at 92.71 102.87 180)
 		(fields_autoplaced yes)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
-			(justify left)
+			(justify right)
 		)
 		(uuid "5a2275a7-476c-4cfe-b5e6-0d1531af1226")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 133.9766 77.47 0)
+			(at 81.9234 102.87 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2070,7 +2070,7 @@
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
+				(justify right)
 			)
 		)
 	)
@@ -2196,17 +2196,17 @@
 	)
 	(global_label "GPS_TXO"
 		(shape input)
-		(at 123.19 80.01 0)
+		(at 92.71 100.33 180)
 		(fields_autoplaced yes)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
-			(justify left)
+			(justify right)
 		)
 		(uuid "ac86dc64-1923-492a-8967-43a44a150257")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 134.3999 80.01 0)
+			(at 81.5001 100.33 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2214,7 +2214,7 @@
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
+				(justify right)
 			)
 		)
 	)
@@ -2244,17 +2244,17 @@
 	)
 	(global_label "LORA_SCK"
 		(shape output)
-		(at 92.71 100.33 180)
+		(at 123.19 80.01 0)
 		(fields_autoplaced yes)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
-			(justify right)
+			(justify left)
 		)
 		(uuid "b68dfcd0-3cde-4bc8-800b-83281ec8bc47")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 80.2905 100.33 0)
+			(at 135.6095 80.01 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2262,7 +2262,7 @@
 				(font
 					(size 1.27 1.27)
 				)
-				(justify right)
+				(justify left)
 			)
 		)
 	)
@@ -2340,7 +2340,7 @@
 	)
 	(global_label "BUZZER_EN"
 		(shape output)
-		(at 92.71 92.71 180)
+		(at 92.71 87.63 180)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -2350,7 +2350,7 @@
 		)
 		(uuid "d0b96426-0322-44c7-bffb-ddea419df0ac")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 78.8392 92.71 0)
+			(at 78.8392 87.63 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2412,7 +2412,7 @@
 	)
 	(symbol
 		(lib_id "Device:R_US")
-		(at 71.12 87.63 90)
+		(at 69.85 90.17 90)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -2422,7 +2422,7 @@
 		(dnp no)
 		(uuid "1f73cb2e-4e28-4fc1-83c2-81d147561f5c")
 		(property "Reference" "R2"
-			(at 66.802 86.614 90)
+			(at 65.532 89.154 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2432,7 +2432,7 @@
 			)
 		)
 		(property "Value" "1k"
-			(at 74.93 86.614 90)
+			(at 73.66 89.154 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2442,7 +2442,7 @@
 			)
 		)
 		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
-			(at 71.374 86.614 90)
+			(at 70.104 89.154 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2453,7 +2453,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 71.12 87.63 0)
+			(at 69.85 90.17 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2464,7 +2464,7 @@
 			)
 		)
 		(property "Description" "Resistor, US symbol"
-			(at 71.12 87.63 0)
+			(at 69.85 90.17 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)

@@ -562,6 +562,14 @@
       },
       {
         "netclass": "Power",
+        "pattern": "3V3_LDO"
+      },
+      {
+        "netclass": "Power",
+        "pattern": "VBOOST"
+      },
+      {
+        "netclass": "Power",
         "pattern": "VBUS"
       },
       {
@@ -723,7 +731,7 @@
         "uuid": "92d0ab08-6e72-49a1-a8f3-636b46addeb8"
       }
     ],
-    "used_designators": "R29,R32,C23-25,D4-5,#PWR79,#PWR82,FB1,J10",
+    "used_designators": "#PWR33,#PWR36,#PWR38,R11,R30,D4,D7",
     "variants": []
   },
   "sheets": [
