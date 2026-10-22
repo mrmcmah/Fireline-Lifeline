@@ -24,3 +24,4 @@ desktop.ini
 
 # vscode sutff
 .vscode/
+__pycache__/

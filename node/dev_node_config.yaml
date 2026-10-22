@@ -1,7 +1,7 @@
 # Shared Meshtastic config for every wearable node (Seeed XIAO ESP32-S3 +
 # Wio-SX1262 dev boards, firmware target seeed-xiao-s3).
 #
-# Apply with node/configure_node.sh, which adds the per-node name.
+# Apply with: node/configure_node.py node/node_config.yaml <port> "<name>"
 #
 # Anything not listed here keeps the value already on the radio, including
 # each node's own security keys, which must never be shared between nodes.
@@ -9,12 +9,13 @@
 # Team channel: name + encryption key + LoRa settings. Every node gets the same
 # one, which is what puts them all on one mesh. Anyone with this URL can join
 # and read the mesh, so keep this repo private.
-channel_url: https://meshtastic.org/e/#CiYSIMKHbfzy7G7gd3cBzlzb7v1FblmcZrbpWownKiFK1uc_OgIIDRITCAEY-gEgCygFOAFAA0gBUB5oAQ
+channel_url: https://meshtastic.org/e/#CiYSIMKHbfzy7G7gd3cBzlzb7v1FblmcZrbpWownKiFK1uc_OgIIIBITCAEY-gEgCygFOAFAA0gBUBZoAQ
 
 config:
   device:
     role: CLIENT
     nodeInfoBroadcastSecs: 10800
+    rebroadcastMode: KNOWN_ONLY
 
   lora:
     region: US               
@@ -31,14 +32,19 @@ config:
     # rxGpio is the pin the ESP32 receives on, wired to the GPS TX.
     rxGpio: 44                # XIAO D7 <- GPS TX
     txGpio: 43                # XIAO D6 -> GPS RX
-    gpsUpdateInterval: 30     # seconds between GPS reads
-    # Send position when the wearer has moved at least 50 m (checked at most
-    # every 60 s), and at least every 5 min while stationary. Starting values;
-    # tune against channel utilization once more nodes are on the mesh.
+    # seconds between GPS reads (Wakes up the GPS module, reads a position, then powers it down again).
+    gpsUpdateInterval: 30
+    # set to true to use stored values for position
+    fixedPosition: false
+    # Only send position when the wearer has moved enough,
+    # to reduce mesh traffic and save battery.
     positionBroadcastSmartEnabled: true
-    broadcastSmartMinimumDistance: 50
-    broadcastSmartMinimumIntervalSecs: 60
-    positionBroadcastSecs: 300
+    # Send position when the wearer has moved at least 10 m 
+    broadcastSmartMinimumDistance: 10
+    # Acts as a minimum interval between position broadcasts, 
+    # even if the wearer has moved enough. This is to avoid flooding 
+    # the mesh with position updates when the wearer is moving quickly
+    broadcastSmartMinimumIntervalSecs: 30
     positionFlags: 811
 
   bluetooth:
@@ -51,7 +57,9 @@ config:
 
 module_config:
   telemetry:
-    # Temperature sensor on I2C is auto-detected by the firmware.
+    # Temperature sensor on I2C is auto-detected by the firmware at boot. I2C
+    # pins are compiled into the seeed-xiao-s3 firmware, not configurable here:
+    # SDA = GPIO5 (XIAO D4), SCL = GPIO6 (XIAO D5).
     environmentMeasurementEnabled: true
     environmentUpdateInterval: 300
     deviceUpdateInterval: 1800  # battery/voltage reports
