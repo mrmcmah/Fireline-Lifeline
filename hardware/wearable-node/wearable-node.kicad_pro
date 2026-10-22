@@ -69,7 +69,13 @@
           "thermal_relief_spoke_width": 0.5
         }
       },
-      "diff_pair_dimensions": [],
+      "diff_pair_dimensions": [
+        {
+          "gap": 0.0,
+          "via_gap": 0.0,
+          "width": 0.0
+        }
+      ],
       "drc_exclusions": [],
       "meta": {
         "version": 2
@@ -203,7 +209,13 @@
           "td_width_to_size_filter_ratio": 0.9
         }
       ],
-      "track_widths": [],
+      "track_widths": [
+        0.0,
+        0.1,
+        0.2,
+        0.5,
+        1.0
+      ],
       "tuning_pattern_settings": {
         "diff_pair_defaults": {
           "corner_radius_percentage": 80,
@@ -230,7 +242,12 @@
           "spacing": 0.6
         }
       },
-      "via_dimensions": [],
+      "via_dimensions": [
+        {
+          "diameter": 0.0,
+          "drill": 0.0
+        }
+      ],
       "zones_allow_external_fillets": false
     },
     "ipc2581": {
@@ -511,6 +528,26 @@
         "via_diameter": 0.6,
         "via_drill": 0.3,
         "wire_width": 6
+      },
+      {
+        "name": "Power",
+        "pcb_color": "rgba(0, 0, 0, 0.000)",
+        "priority": 1,
+        "schematic_color": "rgba(0, 0, 0, 0.000)",
+        "track_width": 0.5,
+        "tuning_profile": "",
+        "via_diameter": 0.8,
+        "via_drill": 0.4
+      },
+      {
+        "name": "PowerHigh",
+        "pcb_color": "rgba(0, 0, 0, 0.000)",
+        "priority": 0,
+        "schematic_color": "rgba(0, 0, 0, 0.000)",
+        "track_width": 1.0,
+        "tuning_profile": "",
+        "via_diameter": 1.0,
+        "via_drill": 0.5
       }
     ],
     "meta": {
@@ -518,7 +555,32 @@
     },
     "net_colors": null,
     "netclass_assignments": null,
-    "netclass_patterns": []
+    "netclass_patterns": [
+      {
+        "netclass": "Power",
+        "pattern": "+3V3"
+      },
+      {
+        "netclass": "Power",
+        "pattern": "VBUS"
+      },
+      {
+        "netclass": "PowerHigh",
+        "pattern": "+BATT"
+      },
+      {
+        "netclass": "PowerHigh",
+        "pattern": "VBAT_SW"
+      },
+      {
+        "netclass": "PowerHigh",
+        "pattern": "BATT_RAW"
+      },
+      {
+        "netclass": "Power",
+        "pattern": "GND"
+      }
+    ]
   },
   "pcbnew": {
     "last_paths": {
@@ -661,7 +723,7 @@
         "uuid": "92d0ab08-6e72-49a1-a8f3-636b46addeb8"
       }
     ],
-    "used_designators": "U1-2,J1-5,IC1,#FLG1,R1-7,BT1-2,AE1,C1-5,#PWR1-22,SW1",
+    "used_designators": "U1-9,#FLG1-6,R1-21,R25,IC1,J1-8,L1-2,AE1,BT1-2,#PWR1-66,SW1-2,C1-12,C17,MK1,D1-6,BATTERY1,BOOT1,RESET1,TP1,TP3,TP5-6,TP9-11,H1-4,Q1-2,F1,LS1",
     "variants": []
   },
   "sheets": [
@@ -672,6 +734,10 @@
     [
       "c91406e5-120f-48a8-b97a-0986d3c6f3a9",
       "Processor"
+    ],
+    [
+      "96af3ed3-dbc2-4fbd-8a41-9e1520950142",
+      "USB"
     ],
     [
       "f2fd4656-e8fc-41f0-9605-6dc7f9afada3",
@@ -694,8 +760,8 @@
       "Indicators"
     ],
     [
-      "258d1c87-52eb-4db1-a08b-034d459ad8b6",
-      "USB"
+      "5b4e183e-18c3-4874-b569-8f08c13d4df8",
+      "TestPoints"
     ]
   ],
   "text_variables": {},
