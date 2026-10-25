@@ -9,4 +9,5 @@
 	(lib (name "CMI-1295IC-0385T") (type "KiCad") (uri "${KIPRJMOD}/../libraries/footprints/CMI-1295IC-0385T.pretty") (options "") (descr ""))
 	(lib (name "ML414H_IV01E") (type "KiCad") (uri "${KIPRJMOD}/../libraries/footprints/ML414H_IV01E.pretty") (options "") (descr ""))
 	(lib (name "TPS3840DL18DBVR") (type "KiCad") (uri "${KIPRJMOD}/../libraries/footprints/TPS3840DL18DBVR.pretty") (options "") (descr ""))
+	(lib (name "Keystone_TestPoints") (type "KiCad") (uri "${KIPRJMOD}/../libraries/footprints/Keystone_TestPoints.pretty") (options "") (descr "Keystone 5000/5001 test points with 3D models"))
 )

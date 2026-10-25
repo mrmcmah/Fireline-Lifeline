@@ -675,6 +675,30 @@
 		(uuid "f5a1f949-e3bf-4076-b381-d41a5280367e")
 	)
 	(junction
+		(at 69.85 91.44)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "1b9430ff-a887-4be0-b4e1-74e744468cac")
+	)
+	(junction
+		(at 69.85 93.98)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "1f1235a3-52b2-4200-8294-4d8b50f167e3")
+	)
+	(junction
+		(at 69.85 88.9)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "423e4b7c-98bb-44fb-9d84-d495ab0dc69b")
+	)
+	(junction
+		(at 69.85 96.52)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "5a44daff-5b53-47ef-8384-066136de29c1")
+	)
+	(junction
 		(at 154.94 46.99)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -696,6 +720,36 @@
 	)
 	(wire
 		(pts
+			(xy 69.85 88.9) (xy 69.85 91.44)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "87d6567c-48a6-446d-b033-780b0524662e")
+	)
+	(wire
+		(pts
+			(xy 69.85 86.36) (xy 69.85 88.9)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "9f146158-14bf-4c76-b671-26ba2f526e28")
+	)
+	(wire
+		(pts
+			(xy 69.85 91.44) (xy 69.85 93.98)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "ab777cb3-5706-4516-b023-e1c3b919d5c0")
+	)
+	(wire
+		(pts
 			(xy 154.94 46.99) (xy 165.1 46.99)
 		)
 		(stroke
@@ -703,6 +757,40 @@
 			(type default)
 		)
 		(uuid "eec8474c-866a-47f0-ad2d-e5158631c89e")
+	)
+	(wire
+		(pts
+			(xy 69.85 93.98) (xy 69.85 96.52)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "f50f10bc-d0e3-4a20-840f-3bd38f6a688c")
+	)
+	(global_label "UART0_TX"
+		(shape input)
+		(at 82.55 86.36 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "054dffef-1e87-4e34-be1f-d7044c139799")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 94.5461 86.36 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
 	)
 	(global_label "LORA_RF_SW1"
 		(shape input)
@@ -741,6 +829,30 @@
 		(uuid "1d35a852-70e6-4763-9d1d-88fc6526b9ed")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 98.7795 45.72 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+	)
+	(global_label "FAULT"
+		(shape input)
+		(at 82.55 93.98 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "23aac2ad-467e-4db9-9097-3d61e6ec8f94")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 91.0386 93.98 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -872,6 +984,30 @@
 			)
 		)
 	)
+	(global_label "CHG_STAT"
+		(shape input)
+		(at 82.55 91.44 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "d28cab24-ccc8-4047-bc88-747c0fc7951e")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 94.6066 91.44 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+	)
 	(global_label "LORA_NSS"
 		(shape input)
 		(at 86.36 48.26 0)
@@ -896,6 +1032,54 @@
 			)
 		)
 	)
+	(global_label "REG_EN"
+		(shape input)
+		(at 82.55 96.52 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "f350657d-78fd-408d-a1e6-ad58fd66150b")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 92.6713 96.52 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+	)
+	(global_label "UART0_RX"
+		(shape input)
+		(at 82.55 88.9 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "ff90d22f-477e-4f66-8d66-b867f01745bf")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 94.8485 88.9 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+	)
 	(symbol
 		(lib_id "Connector:TestPoint")
 		(at 144.78 46.99 0)
@@ -907,7 +1091,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "051222cb-3de7-48a8-a8a4-ca032a494019")
-		(property "Reference" "TP9"
+		(property "Reference" "TP10"
 			(at 147.32 42.418 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -968,7 +1152,7 @@
 		(instances
 			(project "wearable-node"
 				(path "/92d0ab08-6e72-49a1-a8f3-636b46addeb8/5b4e183e-18c3-4874-b569-8f08c13d4df8"
-					(reference "TP9")
+					(reference "TP10")
 					(unit 1)
 				)
 			)
@@ -986,7 +1170,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "44aabbf3-4f72-4c96-8fb6-8b9f5fc5648c")
-		(property "Reference" "TP10"
+		(property "Reference" "TP11"
 			(at 157.48 42.4179 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1047,7 +1231,7 @@
 		(instances
 			(project "wearable-node"
 				(path "/92d0ab08-6e72-49a1-a8f3-636b46addeb8/5b4e183e-18c3-4874-b569-8f08c13d4df8"
-					(reference "TP10")
+					(reference "TP11")
 					(unit 1)
 				)
 			)
@@ -1065,7 +1249,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "557bd7c1-f221-473d-9590-d6518dd46d2c")
-		(property "Reference" "TP11"
+		(property "Reference" "TP12"
 			(at 167.64 42.4179 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1126,7 +1310,7 @@
 		(instances
 			(project "wearable-node"
 				(path "/92d0ab08-6e72-49a1-a8f3-636b46addeb8/5b4e183e-18c3-4874-b569-8f08c13d4df8"
-					(reference "TP11")
+					(reference "TP12")
 					(unit 1)
 				)
 			)
@@ -1386,6 +1570,188 @@
 			(project "wearable-node"
 				(path "/92d0ab08-6e72-49a1-a8f3-636b46addeb8/5b4e183e-18c3-4874-b569-8f08c13d4df8"
 					(reference "#PWR093")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 69.85 96.52 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "ceb9b063-13c6-4746-a349-59e9b8f7b08c")
+		(property "Reference" "#PWR094"
+			(at 69.85 102.87 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 69.85 101.6 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 69.85 96.52 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 69.85 96.52 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 69.85 96.52 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "8e062988-6adb-47b8-b97c-63ec4580a7d3")
+		)
+		(instances
+			(project "wearable-node"
+				(path "/92d0ab08-6e72-49a1-a8f3-636b46addeb8/5b4e183e-18c3-4874-b569-8f08c13d4df8"
+					(reference "#PWR094")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Connector_Generic:Conn_02x05_Odd_Even")
+		(at 74.93 91.44 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "e255d1fc-b2ac-4cb1-85c2-c340e2dcdf6c")
+		(property "Reference" "J8"
+			(at 76.2 80.01 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "Conn_02x05_Odd_Even"
+			(at 76.2 82.55 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Connector_PinSocket_2.54mm:PinSocket_2x05_P2.54mm_Vertical_SMD"
+			(at 74.93 91.44 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 74.93 91.44 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Generic connector, double row, 02x05, odd/even pin numbering scheme (row 1 odd numbers, row 2 even numbers), script generated (kicad-library-utils/schlib/autogen/connector/)"
+			(at 74.93 91.44 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "6"
+			(uuid "1f6e8d0c-250f-4f51-9a83-fb5cb885dc6c")
+		)
+		(pin "4"
+			(uuid "f61ba9f7-8c19-4101-99ca-635fc2b20b61")
+		)
+		(pin "5"
+			(uuid "ea116231-f5c1-4126-b093-213565706e0b")
+		)
+		(pin "2"
+			(uuid "85faacd4-eb53-451b-b807-b111b0087181")
+		)
+		(pin "8"
+			(uuid "c35d1419-e344-4ef5-b503-a96198d8673e")
+		)
+		(pin "7"
+			(uuid "51fe4788-8818-434a-897c-f5255551f09f")
+		)
+		(pin "3"
+			(uuid "e82a0792-dcc5-41bb-be78-b890678b39e8")
+		)
+		(pin "10"
+			(uuid "499308f4-00ef-411e-a59e-6b6fbadb9188")
+		)
+		(pin "9"
+			(uuid "aa4ab6cb-c925-4e9f-8de3-7bcb6c52235a")
+		)
+		(pin "1"
+			(uuid "c03202cd-84ae-43b8-8b70-6572aa0f0214")
+		)
+		(instances
+			(project "wearable-node"
+				(path "/92d0ab08-6e72-49a1-a8f3-636b46addeb8/5b4e183e-18c3-4874-b569-8f08c13d4df8"
+					(reference "J8")
 					(unit 1)
 				)
 			)

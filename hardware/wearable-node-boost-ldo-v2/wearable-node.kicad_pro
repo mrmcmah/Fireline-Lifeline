@@ -608,6 +608,18 @@
       {
         "netclass": "Power",
         "pattern": "*VBT2"
+      },
+      {
+        "netclass": "PowerHigh",
+        "pattern": "Net-(Q1-D)"
+      },
+      {
+        "netclass": "Power",
+        "pattern": "VBUS_CHG"
+      },
+      {
+        "netclass": "Power",
+        "pattern": "CHGMOD_IN"
       }
     ]
   },
@@ -752,7 +764,7 @@
         "uuid": "92d0ab08-6e72-49a1-a8f3-636b46addeb8"
       }
     ],
-    "used_designators": "#PWR1-93,#PWR116-118,D1-7,R1-35,#FLG1-11,J1-7,JP1-4,TP1-11,TP13,U1-8,BT1-2,C1-23,F1,FB1,H1-4,L1-2,LS1,Q1-2,SW1-4,TH1",
+    "used_designators": "#PWR1-94,#PWR116-118,D1-7,R1-35,#FLG1-11,J1-8,JP1-4,TP1-13,U1-8,BT1-2,C1-23,F1,FB1,H1-4,L1-2,LS1,Q1-2,SW1-4,TH1",
     "variants": []
   },
   "sheets": [
