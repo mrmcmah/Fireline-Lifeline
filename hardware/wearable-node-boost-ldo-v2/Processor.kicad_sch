@@ -1681,52 +1681,44 @@
 		(uuid "a5e1cfa8-bc9a-4764-8785-e4604febb1a9")
 	)
 	(no_connect
-		(at 123.19 97.79)
-		(uuid "2e81e214-5208-47bc-abfc-acb4140ec9e3")
-	)
-	(no_connect
-		(at 123.19 100.33)
-		(uuid "4439aa07-5de4-40ac-bb5d-acaeab3cb165")
-	)
-	(no_connect
-		(at 92.71 90.17)
-		(uuid "5d1e1a9d-cd0b-4f26-86ba-b42a7e9abd35")
-	)
-	(no_connect
-		(at 123.19 80.01)
-		(uuid "6056f151-e83d-4604-bfff-acd3516176d6")
-	)
-	(no_connect
-		(at 92.71 97.79)
-		(uuid "640f28d0-74c2-47fc-ae39-0d7e0dd65dd2")
-	)
-	(no_connect
-		(at 123.19 95.25)
-		(uuid "814bb696-48ce-4e4e-806c-b6a615661d99")
-	)
-	(no_connect
 		(at 123.19 118.11)
-		(uuid "88f58c5a-6419-42ce-ab87-4bd11622fd62")
-	)
-	(no_connect
-		(at 92.71 95.25)
-		(uuid "9d4cb475-4ee4-4b99-b9ba-391e594e1205")
-	)
-	(no_connect
-		(at 92.71 92.71)
-		(uuid "a60da3c9-fd78-43d1-a406-ca3bc4696e22")
-	)
-	(no_connect
-		(at 123.19 77.47)
-		(uuid "c9ec4d2d-958f-4121-983a-062cc64f3bb2")
-	)
-	(no_connect
-		(at 123.19 110.49)
-		(uuid "eda906df-3f5a-413e-8d8b-ed0f53057334")
+		(uuid "0791be05-7435-41c1-9d50-69d516ab8d92")
 	)
 	(no_connect
 		(at 123.19 115.57)
-		(uuid "fe0f2fb3-1059-43b8-91fe-4526acc005e4")
+		(uuid "3f3b448a-8577-4f2e-bd7b-07cbe9b01d11")
+	)
+	(no_connect
+		(at 123.19 107.95)
+		(uuid "45c961db-4d95-43d4-b974-07a97e703211")
+	)
+	(no_connect
+		(at 123.19 95.25)
+		(uuid "5595a02e-a921-4efb-adcb-2aaaf39df45e")
+	)
+	(no_connect
+		(at 123.19 97.79)
+		(uuid "5e380560-b16f-4bfb-befd-c995245b7652")
+	)
+	(no_connect
+		(at 123.19 85.09)
+		(uuid "73c2a6bd-672a-426c-b0f7-9e5fd80f5d47")
+	)
+	(no_connect
+		(at 123.19 100.33)
+		(uuid "8a1c6271-3bba-41e8-9bfc-d0649e7bae19")
+	)
+	(no_connect
+		(at 123.19 102.87)
+		(uuid "c93bcd65-ccac-4049-8a62-743f63bd4872")
+	)
+	(no_connect
+		(at 92.71 90.17)
+		(uuid "eb02a15b-22d2-48e8-885f-a70b2879d7bc")
+	)
+	(no_connect
+		(at 123.19 105.41)
+		(uuid "f0c5b827-30c5-4846-9f2c-95b432299749")
 	)
 	(wire
 		(pts
@@ -1878,9 +1870,33 @@
 		)
 		(uuid "e527d3bf-45f9-4f01-9341-e899eb154e8a")
 	)
+	(global_label "UART0_TX"
+		(shape output)
+		(at 123.19 77.47 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "046f1361-0926-4fa4-9436-a9ddf0220b60")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 135.1861 77.47 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+	)
 	(global_label "GPS_TXO"
 		(shape input)
-		(at 92.71 100.33 180)
+		(at 92.71 123.19 180)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -1890,7 +1906,7 @@
 		)
 		(uuid "1eb2fb57-58d4-494f-8f27-670bcd4fd48b")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 81.5001 100.33 0)
+			(at 81.5001 123.19 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1904,7 +1920,7 @@
 	)
 	(global_label "GREEN_LED"
 		(shape output)
-		(at 92.71 120.65 180)
+		(at 92.71 92.71 180)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -1914,7 +1930,7 @@
 		)
 		(uuid "26e5ef68-7ddc-463c-8a6e-d4422802432f")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 79.1416 120.65 0)
+			(at 79.1416 92.71 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1928,7 +1944,7 @@
 	)
 	(global_label "I2C_SDA"
 		(shape bidirectional)
-		(at 123.19 120.65 0)
+		(at 123.19 113.03 0)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -1938,7 +1954,7 @@
 		)
 		(uuid "41c4bfbd-5cfd-42db-8f1b-9cf0fdfc06ec")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 134.9065 120.65 0)
+			(at 134.9065 113.03 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1976,7 +1992,7 @@
 	)
 	(global_label "I2C_SCL"
 		(shape output)
-		(at 123.19 123.19 0)
+		(at 123.19 110.49 0)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -1986,7 +2002,7 @@
 		)
 		(uuid "45006d81-8958-458c-8169-0055f0e88d77")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 133.7347 123.19 0)
+			(at 133.7347 110.49 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2000,17 +2016,17 @@
 	)
 	(global_label "LORA_RST"
 		(shape output)
-		(at 123.19 113.03 0)
+		(at 92.71 118.11 180)
 		(fields_autoplaced yes)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
-			(justify left)
+			(justify right)
 		)
 		(uuid "4b9f524d-6518-462c-89e5-60a318ff3191")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 135.3071 113.03 0)
+			(at 80.5929 118.11 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2018,7 +2034,7 @@
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
+				(justify right)
 			)
 		)
 	)
@@ -2048,7 +2064,7 @@
 	)
 	(global_label "GPS_RXI"
 		(shape output)
-		(at 92.71 102.87 180)
+		(at 92.71 120.65 180)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -2058,7 +2074,7 @@
 		)
 		(uuid "4ddd114f-50bc-47f9-a4fb-b62318150bfc")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 81.9234 102.87 0)
+			(at 81.9234 120.65 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2072,17 +2088,17 @@
 	)
 	(global_label "GPS_INT"
 		(shape output)
-		(at 123.19 82.55 0)
+		(at 92.71 97.79 180)
 		(fields_autoplaced yes)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
-			(justify left)
+			(justify right)
 		)
 		(uuid "5d90a3c8-b617-4383-92d1-73719e601775")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 133.7952 82.55 0)
+			(at 82.1048 97.79 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2090,7 +2106,7 @@
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
+				(justify right)
 			)
 		)
 	)
@@ -2118,9 +2134,9 @@
 			)
 		)
 	)
-	(global_label "GPS_RESET"
+	(global_label "UART0_RX"
 		(shape output)
-		(at 123.19 85.09 0)
+		(at 123.19 80.01 0)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -2128,9 +2144,9 @@
 			)
 			(justify left)
 		)
-		(uuid "72e3eda5-d792-4dd4-a073-717e95fb4516")
+		(uuid "729011e4-b7a2-4841-a6eb-d644b7cd6013")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 136.6374 85.09 0)
+			(at 135.4885 80.01 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2139,6 +2155,30 @@
 					(size 1.27 1.27)
 				)
 				(justify left)
+			)
+		)
+	)
+	(global_label "GPS_RESET"
+		(shape output)
+		(at 92.71 95.25 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "72e3eda5-d792-4dd4-a073-717e95fb4516")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 79.2626 95.25 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
 			)
 		)
 	)
@@ -2192,7 +2232,7 @@
 	)
 	(global_label "LORA_DIO1"
 		(shape input)
-		(at 123.19 105.41 0)
+		(at 123.19 92.71 0)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -2202,7 +2242,7 @@
 		)
 		(uuid "9a2209c2-2036-454e-8de8-68ef53339d55")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 136.2748 105.41 0)
+			(at 136.2748 92.71 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2216,7 +2256,7 @@
 	)
 	(global_label "VBAT_SENSE"
 		(shape input)
-		(at 92.71 85.09 180)
+		(at 92.71 102.87 180)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -2226,7 +2266,7 @@
 		)
 		(uuid "9d47ad9d-f8bc-4c52-984e-a4c2d3355d42")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 78.2949 85.09 0)
+			(at 78.2949 102.87 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2264,17 +2304,17 @@
 	)
 	(global_label "PANIC_BTN"
 		(shape input)
-		(at 123.19 92.71 0)
+		(at 92.71 85.09 180)
 		(fields_autoplaced yes)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
-			(justify left)
+			(justify right)
 		)
 		(uuid "c04566aa-a510-4a6c-8309-b82287800df7")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 136.2748 92.71 0)
+			(at 79.6252 85.09 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2282,13 +2322,13 @@
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
+				(justify right)
 			)
 		)
 	)
 	(global_label "GPS_PPS"
 		(shape input)
-		(at 92.71 123.19 180)
+		(at 92.71 100.33 180)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -2298,7 +2338,7 @@
 		)
 		(uuid "cf696f4a-ef36-4076-b889-f38c748b3bd9")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 81.2582 123.19 0)
+			(at 81.2582 100.33 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2360,7 +2400,7 @@
 	)
 	(global_label "LORA_BUSY"
 		(shape input)
-		(at 123.19 107.95 0)
+		(at 123.19 123.19 0)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -2370,7 +2410,7 @@
 		)
 		(uuid "e1c2a022-29b7-4ba9-811c-950386bde7e0")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 136.7586 107.95 0)
+			(at 136.7586 123.19 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2384,17 +2424,17 @@
 	)
 	(global_label "CHG_FAULT"
 		(shape input)
-		(at 92.71 118.11 180)
+		(at 123.19 82.55 0)
 		(fields_autoplaced yes)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
-			(justify right)
+			(justify left)
 		)
 		(uuid "e542f69e-1469-47da-b267-f96c9be4d9f1")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 79.3833 118.11 0)
+			(at 136.5167 82.55 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2402,13 +2442,13 @@
 				(font
 					(size 1.27 1.27)
 				)
-				(justify right)
+				(justify left)
 			)
 		)
 	)
 	(global_label "LORA_RF_SW1"
 		(shape output)
-		(at 123.19 102.87 0)
+		(at 123.19 120.65 0)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -2418,7 +2458,7 @@
 		)
 		(uuid "ecd6f076-3bcb-4809-80f6-150fce0fe807")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 139.0566 102.87 0)
+			(at 139.0566 120.65 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)

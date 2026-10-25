@@ -620,6 +620,26 @@
       {
         "netclass": "Power",
         "pattern": "CHGMOD_IN"
+      },
+      {
+        "netclass": "Power",
+        "pattern": "VBOOST_MOD"
+      },
+      {
+        "netclass": "Power",
+        "pattern": "VLDO_IN"
+      },
+      {
+        "netclass": "Power",
+        "pattern": "Net-(J4-Pin_3)"
+      },
+      {
+        "netclass": "Power",
+        "pattern": "GPSMOD_VCC"
+      },
+      {
+        "netclass": "Power",
+        "pattern": "VBAT_SENSE"
       }
     ]
   },

@@ -4029,7 +4029,7 @@
 		)
 		(uuid "a2e7a527-513c-4dcb-950d-5f455074fe1a")
 	)
-	(text_box "JP2: 3.3V Source Select"
+	(text_box "JP2: LDO Source Select"
 		(exclude_from_sim no)
 		(at 184.15 134.62 0)
 		(size 74.93 27.94)
