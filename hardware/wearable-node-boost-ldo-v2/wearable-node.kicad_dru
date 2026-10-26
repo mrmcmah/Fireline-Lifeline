@@ -1,0 +1,4 @@
+(version 1)
+(rule "SOT-563 fine pitch U5"
+  (constraint clearance (min 0.15mm))
+  (condition "A.memberOfFootprint('U5') && B.memberOfFootprint('U5')"))

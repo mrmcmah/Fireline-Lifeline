@@ -1,54 +1,219 @@
-
-(footprint SEIKO_ML414H_IV01E (layer F.Cu) (tedit 6ACC4DEA)
-  (descr "")
-  (attr smd)
-  (fp_text reference REF** (at 0.636025 -4.706525 0) (layer F.SilkS)
-    (effects (font (size 1.40224409449 1.40224409449) (thickness 0.15)))
-  )
-  (fp_text value SEIKO_ML414H_IV01E (at 12.19213 4.19105 0) (layer F.Fab)
-    (effects (font (size 1.40001574803 1.40001574803) (thickness 0.15)))
-  )
-  (pad 2 smd rect (at 0.65 1.85) (size 4.1 1.7) (layers F.Cu F.Mask F.Paste) (solder_mask_margin 0.102))
-  (pad 1 smd custom (at 2.1 -2.1) (size 1.0 1.0) (layers F.Cu) (options (clearance outline) (anchor rect))
-    (primitives
-      (gr_poly
-        (pts
-          (xy -1.8 -0.6)
-          (xy 0.6 -0.6)
-          (xy 0.6 1.8)
-        ) (width 0.0001)
-      )
-    )
-  )
-  (fp_line (start 0.0 -2.4) (end 2.4 -2.4) (layer F.Fab) (width 0.127))
-  (fp_line (start 2.4 -2.4) (end 2.4 0.0) (layer F.Fab) (width 0.127))
-  (fp_arc (start 0.0 0.0) (end 0.0 -2.4) (angle -270.0) (layer F.Fab) (width 0.127))
-  (fp_poly
-    (pts
-      (xy 0.3 -2.7)
-      (xy 2.7 -2.7)
-      (xy 2.7 -0.3)
-    ) (layer F.Paste) (width 0.0001)
-  )
-  (fp_poly
-    (pts
-      (xy 0.0 -2.8)
-      (xy 2.8 -2.8)
-      (xy 2.8 0.0)
-    ) (layer F.Mask) (width 0.0001)
-  )
-  (fp_arc (start -0.00828860400635 -0.00513672605235) (end 0.06 -2.4) (angle -135.0) (layer F.SilkS) (width 0.127))
-  (fp_arc (start -0.63391603257 -0.118846136471) (end 2.26 0.83) (angle -20.0) (layer F.SilkS) (width 0.127))
-  (fp_line (start -2.65 -2.95) (end 2.95 -2.95) (layer F.CrtYd) (width 0.05))
-  (fp_line (start 2.95 -2.95) (end 2.95 2.95) (layer F.CrtYd) (width 0.05))
-  (fp_line (start 2.95 2.95) (end -2.65 2.95) (layer F.CrtYd) (width 0.05))
-  (fp_line (start -2.65 2.95) (end -2.65 -2.95) (layer F.CrtYd) (width 0.05))
-  (fp_text user "+" (at 3.30504 -0.762702) (layer F.SilkS)
-    (effects (font (size 1.40129133858 1.40129133858) (thickness 0.15)))
-  )
-  (model "${KIPRJMOD}/../libraries/3dmodels/ML414H_IV01E.step"
-    (offset (xyz 0 0 0))
-    (scale (xyz 1 1 1))
-    (rotate (xyz 0 0 0))
-  )
+(footprint "SEIKO_ML414H_IV01E"
+	(version 20260206)
+	(generator "pcbnew")
+	(generator_version "10.0")
+	(layer "F.Cu")
+	(property "Reference" "REF**"
+		(at 0.636025 -4.706525 0)
+		(layer "F.SilkS")
+		(uuid "23ead622-72c0-4abb-ab32-c9084973844e")
+		(effects
+			(font
+				(size 1.402244 1.402244)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Value" "SEIKO_ML414H_IV01E"
+		(at 12.19213 4.19105 0)
+		(layer "F.Fab")
+		(uuid "0b2aafde-401a-4772-bc20-22c77d58cc41")
+		(effects
+			(font
+				(size 1.400016 1.400016)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "eeae932a-6769-471a-ba08-fc8bddc80acd")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(property "Description" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "1417fba8-4285-458d-9342-6df543c5a4ea")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(attr smd)
+	(duplicate_pad_numbers_are_jumpers no)
+	(fp_poly
+		(pts
+			(xy 0 -2.8) (xy 2.8 -2.8) (xy 2.8 0)
+		)
+		(stroke
+			(width 0.0001)
+			(type solid)
+		)
+		(fill yes)
+		(layer "F.Mask")
+		(uuid "0aeaf00d-500f-4871-9d62-ea992a727cc3")
+	)
+	(fp_arc
+		(start -1.75 1.639999)
+		(mid -2.19472 -0.984702)
+		(end 0.06 -2.4)
+		(stroke
+			(width 0.127)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "9796f352-5ac4-4091-bb80-128dcb2ee858")
+	)
+	(fp_arc
+		(start 2.41 -0.217)
+		(mid 2.3808 0.313062)
+		(end 2.26 0.83)
+		(stroke
+			(width 0.127)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "f8523961-e90b-489a-b0ef-8622623b84bb")
+	)
+	(fp_poly
+		(pts
+			(xy 0.3 -2.7) (xy 2.7 -2.7) (xy 2.7 -0.3)
+		)
+		(stroke
+			(width 0.0001)
+			(type solid)
+		)
+		(fill yes)
+		(layer "F.Paste")
+		(uuid "1d5cb675-726b-42d0-805a-8b217d775733")
+	)
+	(fp_line
+		(start -2.65 -2.95)
+		(end 2.95 -2.95)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "3997f051-ebb6-46bb-8bec-3335162eb88f")
+	)
+	(fp_line
+		(start -2.65 2.95)
+		(end -2.65 -2.95)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "1fa33692-43e5-4567-acd1-9c65e4ecaa9a")
+	)
+	(fp_line
+		(start 2.95 -2.95)
+		(end 2.95 2.95)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "2ea497bc-e043-474c-b148-b0ed2446d258")
+	)
+	(fp_line
+		(start 2.95 2.95)
+		(end -2.65 2.95)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "c7fb74e9-9df0-496c-a0d1-def6db45cd51")
+	)
+	(fp_line
+		(start 0 -2.4)
+		(end 2.4 -2.4)
+		(stroke
+			(width 0.127)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "0af74591-ebd2-4434-8611-bab02a80d956")
+	)
+	(fp_line
+		(start 2.4 -2.4)
+		(end 2.4 0)
+		(stroke
+			(width 0.127)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "93d40f80-c297-4607-8c18-99164cb4fe90")
+	)
+	(fp_arc
+		(start 2.4 0)
+		(mid -1.697056 1.697056)
+		(end 0 -2.4)
+		(stroke
+			(width 0.127)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "98e0b205-0b4c-4da3-b5d1-4918a357ac3c")
+	)
+	(fp_text user "+"
+		(at 3.30504 -0.762702 0)
+		(layer "F.SilkS")
+		(uuid "1f042022-0050-4ffa-937b-b805e5ee8dd4")
+		(effects
+			(font
+				(size 1.401291 1.401291)
+				(thickness 0.15)
+			)
+		)
+	)
+	(pad "1" smd custom
+		(at 2.1 -2.1)
+		(size 1 1)
+		(layers "F.Cu")
+		(clearance 0.4)
+		(options
+			(clearance outline)
+			(anchor rect)
+		)
+		(primitives
+			(gr_poly
+				(pts
+					(xy -1.8 -0.6) (xy 0.6 -0.6) (xy 0.6 1.8)
+				)
+				(width 0.0001)
+				(fill yes)
+			)
+		)
+		(uuid "c4c9a732-dcd2-47d9-89c9-2311ab50705a")
+	)
+	(pad "2" smd rect
+		(at 0.65 1.85)
+		(size 4.1 1.7)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(solder_mask_margin 0.102)
+		(uuid "dd1d92c4-7501-406a-8940-463249e7be15")
+	)
+	(embedded_fonts no)
+	(model "${KIPRJMOD}/../libraries/3dmodels/ML414H_IV01E.step"
+		(offset
+			(xyz 0 0 0)
+		)
+		(scale
+			(xyz 1 1 1)
+		)
+		(rotate
+			(xyz 0 0 0)
+		)
+	)
 )

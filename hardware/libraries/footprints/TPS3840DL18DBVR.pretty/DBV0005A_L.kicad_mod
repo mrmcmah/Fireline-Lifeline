@@ -83,8 +83,6 @@
   (fp_line (start 0.799457 -0.737974) (end 0.799457 -1.138024) (layer "F.Fab") (width 0.127))
   (fp_line (start 1.421757 -0.737974) (end 1.421757 -1.138024) (layer "F.Fab") (width 0.127))
   (fp_line (start 1.197729 -1.138024) (end 1.421757 -1.138024) (layer "F.Fab") (width 0.127))
-  (fp_line (start 0 0.499999) (end 0 -0.500002) (layer "F.CrtYd") (width 0.1))
-  (fp_line (start -0.500002 0) (end 0.499999 0) (layer "F.CrtYd") (width 0.1))
   (fp_line (start -1.750002 1.649999) (end 1.749999 1.649999) (layer "F.CrtYd") (width 0.05))
   (fp_line (start -1.750002 -1.650002) (end 1.749999 -1.650002) (layer "F.CrtYd") (width 0.05))
   (fp_line (start 1.749999 1.649999) (end 1.749999 -1.650002) (layer "F.CrtYd") (width 0.05))
