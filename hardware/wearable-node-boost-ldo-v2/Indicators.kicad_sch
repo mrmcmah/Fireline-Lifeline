@@ -2345,7 +2345,7 @@
 			(embedded_fonts no)
 		)
 	)
-	(text "GREEN LED (D3): Powered On (+3V3 Rail)\n\n\n\n\n\n\n\nBATTERY LED (GREEN_LED GPIO): blink pattern = state\nsteady = good | slow blink = low\nfast blink = critical | off = shut down\nThresholds and rates set in firmware\n\n\n\n\nORANGE LED: Charging (charger STAT pulls low = on)\nCHG_STAT also read by MCU; 100k pull-up to 3V3"
+	(text "GREEN LED (D4): Powered On (+3V3 rail, R31 10k). JP5 open = off, bridge to enable\n\n\n\n\n\n\n\nBATTERY LED (D5, GREEN_LED on IO4, R32 330 ohm): blink pattern = state\nsteady = good | slow blink = low\nfast blink = critical | off = shut down\nThresholds and rates set in firmware\n\n\n\n\nORANGE LED (D7): Charging (BQ25171 STAT2 pulls low = on, R34 1k from VBUS)\nCHG_STAT also read by MCU on IO9 through R2 1k; R33 100k pull-up to +3V3"
 		(exclude_from_sim no)
 		(at 221.488 72.39 0)
 		(effects
@@ -2781,7 +2781,7 @@
 			)
 		)
 	)
-	(global_label "GREEN_LED"
+	(global_label "LED"
 		(shape input)
 		(at 172.72 63.5 180)
 		(fields_autoplaced yes)
@@ -2793,7 +2793,7 @@
 		)
 		(uuid "90bfaffb-42ba-4087-a89a-b3f43d85f9c1")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 159.1516 63.5 0)
+			(at 166.2877 63.5 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3032,7 +3032,7 @@
 				)
 			)
 		)
-		(property "Value" "ORANGE"
+		(property "Value" "CHG"
 			(at 187.0075 105.41 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3177,86 +3177,6 @@
 			(project "wearable-node"
 				(path "/92d0ab08-6e72-49a1-a8f3-636b46addeb8/22d97297-0573-4344-aed4-0f7bfe74db5c"
 					(reference "R35")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Jumper:SolderJumper_2_Open")
-		(at 177.8 45.72 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "34517c9e-630e-45df-9569-6ad7b876f2ec")
-		(property "Reference" "JP5"
-			(at 177.8 39.37 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "SolderJumper_2_Open"
-			(at 177.8 41.91 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "Jumper:SolderJumper-2_P1.3mm_Open_RoundedPad1.0x1.5mm"
-			(at 177.8 45.72 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 177.8 53.34 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Solder Jumper, 2-pole, open"
-			(at 177.8 50.8 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "2"
-			(uuid "3070247a-cdf3-451f-bcec-c1f4e565ba00")
-		)
-		(pin "1"
-			(uuid "530ba041-c39a-42e6-80bb-03ac6400a9cb")
-		)
-		(instances
-			(project "wearable-node"
-				(path "/92d0ab08-6e72-49a1-a8f3-636b46addeb8/22d97297-0573-4344-aed4-0f7bfe74db5c"
-					(reference "JP5")
 					(unit 1)
 				)
 			)
@@ -3742,6 +3662,86 @@
 			(project "wearable-node"
 				(path "/92d0ab08-6e72-49a1-a8f3-636b46addeb8/22d97297-0573-4344-aed4-0f7bfe74db5c"
 					(reference "D4")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Jumper:SolderJumper_2_Open")
+		(at 177.8 45.72 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "7110dbac-d56b-47ad-ae90-7a48ce06eda9")
+		(property "Reference" "JP5"
+			(at 177.8 39.37 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "SolderJumper_2_Open"
+			(at 177.8 41.91 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Jumper:SolderJumper-2_P1.3mm_Open_RoundedPad1.0x1.5mm"
+			(at 177.8 45.72 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 177.8 53.34 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Solder Jumper, 2-pole, open"
+			(at 177.8 50.8 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "e6b04a0d-1219-48f2-b2ed-c55df15ee975")
+		)
+		(pin "2"
+			(uuid "0f74d88e-3496-46ca-92ff-6505c869418b")
+		)
+		(instances
+			(project "wearable-node"
+				(path "/92d0ab08-6e72-49a1-a8f3-636b46addeb8/22d97297-0573-4344-aed4-0f7bfe74db5c"
+					(reference "JP5")
 					(unit 1)
 				)
 			)
@@ -4921,7 +4921,7 @@
 				)
 			)
 		)
-		(property "Value" "GREEN"
+		(property "Value" "LED"
 			(at 193.3575 58.42 0)
 			(show_name no)
 			(do_not_autoplace no)
