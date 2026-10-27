@@ -3931,8 +3931,8 @@
 	)
 	(text_box "TPS74601: 3.30 V LDO"
 		(exclude_from_sim no)
-		(at 262.89 134.62 0)
-		(size 91.44 58.42)
+		(at 262.89 132.08 0)
+		(size 91.44 60.96)
 		(margins 0.9525 0.9525 0.9525 0.9525)
 		(stroke
 			(width 0)
@@ -4230,6 +4230,12 @@
 		(uuid "6df0791d-371a-4963-aac6-f749b41bfde1")
 	)
 	(junction
+		(at 314.96 149.86)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "738973b0-ce92-48c2-b868-75dbde425170")
+	)
+	(junction
 		(at 279.4 31.75)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -4506,6 +4512,16 @@
 			(type default)
 		)
 		(uuid "22921b89-36df-4458-9d77-92e5687c9b47")
+	)
+	(wire
+		(pts
+			(xy 314.96 149.86) (xy 325.12 149.86)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "22cf863b-17e8-4769-990e-5a6569ae1e40")
 	)
 	(wire
 		(pts
@@ -4859,16 +4875,6 @@
 	)
 	(wire
 		(pts
-			(xy 313.69 149.86) (xy 316.23 149.86)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "835fb2f6-92be-464b-b113-54953fcfe9d2")
-	)
-	(wire
-		(pts
 			(xy 45.72 41.91) (xy 48.26 41.91)
 		)
 		(stroke
@@ -5009,6 +5015,16 @@
 	)
 	(wire
 		(pts
+			(xy 314.96 149.86) (xy 313.69 149.86)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "acc63894-ba56-4338-8151-f0108097a76b")
+	)
+	(wire
+		(pts
 			(xy 72.39 166.37) (xy 77.47 166.37)
 		)
 		(stroke
@@ -5139,6 +5155,16 @@
 	)
 	(wire
 		(pts
+			(xy 325.12 146.05) (xy 325.12 149.86)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "da114ebd-f6c9-4d25-bfa6-5def7935e7e6")
+	)
+	(wire
+		(pts
 			(xy 38.1 41.91) (xy 34.29 41.91)
 		)
 		(stroke
@@ -5236,6 +5262,16 @@
 			(type default)
 		)
 		(uuid "f7127748-93c5-4c41-87ea-f601688a2936")
+	)
+	(label "PG"
+		(at 323.85 149.86 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "cd33bd19-a3fd-4cb4-bab9-4482a9844fe3")
 	)
 	(global_label "VBAT_SENSE"
 		(shape output)
@@ -6283,7 +6319,7 @@
 	)
 	(symbol
 		(lib_id "power:+3V3")
-		(at 316.23 142.24 0)
+		(at 325.12 138.43 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -6293,7 +6329,7 @@
 		(dnp no)
 		(uuid "206e6d04-06ec-4f5e-84be-1c25717a79a5")
 		(property "Reference" "#PWR034"
-			(at 316.23 138.43 0)
+			(at 325.12 134.62 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6304,7 +6340,7 @@
 			)
 		)
 		(property "Value" "+3V3"
-			(at 316.23 138.684 0)
+			(at 325.12 134.874 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -6314,7 +6350,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 316.23 142.24 0)
+			(at 325.12 138.43 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6325,7 +6361,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 316.23 142.24 0)
+			(at 325.12 138.43 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6336,7 +6372,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"+3V3\""
-			(at 316.23 142.24 0)
+			(at 325.12 138.43 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7548,7 +7584,7 @@
 	)
 	(symbol
 		(lib_id "Device:R_US")
-		(at 316.23 146.05 0)
+		(at 325.12 142.24 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -7558,7 +7594,7 @@
 		(dnp no)
 		(uuid "588786c1-c32d-4868-9af6-3ace99e2f342")
 		(property "Reference" "R10"
-			(at 318.77 144.78 0)
+			(at 327.66 140.97 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -7569,7 +7605,7 @@
 			)
 		)
 		(property "Value" "100k"
-			(at 318.77 147.32 0)
+			(at 327.66 143.51 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -7580,7 +7616,7 @@
 			)
 		)
 		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
-			(at 316.23 146.05 0)
+			(at 325.12 142.24 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7591,7 +7627,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 316.23 146.05 0)
+			(at 325.12 142.24 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7602,7 +7638,7 @@
 			)
 		)
 		(property "Description" "Resistor, US symbol"
-			(at 316.23 146.05 0)
+			(at 325.12 142.24 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8425,7 +8461,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "72f9300b-f197-44a4-a971-6fed21a495c5")
-		(property "Reference" "TP8"
+		(property "Reference" "TP11"
 			(at 200.66 246.8879 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8486,7 +8522,7 @@
 		(instances
 			(project "wearable-node"
 				(path "/92d0ab08-6e72-49a1-a8f3-636b46addeb8/f2fd4656-e8fc-41f0-9605-6dc7f9afada3"
-					(reference "TP8")
+					(reference "TP11")
 					(unit 1)
 				)
 			)
@@ -8819,7 +8855,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "7a31cd95-89aa-4d39-bec4-eb772d95c4df")
-		(property "Reference" "TP6"
+		(property "Reference" "TP9"
 			(at 330.2 147.8279 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8880,7 +8916,7 @@
 		(instances
 			(project "wearable-node"
 				(path "/92d0ab08-6e72-49a1-a8f3-636b46addeb8/f2fd4656-e8fc-41f0-9605-6dc7f9afada3"
-					(reference "TP6")
+					(reference "TP9")
 					(unit 1)
 				)
 			)
@@ -9450,7 +9486,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "8870071e-5b08-47a3-8b9d-379c0a203ecb")
-		(property "Reference" "TP5"
+		(property "Reference" "TP7"
 			(at 218.44 144.0179 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9511,7 +9547,7 @@
 		(instances
 			(project "wearable-node"
 				(path "/92d0ab08-6e72-49a1-a8f3-636b46addeb8/f2fd4656-e8fc-41f0-9605-6dc7f9afada3"
-					(reference "TP5")
+					(reference "TP7")
 					(unit 1)
 				)
 			)
@@ -9929,7 +9965,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "9bffd748-bd31-48bf-9611-4dba4cf7d1b9")
-		(property "Reference" "TP7"
+		(property "Reference" "TP10"
 			(at 87.63 151.892 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9990,7 +10026,7 @@
 		(instances
 			(project "wearable-node"
 				(path "/92d0ab08-6e72-49a1-a8f3-636b46addeb8/f2fd4656-e8fc-41f0-9605-6dc7f9afada3"
-					(reference "TP7")
+					(reference "TP10")
 					(unit 1)
 				)
 			)
@@ -10243,7 +10279,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "a12fa0de-4845-4713-aaf1-9bbd2ee59d6d")
-		(property "Reference" "TP2"
+		(property "Reference" "TP4"
 			(at 152.4 100.8379 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10304,7 +10340,7 @@
 		(instances
 			(project "wearable-node"
 				(path "/92d0ab08-6e72-49a1-a8f3-636b46addeb8/f2fd4656-e8fc-41f0-9605-6dc7f9afada3"
-					(reference "TP2")
+					(reference "TP4")
 					(unit 1)
 				)
 			)
@@ -10382,6 +10418,85 @@
 			(project "wearable-node"
 				(path "/92d0ab08-6e72-49a1-a8f3-636b46addeb8/f2fd4656-e8fc-41f0-9605-6dc7f9afada3"
 					(reference "#PWR033")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Connector:TestPoint")
+		(at 314.96 149.86 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "a8cd6ebb-249e-4239-97ca-57eb7c7ae23c")
+		(property "Reference" "TP8"
+			(at 317.5 145.2879 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "PG"
+			(at 317.5 147.8279 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "TestPoint:TestPoint_Pad_D1.0mm"
+			(at 320.04 149.86 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 320.04 149.86 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "test point"
+			(at 314.96 149.86 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "8999f2c5-731e-492d-bf0d-06a886d8c35e")
+		)
+		(instances
+			(project "wearable-node"
+				(path "/92d0ab08-6e72-49a1-a8f3-636b46addeb8/f2fd4656-e8fc-41f0-9605-6dc7f9afada3"
+					(reference "TP8")
 					(unit 1)
 				)
 			)
@@ -10805,7 +10920,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "b1bfdbf4-f584-48ba-9987-7eaaccf28790")
-		(property "Reference" "TP4"
+		(property "Reference" "TP6"
 			(at 60.96 104.6479 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10866,7 +10981,7 @@
 		(instances
 			(project "wearable-node"
 				(path "/92d0ab08-6e72-49a1-a8f3-636b46addeb8/f2fd4656-e8fc-41f0-9605-6dc7f9afada3"
-					(reference "TP4")
+					(reference "TP6")
 					(unit 1)
 				)
 			)
@@ -10962,7 +11077,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "b717d76f-509f-426d-97a4-b55504b7b944")
-		(property "Reference" "TP3"
+		(property "Reference" "TP5"
 			(at 241.3 103.3779 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11023,7 +11138,7 @@
 		(instances
 			(project "wearable-node"
 				(path "/92d0ab08-6e72-49a1-a8f3-636b46addeb8/f2fd4656-e8fc-41f0-9605-6dc7f9afada3"
-					(reference "TP3")
+					(reference "TP5")
 					(unit 1)
 				)
 			)
