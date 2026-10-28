@@ -3775,7 +3775,7 @@
 		(at 152.95 78 -90)
 		(descr "SMD pad as test Point, diameter 1.0mm")
 		(tags "test point SMD pad")
-		(property "Reference" "TP2"
+		(property "Reference" "TP1"
 			(at 0 -1.448 90)
 			(layer "F.Fab")
 			(uuid "610e579e-c887-4769-ba22-5d348b2920e7")
@@ -4783,6 +4783,7 @@
 		)
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Connector_PinHeader_2.54mm.3dshapes/PinHeader_1x02_P2.54mm_Vertical.step"
+			(hide yes)
 			(offset
 				(xyz 0 0 0)
 			)
@@ -12722,7 +12723,7 @@
 		(at 178.6 74.85 180)
 		(descr "SMD pad as test Point, diameter 1.0mm")
 		(tags "test point SMD pad")
-		(property "Reference" "TP1"
+		(property "Reference" "TP2"
 			(at 0 -1.448 0)
 			(layer "F.Fab")
 			(uuid "39366874-73ae-45ae-8277-181fa0b69cac")
@@ -24819,33 +24820,27 @@
 		(path "/f2fd4656-e8fc-41f0-9605-6dc7f9afada3/18bf6e5d-4a21-4a93-abb4-5b4e9f4a9791")
 		(sheetname "/PowerSupply/")
 		(sheetfile "PowerSupply.kicad_sch")
-		(units
-			(unit
-				(name "A")
-				(pins "P" "N")
-			)
-		)
 		(attr through_hole)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
-			(start 42.75 -4)
-			(end 42.75 -5)
+			(start 42.75 -3.75)
+			(end 42.75 -4.75)
+			(stroke
+				(width 0.127)
+				(type solid)
+			)
+			(layer "B.SilkS")
+			(uuid "e14c3eb6-801d-4fda-a821-5e0e3384e00f")
+		)
+		(fp_line
+			(start 42.25 -4.25)
+			(end 43.25 -4.25)
 			(stroke
 				(width 0.127)
 				(type solid)
 			)
 			(layer "B.SilkS")
 			(uuid "f77a293c-b8f4-4f27-866e-7d5541750b5f")
-		)
-		(fp_line
-			(start 42.25 -4.5)
-			(end 43.25 -4.5)
-			(stroke
-				(width 0.127)
-				(type solid)
-			)
-			(layer "B.SilkS")
-			(uuid "76c94289-cfd8-46ca-be70-6dfdc997db96")
 		)
 		(fp_line
 			(start 38.525 10.325)
@@ -24908,14 +24903,14 @@
 			(uuid "9d42f124-fce1-4e65-86d2-980a708b8de2")
 		)
 		(fp_line
-			(start -43.25 -4)
-			(end -42.25 -4)
+			(start -43.25 -4.25)
+			(end -42.25 -4.25)
 			(stroke
 				(width 0.127)
 				(type solid)
 			)
 			(layer "B.SilkS")
-			(uuid "e14c3eb6-801d-4fda-a821-5e0e3384e00f")
+			(uuid "76c94289-cfd8-46ca-be70-6dfdc997db96")
 		)
 		(fp_line
 			(start 43.65 3.485)
@@ -27594,6 +27589,54 @@
 				(thickness 0.15)
 			)
 			(justify left bottom)
+		)
+	)
+	(gr_text "GND"
+		(at 143.95 68.04 0)
+		(layer "B.SilkS")
+		(uuid "ad073885-fe62-4cd6-b1b1-9abe30feb73f")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+			(justify mirror)
+		)
+	)
+	(gr_text "GND"
+		(at 143.95 70.58 0)
+		(layer "B.SilkS")
+		(uuid "27317243-2206-41cf-b4b2-289ac24a4943")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+			(justify mirror)
+		)
+	)
+	(gr_text "TX"
+		(at 155.280953 60.42 0)
+		(layer "B.SilkS")
+		(uuid "e8b695e7-4dd1-4099-9206-abf0532b65b9")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+			(justify mirror)
+		)
+	)
+	(gr_text "RX"
+		(at 155.4 62.96 0)
+		(layer "B.SilkS")
+		(uuid "d521edb5-d4ad-414b-bdb2-aa48abc37cc9")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+			(justify mirror)
 		)
 	)
 	(dimension
@@ -33834,38 +33877,6 @@
 		(uuid "e2c01e98-e117-45c9-a3cc-e743aa7327ec")
 	)
 	(segment
-		(start 177.3 61.05)
-		(end 177.3 62.525)
-		(width 0.2)
-		(layer "F.Cu")
-		(net "Net-(JP5-A)")
-		(uuid "37f45b2e-d7b3-4122-9992-d21b95d20013")
-	)
-	(via
-		(at 177.3 61.05)
-		(size 0.6)
-		(drill 0.3)
-		(layers "F.Cu" "B.Cu")
-		(net "Net-(JP5-A)")
-		(uuid "e66fb02e-6a2f-4403-8558-c5deee7a6337")
-	)
-	(segment
-		(start 176.75 60.5)
-		(end 177.3 61.05)
-		(width 0.2)
-		(layer "B.Cu")
-		(net "Net-(JP5-A)")
-		(uuid "17aceb66-818a-4a29-8285-85331f957613")
-	)
-	(segment
-		(start 176.75 59.45)
-		(end 176.75 60.5)
-		(width 0.2)
-		(layer "B.Cu")
-		(net "Net-(JP5-A)")
-		(uuid "877754d3-3dd3-4962-b713-e513d1c1aafd")
-	)
-	(segment
 		(start 136.9175 87.41)
 		(end 135.855 87.41)
 		(width 0.2)
@@ -35312,6 +35323,38 @@
 		(layer "B.Cu")
 		(net "UART0_TX")
 		(uuid "a36c29bb-2671-492e-8c1e-9c17c6362952")
+	)
+	(segment
+		(start 177.3 61.05)
+		(end 177.3 62.525)
+		(width 0.2)
+		(layer "F.Cu")
+		(net "Net-(JP5-A)")
+		(uuid "37f45b2e-d7b3-4122-9992-d21b95d20013")
+	)
+	(via
+		(at 177.3 61.05)
+		(size 0.6)
+		(drill 0.3)
+		(layers "F.Cu" "B.Cu")
+		(net "Net-(JP5-A)")
+		(uuid "e66fb02e-6a2f-4403-8558-c5deee7a6337")
+	)
+	(segment
+		(start 176.75 60.5)
+		(end 177.3 61.05)
+		(width 0.2)
+		(layer "B.Cu")
+		(net "Net-(JP5-A)")
+		(uuid "17aceb66-818a-4a29-8285-85331f957613")
+	)
+	(segment
+		(start 176.75 59.45)
+		(end 176.75 60.5)
+		(width 0.2)
+		(layer "B.Cu")
+		(net "Net-(JP5-A)")
+		(uuid "877754d3-3dd3-4962-b713-e513d1c1aafd")
 	)
 	(segment
 		(start 124.24 96.25)

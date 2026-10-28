@@ -2707,7 +2707,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "1ae0a1a1-9cae-477b-92f9-b284ae7ffb62")
-		(property "Reference" "TP1"
+		(property "Reference" "TP2"
 			(at 64.77 77.9779 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2768,7 +2768,7 @@
 		(instances
 			(project "wearable-node"
 				(path "/92d0ab08-6e72-49a1-a8f3-636b46addeb8/c91406e5-120f-48a8-b97a-0986d3c6f3a9"
-					(reference "TP1")
+					(reference "TP2")
 					(unit 1)
 				)
 			)
@@ -4010,7 +4010,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "d766bfa3-7465-4699-90d3-738a0e150ab7")
-		(property "Reference" "TP2"
+		(property "Reference" "TP1"
 			(at 82.55 72.8979 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4071,7 +4071,7 @@
 		(instances
 			(project "wearable-node"
 				(path "/92d0ab08-6e72-49a1-a8f3-636b46addeb8/c91406e5-120f-48a8-b97a-0986d3c6f3a9"
-					(reference "TP2")
+					(reference "TP1")
 					(unit 1)
 				)
 			)
