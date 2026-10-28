@@ -3331,7 +3331,7 @@
 			(embedded_fonts no)
 		)
 	)
-	(text "VCC, V_IO: GPS_VCC (JP2 1-2), 10 uF and 100 nF to GND\nV_BCKP: ML414H backup cell BT2, charged from GPS_VCC via D8 and 3.3 kΩ, 1 uF to GND\nTXD, RXD, TIMEPULSE, EXTINT, RESET_N: 33 Ω series, to global nets through J7 shunts\nRF_IN: u.FL J6, ESD D7. Active antenna bias: VCC_RF, 33 Ω, 47 pF to GND, ferrite FB1\nSAFEBOOT_N: TP12 only. Leave open, short to GND at power-up for firmware recovery\nLNA_EN, VIO_SEL, SDA, SCL: Not connected\nGND: GND"
+	(text "VCC, V_IO: GPS_VCC (JP3 1-2), C19 10 uF and C20 100 nF to GND\nV_BCKP: ML414H backup cell BT2, charged from GPS_VCC via D2 and R23 3.3 kohm, C21 1 uF to GND\nTXD, RXD, TIMEPULSE, EXTINT, RESET_N: R25 to R29 33 ohm series, to global nets through JP4 shunts\nRF_IN: u.FL J5, ESD D3. Active antenna bias: VCC_RF through R24 10 ohm and L2 27 nH, C22 47 pF to GND\nSAFEBOOT_N: TP12 only. Leave open, short to GND at power-up for firmware recovery\nLNA_EN, VIO_SEL, SDA, SCL: Not connected\nGND: GND"
 		(exclude_from_sim no)
 		(at 28.194 174.498 0)
 		(effects
@@ -3342,7 +3342,7 @@
 		)
 		(uuid "02bc19f3-a86b-491a-b3f8-59866953b4e5")
 	)
-	(text "Shunts ON = onboard U7 (JP2 1-2)\nShunts OFF = J2 breakout (JP2 2-3)"
+	(text "JP4 shunts ON = onboard U8 MAX-M10S (also set JP3 1-2)\nJP4 shunts OFF = J4 GPS-18037 breakout (also set JP3 2-3)"
 		(exclude_from_sim no)
 		(at 193.802 107.442 0)
 		(effects
@@ -3353,7 +3353,7 @@
 		)
 		(uuid "9a4b417a-89bb-4a4b-8bbf-3fbb773b319c")
 	)
-	(text "Connect to GPS-18037 serial (UART) 6-pin header:\nGND -> GND \n3V3 -> GPSMOD_VCC\nTXO -> GPS_TXO\nRXI -> GPS_RXI"
+	(text "Connect to GPS-18037 serial (UART) 6-pin header (J4):\nGND -> GND\n3V3 -> GPSMOD_VCC through FB1\nTXO -> GPS_TXO\nRXI -> GPS_RXI"
 		(exclude_from_sim no)
 		(at 20.32 58.674 0)
 		(effects
@@ -3364,7 +3364,7 @@
 		)
 		(uuid "b89a00f1-adf7-43ee-beae-26bbc74d4b76")
 	)
-	(text "JP3 1-2 = onboard MAX-M10S (+3V3 to GPS_VCC)\nJP3 2-3 = GPS-18037 breakout (J2)"
+	(text "JP3 1-2 = onboard MAX-M10S U8 (+3V3 to GPS_VCC)\nJP3 2-3 = GPS-18037 breakout J4 (+3V3 to GPSMOD_VCC)"
 		(exclude_from_sim no)
 		(at 194.056 68.58 0)
 		(effects
@@ -3375,7 +3375,7 @@
 		)
 		(uuid "bc85d5ac-8dc9-47c1-be9c-609cd9bb7dcb")
 	)
-	(text "FB1\n\nPART: 220 ohm @ 100 MHz, 0603, rated 500 mA or more (e.g. Murata BLM18PG221SN1D). DC resistance (DCR) about 0.1 ohm max.\n\nLOAD: GPS-18037 breakout draws about 30 mA at acquisition (check the MAX-M10S datasheet).\n\nDC DROP: V = I x DCR = 0.030 A x 0.1 ohm = 3 mV. Negligible, the breakout sees about 3.3 V.\n\nCURRENT MARGIN: rating 500 mA vs load 30 mA, about 16x margin. Bead DCR heating is negligible.\n\nNOISE FILTER: bead plus C24 (10 uF) and C25 (100 nF) make a low-pass.\nBead impedance is about 220 ohm at 100 MHz, so it blocks LoRa and switcher noise (tens of MHz and up) from reaching the GPS.\nAt DC it is about 0.1 ohm, so the supply is not affected."
+	(text "FB1\n\nPART: 220 ohm @ 100 MHz, 0603, rated 500 mA or more (e.g. Murata BLM18PG221SN1D). DC resistance (DCR) about 0.1 ohm max.\n\nLOAD: GPS-18037 breakout draws about 30 mA at acquisition (check the MAX-M10S datasheet).\n\nDC DROP: V = I x DCR = 0.030 A x 0.1 ohm = 3 mV. Negligible, the breakout sees about 3.3 V.\n\nCURRENT MARGIN: rating 500 mA vs load 30 mA, about 16x margin. Bead DCR heating is negligible.\n\nNOISE FILTER: bead plus C17 (10 uF) and C18 (100 nF) make a low-pass.\nBead impedance is about 220 ohm at 100 MHz, so it blocks LoRa and switcher noise (tens of MHz and up) from reaching the GPS.\nAt DC it is about 0.1 ohm, so the supply is not affected."
 		(exclude_from_sim no)
 		(at 8.382 -5.588 0)
 		(effects
@@ -3386,7 +3386,7 @@
 		)
 		(uuid "ec2f79e2-7cff-41ad-b57c-1980d1a10d1b")
 	)
-	(text_box "J6: GPS signal connect"
+	(text_box "JP4: GPS Signal Select"
 		(exclude_from_sim no)
 		(at 191.77 77.47 0)
 		(size 69.85 34.29)
@@ -7255,7 +7255,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "d3fd127f-d904-4a87-b47c-8f3aa3cd11f9")
-		(property "Reference" "TP9"
+		(property "Reference" "TP12"
 			(at 33.02 144.0179 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7316,7 +7316,7 @@
 		(instances
 			(project "wearable-node"
 				(path "/92d0ab08-6e72-49a1-a8f3-636b46addeb8/df261bc8-316f-4bf3-ac32-e842355480ae"
-					(reference "TP9")
+					(reference "TP12")
 					(unit 1)
 				)
 			)
@@ -7488,7 +7488,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(in_pos_files yes)
-		(dnp yes)
+		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "ec8cfa00-5277-4640-a6b0-d3c3e62a8b2e")
 		(property "Reference" "FB1"

@@ -3760,7 +3760,7 @@
 			(embedded_fonts no)
 		)
 	)
-	(text "U4 TPS61023 boost. VIN = VBAT_SW (2.63 to 3.6 V). VOUT = VBOOST = 3.63 V. Design load 0.6 A peak\nFB: VOUT = 0.595 V x (1 + R9 / R10) = 0.595 x (1 + 1.02 M / 200 k) = 3.63 V\n    R10 < 300 k per datasheet. Worst case (VREF 580 to 610 mV, 1 % R): 3.48 to 3.78 V\nEN: REG_EN from U5 TPS3839, R29 100 k pull-up to VBAT_SW. High > 1.2 V, low < 0.35 V\nL1: 1 uH, Isat >= 3 A, DCR < 30 mohm. Worst case VIN 2.63 V, VOUT 3.63 V, 0.6 A, eta 90 %\n    D = 1 - 2.63 x 0.9 / 3.63 = 0.35.  IL(DC) = 3.63 x 0.6 / (2.63 x 0.9) = 0.92 A\n    Ripple = 2.63 x 0.35 / (1 uH x 1 MHz) = 0.92 A p-p.  IL(peak) = 1.38 A (1.58 A at -30 % L)\n    Current limit = (1 - D) x (2.7 A + dI / 2) = 2.0 A, over 3x the load\nC8: 10 uF 10 V X5R, about 5 to 7 uF effective at 3.3 V. Datasheet: 1 uF min, 4.7 uF typ\nC13: 47 uF bulk, DNP. Fit it if VIN rings on a LoRa burst (long path through F1, Q1, SW3)\nC11, C12: 2 x 22 uF 10 V X5R, about 20 uF effective. Datasheet range 4 to 1000 uF\n    Ripple = 0.6 A x 0.375 / (1 MHz x 20 uF) = 11 mV p-p\nLoss = 3.63 V x 0.6 A x (1 / 0.92 - 1) = 0.19 W. RthJA 143 C/W gives +27 C, under 125 C"
+	(text "U5 TPS61023 boost. VIN = VBAT_SW (2.63 to 3.6 V). VOUT = VBOOST = 3.72 V. Design load 0.6 A peak\nFB: VOUT = 0.595 V x (1 + R13 / R15) = 0.595 x (1 + 1.05 M / 200 k) = 3.72 V\n    R15 < 300 k per datasheet. Worst case (VREF 580 to 610 mV, 1 % R): 3.56 to 3.88 V\nEN: REG_EN from U6 TPS3840PL26 (push-pull, 2.6 V trip, 100 mV hyst). R11 100 k pull-up DNP. High > 1.2 V, low < 0.35 V\nL1: XAL4020-102, 1 uH, Isat 8.7 A, DCR 14.6 mohm max. Worst case VIN 2.63 V, VOUT 3.72 V, 0.6 A, eta 90 %\n    D = 1 - 2.63 x 0.9 / 3.72 = 0.36.  IL(DC) = 3.72 x 0.6 / (2.63 x 0.9) = 0.94 A\n    Ripple = 2.63 x 0.36 / (1 uH x 1 MHz) = 0.96 A p-p.  IL(peak) = 1.42 A (1.62 A at -30 % L)\n    Current limit = (1 - D) x (2.7 A + dI / 2) = 2.0 A, over 3x the load\nC13: 10 uF 10 V X5R, about 5 to 7 uF effective at 3.3 V. Datasheet: 1 uF min, 4.7 uF typ\nC12: 47 uF bulk, DNP. Fit it if VIN rings on a LoRa burst (long path through F1, Q1, SW3)\nC10, C11: 2 x 22 uF 10 V X5R, about 20 uF effective. Datasheet range 4 to 1000 uF\n    Ripple = 0.6 A x 0.36 / (1 MHz x 20 uF) = 11 mV p-p\nLoss = 3.72 V x 0.6 A x (1 / 0.92 - 1) = 0.19 W. RthJA 143 C/W gives +28 C, under 125 C"
 		(exclude_from_sim no)
 		(at 16.51 209.35 0)
 		(effects
@@ -3771,7 +3771,7 @@
 		)
 		(uuid "5b247cd0-2a25-4af7-806d-cec771286c90")
 	)
-	(text "TODO: BATTERY TEMPERATURE AND FUSE REVIEW\n\nPROBLEM 1: TS pin sees a fixed 10k (R7)\nThe BQ25171 thinks the battery is always 25 C, so it will charge a cell that is too hot or too cold. This board is worn near fires.\nFIX: Replace R7 with a 10k NTC thermistor touching the battery cell (wire to a small header, or place beside the holder). Check the BQ25171-Q1 datasheet for the TS thresholds and the NTC curve it expects.\n\nPROBLEM 2: F1 (MF-NSMF150-2) hold current derates with heat\nAbout 1.5 A hold at 23 C, about 1 A at 60 C (approximate, check the datasheet curve). Peak battery current is about 0.9 A at 2.5 V, so margin is thin when hot and the fuse could nuisance-trip during a LoRa TX burst.\nFIX: Use a fuse with 2 A hold, or cut peak current (fewer LEDs, lower TX power, firmware limit), or accept and document the temperature limit."
+	(text "TODO: FUSE REVIEW\n\nDONE: TS now uses a 10k NTC (103AT-2) on TH1, taped to the cell. R5 10k is a DNP backup for bring-up only. Never fit both.\n\nOPEN: F1 (MF-NSMF150-2) hold current derates with heat\nAbout 1.5 A hold at 23 C, about 1 A at 60 C (approximate, check the datasheet curve). Peak battery current is about 0.95 A at 2.63 V, so margin is thin when hot and the fuse could nuisance-trip during a LoRa TX burst.\nFIX: Use a fuse with 2 A hold, or cut peak current (fewer LEDs, lower TX power, firmware limit), or accept and document the temperature limit."
 		(exclude_from_sim no)
 		(at 13.716 -5.08 0)
 		(effects
@@ -3782,7 +3782,7 @@
 		)
 		(uuid "7aacd994-6a65-47d8-b714-326b2f428908")
 	)
-	(text "U10 TPS74601 LDO. VIN = VBOOST (3.48 to 3.78 V). VOUT = 3V3_LDO = 3.30 V\nFB: VOUT = 0.55 V x (1 + R30 / R31) = 0.55 x (1 + 1.00 M / 200 k) = 3.300 V\n    R30 + R31 = 1.2 M < VOUT / (100 x IFB) = 3.3 M, so the FB current error is negligible\n    1.5 % accuracy over temperature plus 1 % resistors: about 3.22 to 3.38 V\nDropout: 225 mV max at 1 A. Worst-case headroom 3.48 - 3.30 = 180 mV, fine at 0.6 A\nPD = (3.63 - 3.30) x 0.6 A = 0.20 W. RthJA 80.3 C/W gives +16 C (about 101 C at 85 C ambient)\nEN tied to VIN (shutdown not needed). PG: open drain, R32 100 k pull-up to 3V3_LDO, not used\nC9: 10 uF 10 V (CIN, min 1 uF).  C10: 10 uF (COUT, min 1 uF, max 220 uF)\n3V3 rail total (assumed): ESP 22 + LoRa 10 + GPS 10 + C10 10 = about 52 uF, under 220 uF\nInrush = 52 uF x 3.3 V / 500 us = 0.34 A, below the 1.22 A current limit\nC6: 10 nF CFF, DNP (lower noise, slower start-up)\nJP2 pins 1-2 select this LDO output"
+	(text "U4 TPS74601 LDO. VIN = VLDO_IN from VBOOST through JP2 1-2 (3.56 to 3.88 V). VOUT = +3V3 = 3.30 V\nFB: VOUT = 0.55 V x (1 + R12 / R14) = 0.55 x (1 + 1.00 M / 200 k) = 3.300 V\n    R12 + R14 = 1.2 M < VOUT / (100 x IFB) = 3.3 M, so the FB current error is negligible\n    1.5 % accuracy over temperature plus 1 % resistors: about 3.22 to 3.38 V\nDropout: 225 mV max at 1 A. Worst-case headroom 3.56 - 3.30 = 260 mV, fine at 0.6 A\nPD = (3.72 - 3.30) x 0.6 A = 0.25 W. RthJA 80.3 C/W gives +20 C (about 105 C at 85 C ambient)\nEN tied to VIN (shutdown not needed). PG: open drain, R10 100 k pull-up to +3V3, to TP8 only\nC7: 10 uF 10 V (CIN, min 1 uF).  C9: 10 uF (COUT, min 1 uF, max 220 uF)\n+3V3 rail total (assumed): ESP C2 22 + LoRa C15 10 + GPS C19 10 + C9 10 = about 52 uF, under 220 uF\nInrush = 52 uF x 3.3 V / 500 us = 0.34 A, below the 1.22 A current limit\nC8: 10 nF CFF, DNP (lower noise, slower start-up)\nJP2 selects the LDO input: 1-2 onboard boost, 2-3 boost module on J3"
 		(exclude_from_sim no)
 		(at 263.144 208.28 0)
 		(effects
@@ -3793,7 +3793,7 @@
 		)
 		(uuid "974b8c88-3c9d-4a1b-8fa3-ba0556f48154")
 	)
-	(text "JP1 1-2 = onboard BQ25171 (VBUS to VBUS_CHG)\nJP1 2-3 = TP5000 module on J8 (VBUS to CHGMOD_IN)"
+	(text "JP1 1-2 = onboard BQ25171 (VBUS to VBUS_CHG)\nJP1 2-3 = TP5000 module on J2 (VBUS to CHGMOD_IN)"
 		(exclude_from_sim no)
 		(at 266.446 43.18 0)
 		(effects
@@ -3804,7 +3804,7 @@
 		)
 		(uuid "9e7b9a0d-3f31-4fe9-8924-d116d3304d6d")
 	)
-	(text "JP2 1-2 = onboard TPS61023 + TPS74601 (3V3_LDO to +3V3)\nJP2 2-3 = TPS61023 module (3V3_MOD to +3V3)"
+	(text "JP2 1-2 = onboard TPS61023 boost (VBOOST to VLDO_IN)\nJP2 2-3 = boost module on J3 (VBOOST_MOD to VLDO_IN)\nTPS74601 makes +3V3 in both cases"
 		(exclude_from_sim no)
 		(at 186.436 157.48 0)
 		(effects
@@ -3858,7 +3858,7 @@
 		)
 		(uuid "c664d090-9949-44d5-bf1c-d5bca57015d1")
 	)
-	(text "IN: VBUS, 1 uF to GND. 5 V input from USB-C\nISET: 604 Ω to GND. Charge current = 300 AΩ / 604 Ω = 0.497 A\nCE: GND. Low enables charging\nTS: 10 kΩ NTC (103AT-2, β 3435) to GND via TH1, taped to the cell. Charging allowed 0 to 45 °C. Pauses outside this range and resumes automatically.\nCHM_TMR: 100 kΩ to GND. Lithium chemistry, 5 hour safety timer\nVSET: 82 kΩ to GND. 1-cell LiFePO4: 3.60 V\nSTAT1: Not connected. Low = fault\nSTAT2: Yellow LED and 330 Ω from +BATT. Low = charging\nOUT: +BATT, 1 uF to GND. Charge output to the battery\nGND, EP: GND"
+	(text "IN: VBUS_CHG (VBUS through JP1 1-2), C6 1 uF to GND. 5 V input from USB-C\nISET: R6 604 ohm to GND. Charge current = 300 A-ohm / 604 ohm = 0.497 A\nCE: GND. Low enables charging\nTS: 10 kohm NTC (103AT-2, beta 3435) to GND via TH1, taped to the cell. Charging allowed 0 to 45 C. Pauses outside this range and resumes automatically. R5 10k DNP backup\nCHM_TMR: R9 100 kohm to GND. Lithium chemistry, 5 hour safety timer\nVSET: R7 82 kohm to GND. 1-cell LiFePO4: 3.60 V\nSTAT1: CHG_FAULT to IO17 and J8 pin 8, R8 100 k pull-up to +3V3. Low = fault\nSTAT2: CHG_STAT to IO9 (through R2 1 k) and J8 pin 6, R33 100 k pull-up to +3V3. Orange LED D7 with R34 1 k from VBUS. Low = charging\nOUT: +BATT, C5 1 uF to GND. Charge output to the battery\nGND, EP: GND"
 		(exclude_from_sim no)
 		(at 16.51 72.39 0)
 		(effects
@@ -3869,7 +3869,7 @@
 		)
 		(uuid "e5c0f400-7206-44c1-acf1-3b636edfcfb6")
 	)
-	(text_box "TPS61023: 3.63 V Boost Converter"
+	(text_box "TPS61023: 3.72 V Boost Converter"
 		(exclude_from_sim no)
 		(at 16.51 134.62 0)
 		(size 95.25 58.42)
@@ -3909,7 +3909,7 @@
 		)
 		(uuid "22ade085-69d0-4e69-a314-fcce4776c581")
 	)
-	(text_box "TP5000: Backup LiFePO4 Charger Module (J8)"
+	(text_box "TP5000: Backup LiFePO4 Charger Module (J2)"
 		(exclude_from_sim no)
 		(at 168.91 20.32 0)
 		(size 91.44 35.56)
@@ -3931,8 +3931,8 @@
 	)
 	(text_box "TPS74601: 3.30 V LDO"
 		(exclude_from_sim no)
-		(at 262.89 134.62 0)
-		(size 91.44 58.42)
+		(at 262.89 132.08 0)
+		(size 91.44 60.96)
 		(margins 0.9525 0.9525 0.9525 0.9525)
 		(stroke
 			(width 0)
@@ -4230,6 +4230,12 @@
 		(uuid "6df0791d-371a-4963-aac6-f749b41bfde1")
 	)
 	(junction
+		(at 314.96 149.86)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "738973b0-ce92-48c2-b868-75dbde425170")
+	)
+	(junction
 		(at 279.4 31.75)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -4506,6 +4512,16 @@
 			(type default)
 		)
 		(uuid "22921b89-36df-4458-9d77-92e5687c9b47")
+	)
+	(wire
+		(pts
+			(xy 314.96 149.86) (xy 325.12 149.86)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "22cf863b-17e8-4769-990e-5a6569ae1e40")
 	)
 	(wire
 		(pts
@@ -4859,16 +4875,6 @@
 	)
 	(wire
 		(pts
-			(xy 313.69 149.86) (xy 316.23 149.86)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "835fb2f6-92be-464b-b113-54953fcfe9d2")
-	)
-	(wire
-		(pts
 			(xy 45.72 41.91) (xy 48.26 41.91)
 		)
 		(stroke
@@ -5009,6 +5015,16 @@
 	)
 	(wire
 		(pts
+			(xy 314.96 149.86) (xy 313.69 149.86)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "acc63894-ba56-4338-8151-f0108097a76b")
+	)
+	(wire
+		(pts
 			(xy 72.39 166.37) (xy 77.47 166.37)
 		)
 		(stroke
@@ -5139,6 +5155,16 @@
 	)
 	(wire
 		(pts
+			(xy 325.12 146.05) (xy 325.12 149.86)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "da114ebd-f6c9-4d25-bfa6-5def7935e7e6")
+	)
+	(wire
+		(pts
 			(xy 38.1 41.91) (xy 34.29 41.91)
 		)
 		(stroke
@@ -5236,6 +5262,16 @@
 			(type default)
 		)
 		(uuid "f7127748-93c5-4c41-87ea-f601688a2936")
+	)
+	(label "PG"
+		(at 323.85 149.86 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "cd33bd19-a3fd-4cb4-bab9-4482a9844fe3")
 	)
 	(global_label "VBAT_SENSE"
 		(shape output)
@@ -6283,7 +6319,7 @@
 	)
 	(symbol
 		(lib_id "power:+3V3")
-		(at 316.23 142.24 0)
+		(at 325.12 138.43 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -6293,7 +6329,7 @@
 		(dnp no)
 		(uuid "206e6d04-06ec-4f5e-84be-1c25717a79a5")
 		(property "Reference" "#PWR034"
-			(at 316.23 138.43 0)
+			(at 325.12 134.62 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6304,7 +6340,7 @@
 			)
 		)
 		(property "Value" "+3V3"
-			(at 316.23 138.684 0)
+			(at 325.12 134.874 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -6314,7 +6350,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 316.23 142.24 0)
+			(at 325.12 138.43 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6325,7 +6361,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 316.23 142.24 0)
+			(at 325.12 138.43 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6336,7 +6372,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"+3V3\""
-			(at 316.23 142.24 0)
+			(at 325.12 138.43 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7011,7 +7047,7 @@
 				)
 			)
 		)
-		(property "Value" "POWER"
+		(property "Value" "PWR"
 			(at 220.98 104.14 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7548,7 +7584,7 @@
 	)
 	(symbol
 		(lib_id "Device:R_US")
-		(at 316.23 146.05 0)
+		(at 325.12 142.24 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -7558,7 +7594,7 @@
 		(dnp no)
 		(uuid "588786c1-c32d-4868-9af6-3ace99e2f342")
 		(property "Reference" "R10"
-			(at 318.77 144.78 0)
+			(at 327.66 140.97 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -7569,7 +7605,7 @@
 			)
 		)
 		(property "Value" "100k"
-			(at 318.77 147.32 0)
+			(at 327.66 143.51 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -7580,7 +7616,7 @@
 			)
 		)
 		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
-			(at 316.23 146.05 0)
+			(at 325.12 142.24 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7591,7 +7627,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 316.23 146.05 0)
+			(at 325.12 142.24 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7602,7 +7638,7 @@
 			)
 		)
 		(property "Description" "Resistor, US symbol"
-			(at 316.23 146.05 0)
+			(at 325.12 142.24 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8425,7 +8461,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "72f9300b-f197-44a4-a971-6fed21a495c5")
-		(property "Reference" "TP8"
+		(property "Reference" "TP11"
 			(at 200.66 246.8879 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8486,7 +8522,7 @@
 		(instances
 			(project "wearable-node"
 				(path "/92d0ab08-6e72-49a1-a8f3-636b46addeb8/f2fd4656-e8fc-41f0-9605-6dc7f9afada3"
-					(reference "TP8")
+					(reference "TP11")
 					(unit 1)
 				)
 			)
@@ -8819,7 +8855,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "7a31cd95-89aa-4d39-bec4-eb772d95c4df")
-		(property "Reference" "TP6"
+		(property "Reference" "TP9"
 			(at 330.2 147.8279 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8880,7 +8916,7 @@
 		(instances
 			(project "wearable-node"
 				(path "/92d0ab08-6e72-49a1-a8f3-636b46addeb8/f2fd4656-e8fc-41f0-9605-6dc7f9afada3"
-					(reference "TP6")
+					(reference "TP9")
 					(unit 1)
 				)
 			)
@@ -9450,7 +9486,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "8870071e-5b08-47a3-8b9d-379c0a203ecb")
-		(property "Reference" "TP5"
+		(property "Reference" "TP7"
 			(at 218.44 144.0179 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9511,7 +9547,7 @@
 		(instances
 			(project "wearable-node"
 				(path "/92d0ab08-6e72-49a1-a8f3-636b46addeb8/f2fd4656-e8fc-41f0-9605-6dc7f9afada3"
-					(reference "TP5")
+					(reference "TP7")
 					(unit 1)
 				)
 			)
@@ -9929,7 +9965,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "9bffd748-bd31-48bf-9611-4dba4cf7d1b9")
-		(property "Reference" "TP7"
+		(property "Reference" "TP10"
 			(at 87.63 151.892 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9990,7 +10026,7 @@
 		(instances
 			(project "wearable-node"
 				(path "/92d0ab08-6e72-49a1-a8f3-636b46addeb8/f2fd4656-e8fc-41f0-9605-6dc7f9afada3"
-					(reference "TP7")
+					(reference "TP10")
 					(unit 1)
 				)
 			)
@@ -10243,7 +10279,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "a12fa0de-4845-4713-aaf1-9bbd2ee59d6d")
-		(property "Reference" "TP2"
+		(property "Reference" "TP4"
 			(at 152.4 100.8379 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10304,7 +10340,7 @@
 		(instances
 			(project "wearable-node"
 				(path "/92d0ab08-6e72-49a1-a8f3-636b46addeb8/f2fd4656-e8fc-41f0-9605-6dc7f9afada3"
-					(reference "TP2")
+					(reference "TP4")
 					(unit 1)
 				)
 			)
@@ -10382,6 +10418,85 @@
 			(project "wearable-node"
 				(path "/92d0ab08-6e72-49a1-a8f3-636b46addeb8/f2fd4656-e8fc-41f0-9605-6dc7f9afada3"
 					(reference "#PWR033")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Connector:TestPoint")
+		(at 314.96 149.86 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "a8cd6ebb-249e-4239-97ca-57eb7c7ae23c")
+		(property "Reference" "TP8"
+			(at 317.5 145.2879 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "PG"
+			(at 317.5 147.8279 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "TestPoint:TestPoint_Pad_D1.0mm"
+			(at 320.04 149.86 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 320.04 149.86 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "test point"
+			(at 314.96 149.86 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "8999f2c5-731e-492d-bf0d-06a886d8c35e")
+		)
+		(instances
+			(project "wearable-node"
+				(path "/92d0ab08-6e72-49a1-a8f3-636b46addeb8/f2fd4656-e8fc-41f0-9605-6dc7f9afada3"
+					(reference "TP8")
 					(unit 1)
 				)
 			)
@@ -10805,7 +10920,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "b1bfdbf4-f584-48ba-9987-7eaaccf28790")
-		(property "Reference" "TP4"
+		(property "Reference" "TP6"
 			(at 60.96 104.6479 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10866,7 +10981,7 @@
 		(instances
 			(project "wearable-node"
 				(path "/92d0ab08-6e72-49a1-a8f3-636b46addeb8/f2fd4656-e8fc-41f0-9605-6dc7f9afada3"
-					(reference "TP4")
+					(reference "TP6")
 					(unit 1)
 				)
 			)
@@ -10962,7 +11077,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "b717d76f-509f-426d-97a4-b55504b7b944")
-		(property "Reference" "TP3"
+		(property "Reference" "TP5"
 			(at 241.3 103.3779 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11023,7 +11138,7 @@
 		(instances
 			(project "wearable-node"
 				(path "/92d0ab08-6e72-49a1-a8f3-636b46addeb8/f2fd4656-e8fc-41f0-9605-6dc7f9afada3"
-					(reference "TP3")
+					(reference "TP5")
 					(unit 1)
 				)
 			)
@@ -11881,7 +11996,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "1.02M"
+		(property "Value" "1.05M"
 			(at 80.01 163.83 0)
 			(show_name no)
 			(do_not_autoplace no)

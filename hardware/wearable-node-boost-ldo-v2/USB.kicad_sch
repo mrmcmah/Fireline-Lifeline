@@ -3235,7 +3235,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "c9165d74-a816-4db5-b3ad-b4e1ec459984")
-		(property "Reference" "TP1"
+		(property "Reference" "TP3"
 			(at 58.42 47.4979 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3296,7 +3296,7 @@
 		(instances
 			(project "wearable-node"
 				(path "/92d0ab08-6e72-49a1-a8f3-636b46addeb8/96af3ed3-dbc2-4fbd-8a41-9e1520950142"
-					(reference "TP1")
+					(reference "TP3")
 					(unit 1)
 				)
 			)

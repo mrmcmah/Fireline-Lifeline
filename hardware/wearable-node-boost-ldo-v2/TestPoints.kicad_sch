@@ -1167,7 +1167,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "051222cb-3de7-48a8-a8a4-ca032a494019")
-		(property "Reference" "TP10"
+		(property "Reference" "TP13"
 			(at 147.32 42.418 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1228,7 +1228,7 @@
 		(instances
 			(project "wearable-node"
 				(path "/92d0ab08-6e72-49a1-a8f3-636b46addeb8/5b4e183e-18c3-4874-b569-8f08c13d4df8"
-					(reference "TP10")
+					(reference "TP13")
 					(unit 1)
 				)
 			)
@@ -1246,7 +1246,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "44aabbf3-4f72-4c96-8fb6-8b9f5fc5648c")
-		(property "Reference" "TP11"
+		(property "Reference" "TP14"
 			(at 157.48 42.4179 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1307,7 +1307,7 @@
 		(instances
 			(project "wearable-node"
 				(path "/92d0ab08-6e72-49a1-a8f3-636b46addeb8/5b4e183e-18c3-4874-b569-8f08c13d4df8"
-					(reference "TP11")
+					(reference "TP14")
 					(unit 1)
 				)
 			)
@@ -1325,7 +1325,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "557bd7c1-f221-473d-9590-d6518dd46d2c")
-		(property "Reference" "TP12"
+		(property "Reference" "TP15"
 			(at 167.64 42.4179 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1386,7 +1386,7 @@
 		(instances
 			(project "wearable-node"
 				(path "/92d0ab08-6e72-49a1-a8f3-636b46addeb8/5b4e183e-18c3-4874-b569-8f08c13d4df8"
-					(reference "TP12")
+					(reference "TP15")
 					(unit 1)
 				)
 			)
@@ -1585,7 +1585,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "83456124-07c1-4ad6-a571-9cfb86d7482c")
-		(property "Reference" "TP13"
+		(property "Reference" "TP16"
 			(at 177.8 42.4179 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1646,7 +1646,7 @@
 		(instances
 			(project "wearable-node"
 				(path "/92d0ab08-6e72-49a1-a8f3-636b46addeb8/5b4e183e-18c3-4874-b569-8f08c13d4df8"
-					(reference "TP13")
+					(reference "TP16")
 					(unit 1)
 				)
 			)

@@ -5,6 +5,129 @@
 	(uuid "fec6d083-1197-4282-82b1-5389d086ab71")
 	(paper "A4")
 	(lib_symbols
+		(symbol "Connector:TestPoint"
+			(pin_numbers
+				(hide yes)
+			)
+			(pin_names
+				(offset 0.762)
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "TP"
+				(at 0 6.858 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "TestPoint"
+				(at 0 5.08 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 5.08 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 5.08 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "test point"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "test point tp"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_fp_filters" "Pin* Test*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "TestPoint_0_1"
+				(circle
+					(center 0 3.302)
+					(radius 0.762)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "TestPoint_1_1"
+				(pin passive line
+					(at 0 0 90)
+					(length 2.54)
+					(name "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
 		(symbol "Device:C"
 			(pin_numbers
 				(hide yes)
@@ -1657,6 +1780,12 @@
 		(uuid "37de333c-b5da-4139-a6f4-288f0431c913")
 	)
 	(junction
+		(at 80.01 77.47)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "5a169c58-eb7f-4b64-832b-6d285a4b0c45")
+	)
+	(junction
 		(at 107.95 59.69)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -1679,6 +1808,12 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "a5e1cfa8-bc9a-4764-8785-e4604febb1a9")
+	)
+	(junction
+		(at 62.23 82.55)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "d1802b09-d921-4414-93c8-7be701a2eb77")
 	)
 	(no_connect
 		(at 123.19 118.11)
@@ -1706,7 +1841,7 @@
 	)
 	(no_connect
 		(at 92.71 90.17)
-		(uuid "eb02a15b-22d2-48e8-885f-a70b2879d7bc")
+		(uuid "94e8c0e1-bdb2-4eb9-b5af-8e06b478ff08")
 	)
 	(wire
 		(pts
@@ -1750,16 +1885,6 @@
 	)
 	(wire
 		(pts
-			(xy 69.85 82.55) (xy 92.71 82.55)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "36feae7e-4b32-4b6c-85e5-d33d0144deab")
-	)
-	(wire
-		(pts
 			(xy 77.47 105.41) (xy 92.71 105.41)
 		)
 		(stroke
@@ -1780,7 +1905,7 @@
 	)
 	(wire
 		(pts
-			(xy 48.26 82.55) (xy 59.69 82.55)
+			(xy 48.26 82.55) (xy 50.8 82.55)
 		)
 		(stroke
 			(width 0)
@@ -1810,13 +1935,33 @@
 	)
 	(wire
 		(pts
-			(xy 92.71 77.47) (xy 76.2 77.47)
+			(xy 80.01 77.47) (xy 76.2 77.47)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "9c79ed50-e8fa-4ff1-8aa1-2ba1c99e0c80")
+	)
+	(wire
+		(pts
+			(xy 92.71 77.47) (xy 80.01 77.47)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
 		(uuid "a7fb9d53-f84b-45d4-ac6b-06872250b35c")
+	)
+	(wire
+		(pts
+			(xy 60.96 82.55) (xy 92.71 82.55)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "ae6c75c5-c060-4c7a-a0ad-caecbdd07c3c")
 	)
 	(wire
 		(pts
@@ -1857,6 +2002,26 @@
 			(type default)
 		)
 		(uuid "e527d3bf-45f9-4f01-9341-e899eb154e8a")
+	)
+	(label "EN"
+		(at 91.44 77.47 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "b7c3199e-b12f-4025-afbb-58ea81f34f70")
+	)
+	(label "IO0"
+		(at 77.47 82.55 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "eccf3f8a-934b-4d38-aca1-f801383a45b5")
 	)
 	(global_label "UART0_TX"
 		(shape output)
@@ -1930,7 +2095,7 @@
 			)
 		)
 	)
-	(global_label "GREEN_LED"
+	(global_label "LED"
 		(shape output)
 		(at 92.71 92.71 180)
 		(fields_autoplaced yes)
@@ -1942,7 +2107,7 @@
 		)
 		(uuid "26e5ef68-7ddc-463c-8a6e-d4422802432f")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 79.1416 92.71 0)
+			(at 86.2777 92.71 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2527,6 +2692,85 @@
 					(size 1.27 1.27)
 				)
 				(justify left)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Connector:TestPoint")
+		(at 62.23 82.55 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "1ae0a1a1-9cae-477b-92f9-b284ae7ffb62")
+		(property "Reference" "TP2"
+			(at 64.77 77.9779 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "IO0"
+			(at 64.77 80.5179 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "TestPoint:TestPoint_Pad_D1.0mm"
+			(at 67.31 82.55 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 67.31 82.55 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "test point"
+			(at 62.23 82.55 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "a93775b4-08ff-41b7-ab18-b8e8d63c3d5a")
+		)
+		(instances
+			(project "wearable-node"
+				(path "/92d0ab08-6e72-49a1-a8f3-636b46addeb8/c91406e5-120f-48a8-b97a-0986d3c6f3a9"
+					(reference "TP2")
+					(unit 1)
+				)
 			)
 		)
 	)
@@ -3599,7 +3843,7 @@
 	)
 	(symbol
 		(lib_id "Switch:SW_Push")
-		(at 64.77 82.55 0)
+		(at 55.88 82.55 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -3610,7 +3854,7 @@
 		(fields_autoplaced yes)
 		(uuid "b2244649-2013-48ab-b2f4-e60d3c2753f2")
 		(property "Reference" "SW2"
-			(at 64.77 74.93 0)
+			(at 55.88 74.93 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3620,7 +3864,7 @@
 			)
 		)
 		(property "Value" "BOOT"
-			(at 64.77 77.47 0)
+			(at 55.88 77.47 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3630,7 +3874,7 @@
 			)
 		)
 		(property "Footprint" "Button_Switch_SMD:SW_SPST_PTS645Sx43SMTR92"
-			(at 64.77 77.47 0)
+			(at 55.88 77.47 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3641,7 +3885,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 64.77 77.47 0)
+			(at 55.88 77.47 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3652,7 +3896,7 @@
 			)
 		)
 		(property "Description" "Push button switch, generic, two pins"
-			(at 64.77 82.55 0)
+			(at 55.88 82.55 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3749,6 +3993,85 @@
 			(project "wearable-node"
 				(path "/92d0ab08-6e72-49a1-a8f3-636b46addeb8/c91406e5-120f-48a8-b97a-0986d3c6f3a9"
 					(reference "#PWR05")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Connector:TestPoint")
+		(at 80.01 77.47 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "d766bfa3-7465-4699-90d3-738a0e150ab7")
+		(property "Reference" "TP1"
+			(at 82.55 72.8979 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "EN"
+			(at 82.55 75.4379 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "TestPoint:TestPoint_Pad_D1.0mm"
+			(at 85.09 77.47 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 85.09 77.47 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "test point"
+			(at 80.01 77.47 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "51b7756c-36f9-44e1-a5d4-03ccab8d85b5")
+		)
+		(instances
+			(project "wearable-node"
+				(path "/92d0ab08-6e72-49a1-a8f3-636b46addeb8/c91406e5-120f-48a8-b97a-0986d3c6f3a9"
+					(reference "TP1")
 					(unit 1)
 				)
 			)
