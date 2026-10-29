@@ -61,7 +61,7 @@ def test_parse():
     print("parse OK")
 
 
-def send_simulated(node_id="!2b4c8f2a", count=5, delay=2):
+def send_simulated(node_id="!a1b2c3d4", count=5, delay=2):
     # Same path as main.py: parse -> database -> CoT -> TAK server
     from bridge.tak_client import update_tak
     for _ in range(count):
@@ -77,5 +77,5 @@ def send_simulated(node_id="!2b4c8f2a", count=5, delay=2):
 
 if __name__ == "__main__":
     test_parse()
-    send_simulated()
+    send_simulated(count=150, delay=2)
     time.sleep(1)  # let the last event flush before exiting
