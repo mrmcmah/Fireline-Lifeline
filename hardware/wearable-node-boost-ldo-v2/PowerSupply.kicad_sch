@@ -4290,6 +4290,12 @@
 		(uuid "bb9a695d-e485-4998-9d66-eafd814f0b55")
 	)
 	(junction
+		(at 184.15 35.56)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "bcd19fbd-0c6a-481c-a26c-c4d74699fbf3")
+	)
+	(junction
 		(at 77.47 158.75)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -4572,16 +4578,6 @@
 			(type default)
 		)
 		(uuid "2bc2f1ab-f383-4623-8480-d306c4b1b1b0")
-	)
-	(wire
-		(pts
-			(xy 200.66 36.83) (xy 184.15 36.83)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "2be1cab4-cc7f-4a4f-8767-b8247576eaaa")
 	)
 	(wire
 		(pts
@@ -4895,7 +4891,7 @@
 	)
 	(wire
 		(pts
-			(xy 184.15 34.29) (xy 195.58 34.29)
+			(xy 184.15 35.56) (xy 195.58 35.56)
 		)
 		(stroke
 			(width 0)
@@ -4975,6 +4971,16 @@
 	)
 	(wire
 		(pts
+			(xy 200.66 36.83) (xy 200.66 39.37)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "9e3d8662-92bf-4a54-8e5b-2162ed2b03f9")
+	)
+	(wire
+		(pts
 			(xy 300.99 165.1) (xy 303.53 165.1)
 		)
 		(stroke
@@ -5002,6 +5008,16 @@
 			(type default)
 		)
 		(uuid "a771c28d-19f3-43c0-956f-4aa1620b626b")
+	)
+	(wire
+		(pts
+			(xy 184.15 34.29) (xy 184.15 36.83)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "a7ba171d-aaa5-49a3-b2d6-a783f3a4ceec")
 	)
 	(wire
 		(pts
@@ -5092,6 +5108,16 @@
 			(type default)
 		)
 		(uuid "c5c2e67f-c58c-444e-92ba-1e06d68146f0")
+	)
+	(wire
+		(pts
+			(xy 200.66 39.37) (xy 184.15 39.37)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c7a0e8e3-59e6-4af0-81e5-7e0492e6e4af")
 	)
 	(wire
 		(pts
@@ -5215,7 +5241,7 @@
 	)
 	(wire
 		(pts
-			(xy 195.58 34.29) (xy 195.58 29.21)
+			(xy 195.58 35.56) (xy 195.58 29.21)
 		)
 		(stroke
 			(width 0)
@@ -6862,83 +6888,6 @@
 			(project "wearable-node"
 				(path "/92d0ab08-6e72-49a1-a8f3-636b46addeb8/f2fd4656-e8fc-41f0-9605-6dc7f9afada3"
 					(reference "#PWR038")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:GND")
-		(at 184.15 39.37 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "2f5275c7-0fad-47e3-82b6-e11dd2cdca4e")
-		(property "Reference" "#PWR022"
-			(at 184.15 45.72 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "GND"
-			(at 184.15 43.434 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 184.15 39.37 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 184.15 39.37 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 184.15 39.37 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "7d99bc5b-f96f-42d2-a321-da02b83fc50f")
-		)
-		(instances
-			(project "wearable-node"
-				(path "/92d0ab08-6e72-49a1-a8f3-636b46addeb8/f2fd4656-e8fc-41f0-9605-6dc7f9afada3"
-					(reference "#PWR022")
 					(unit 1)
 				)
 			)
@@ -9586,7 +9535,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Inductor_SMD:L_Coilcraft_XxL4020"
+		(property "Footprint" "Inductor_SMD:L_Wuerth_MAPI-4020"
 			(at 77.47 149.86 0)
 			(hide yes)
 			(show_name no)
