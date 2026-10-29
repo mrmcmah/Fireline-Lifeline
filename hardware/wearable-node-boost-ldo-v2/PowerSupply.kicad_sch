@@ -3949,7 +3949,7 @@
 		)
 		(uuid "30b6c188-550d-48b4-ae0c-0b3a9fc05d38")
 	)
-	(text_box "TPS3840PL26DBVR: Battery Undervoltage Cutoff (2.63 V)"
+	(text_box "TPS3840PL26DBVR: Battery Undervoltage Cutoff (2.73 V)"
 		(exclude_from_sim no)
 		(at 25.4 232.41 0)
 		(size 77.47 43.18)
@@ -5975,7 +5975,7 @@
 				)
 			)
 		)
-		(property "Value" "TPS3840PL26DBVR"
+		(property "Value" "TPS3840PL27DBVR"
 			(at 69.85 242.57 0)
 			(show_name no)
 			(do_not_autoplace no)
