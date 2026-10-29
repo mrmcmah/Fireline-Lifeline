@@ -28,6 +28,9 @@ services:
     image: rabbitmq:3.13-management
     container_name: ots-rabbitmq
     restart: unless-stopped
+    command: bash -c "rabbitmq-plugins enable --offline rabbitmq_mqtt && rabbitmq-server"
+    ports:
+      - "1883:1883" # MQTT for Meshtastic gateway node
     environment:
       RABBITMQ_DEFAULT_USER: ${RABBITMQ_DEFAULT_USER:-ots}
       RABBITMQ_DEFAULT_PASS: ${RABBITMQ_DEFAULT_PASS:?err}
@@ -89,8 +92,14 @@ services:
       OTS_SECRET_KEY: ${OTS_SECRET_KEY:-}
       OTS_SECURITY_PASSWORD_SALT: ${OTS_SECURITY_PASSWORD_SALT:-}
       OTS_MEDIAMTX_ENABLE: "False"
+      # Meshtastic MQTT integration
+      OTS_ENABLE_MESHTASTIC: "True"
+      OTS_MESHTASTIC_TOPIC: "opentakserver"
+      OTS_MESHTASTIC_PUBLISH_INTERVAL: "30"
     volumes:
       - ots_data:/data
+      # Prebuilt image's start.sh lacks the RabbitMQ credentials patch; local build is broken (adsbxcot pin gone from PyPI)
+      - ./scripts/start.sh:/opt/ots/start.sh:ro
     networks:
       - ots-net
     healthcheck:
