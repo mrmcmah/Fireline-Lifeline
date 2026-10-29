@@ -22978,7 +22978,7 @@
 				)
 			)
 		)
-		(property "Value" "TPS3840PL26DBVR"
+		(property "Value" "TPS3840PL27DBVR"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
