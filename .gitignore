@@ -27,5 +27,7 @@ desktop.ini
 .env.*
 !.env.example
 
+base_station/certs/
+
 # vscode sutff
 .vscode/

@@ -1,3 +1,0 @@
-meshtastic
-pypubsub
-pytak

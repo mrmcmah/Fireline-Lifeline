@@ -8,9 +8,8 @@ Packet simulator
 import random
 import time
 from datetime import datetime
-from meshtastic_client import parse_packet
-import database
-import cot
+from bridge.meshtastic_client import parse_packet
+from bridge import database, cot
 
 
 def generate_telemetry_packet(node_id="!2b4c8f2a"):
@@ -64,7 +63,7 @@ def test_parse():
 
 def send_simulated(node_id="!2b4c8f2a", count=5, delay=2):
     # Same path as main.py: parse -> database -> CoT -> TAK server
-    from tak_client import update_tak
+    from bridge.tak_client import update_tak
     for _ in range(count):
         for packet in (generate_position_packet(node_id), generate_telemetry_packet(node_id)):
             node_info = parse_packet(packet)

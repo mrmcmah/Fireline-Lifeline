@@ -3,7 +3,7 @@
 A wearable LoRa mesh node that tracks wildland firefighters' GPS position and
 temperature, relays that telemetry hop-by-hop across a mesh of other nodes, and
 delivers it to a MeshStick base node on the vehicle that puts everyone on a TAK map
-(FreeTAKServer / Webmap / ATAK). The whole pipeline runs on local hardware, so
+(OpenTAKServer / Webmap / ATAK). The whole pipeline runs on local hardware, so
 crews keep situational awareness on-scene even with no cell or internet
 coverage.
 
@@ -16,7 +16,7 @@ Wearable node (GPS + temp sensor, LoRa + BLE)  ◀── mesh peers ──▶  W
 Base node — MeshStick, USB into the bridge machine (on the vehicle)
         │
         ▼
-CoT bridge  →  FreeTAKServer (local)  →  Webmap / ATAK / remote WFTAK relay
+CoT bridge  →  OpenTAKServer (local)  →  Webmap / ATAK / remote WFTAK relay
 ```
 
 - **Wearable node** — ESP32-S3 with an Ebyte E22-900M22S (SX1262) LoRa module,
