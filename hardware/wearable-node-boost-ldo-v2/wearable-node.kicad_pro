@@ -649,7 +649,7 @@
     "last_paths": {
       "idf": "",
       "netlist": "",
-      "plot": "",
+      "plot": "gerbers/",
       "specctra_dsn": "",
       "step": "",
       "vrml": ""
@@ -786,7 +786,7 @@
         "uuid": "92d0ab08-6e72-49a1-a8f3-636b46addeb8"
       }
     ],
-    "used_designators": "#PWR1-94,#PWR116-118,D1-7,R1-36,#FLG1-11,J1-8,JP1-6,TP1-16,U1-8,BT1-2,C1-23,F1,FB1,H1-4,L1-2,LS1,Q1-3,SW1-4,TH1",
+    "used_designators": "#PWR1-96,#PWR116-118,D1-7,R1-38,#FLG1-11,J1-8,JP1-6,TP1-16,U1-8,BT1-2,C1-23,F1,FB1,H1-4,L1-2,LS1,Q1-3,SW1-4,TH1",
     "variants": []
   },
   "sheets": [

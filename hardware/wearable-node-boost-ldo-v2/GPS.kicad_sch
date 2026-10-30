@@ -4515,7 +4515,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "0089988b-1a34-410c-9a8e-40fb8060b904")
-		(property "Reference" "R28"
+		(property "Reference" "R29"
 			(at 107.95 147.574 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4577,7 +4577,7 @@
 		(instances
 			(project "wearable-node"
 				(path "/92d0ab08-6e72-49a1-a8f3-636b46addeb8/df261bc8-316f-4bf3-ac32-e842355480ae"
-					(reference "R28")
+					(reference "R29")
 					(unit 1)
 				)
 			)
@@ -4965,7 +4965,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "23ed01c3-ee42-4cbc-9aed-040d095329ed")
-		(property "Reference" "R25"
+		(property "Reference" "R26"
 			(at 64.77 129.794 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5027,7 +5027,7 @@
 		(instances
 			(project "wearable-node"
 				(path "/92d0ab08-6e72-49a1-a8f3-636b46addeb8/df261bc8-316f-4bf3-ac32-e842355480ae"
-					(reference "R25")
+					(reference "R26")
 					(unit 1)
 				)
 			)
@@ -5044,7 +5044,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "28045f9a-8f27-4435-8548-4334b7364385")
-		(property "Reference" "R29"
+		(property "Reference" "R30"
 			(at 64.77 150.114 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5106,7 +5106,7 @@
 		(instances
 			(project "wearable-node"
 				(path "/92d0ab08-6e72-49a1-a8f3-636b46addeb8/df261bc8-316f-4bf3-ac32-e842355480ae"
-					(reference "R29")
+					(reference "R30")
 					(unit 1)
 				)
 			)
@@ -5123,7 +5123,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "2b9a6966-aee4-4305-819e-f5e60120ee2a")
-		(property "Reference" "R26"
+		(property "Reference" "R27"
 			(at 64.77 132.334 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5185,7 +5185,7 @@
 		(instances
 			(project "wearable-node"
 				(path "/92d0ab08-6e72-49a1-a8f3-636b46addeb8/df261bc8-316f-4bf3-ac32-e842355480ae"
-					(reference "R26")
+					(reference "R27")
 					(unit 1)
 				)
 			)
@@ -5533,7 +5533,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "3e6ecd99-f3ac-44ff-bdbc-80bd810ba178")
-		(property "Reference" "R23"
+		(property "Reference" "R24"
 			(at 110.998 107.95 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5597,7 +5597,7 @@
 		(instances
 			(project "wearable-node"
 				(path "/92d0ab08-6e72-49a1-a8f3-636b46addeb8/df261bc8-316f-4bf3-ac32-e842355480ae"
-					(reference "R23")
+					(reference "R24")
 					(unit 1)
 				)
 			)
@@ -5692,7 +5692,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "549cdbf7-490f-45cd-ab04-4701a996867e")
-		(property "Reference" "R24"
+		(property "Reference" "R25"
 			(at 111.76 128.524 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5754,7 +5754,7 @@
 		(instances
 			(project "wearable-node"
 				(path "/92d0ab08-6e72-49a1-a8f3-636b46addeb8/df261bc8-316f-4bf3-ac32-e842355480ae"
-					(reference "R24")
+					(reference "R25")
 					(unit 1)
 				)
 			)
@@ -7333,7 +7333,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "dd2f5e53-a865-452f-9a3a-9327c508347f")
-		(property "Reference" "R27"
+		(property "Reference" "R28"
 			(at 64.77 145.034 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7395,7 +7395,7 @@
 		(instances
 			(project "wearable-node"
 				(path "/92d0ab08-6e72-49a1-a8f3-636b46addeb8/df261bc8-316f-4bf3-ac32-e842355480ae"
-					(reference "R27")
+					(reference "R28")
 					(unit 1)
 				)
 			)
@@ -7753,7 +7753,7 @@
 				)
 			)
 		)
-		(property "Value" "PMEG4005EJ"
+		(property "Value" "1N4148WS"
 			(at 102.87 101.6 0)
 			(show_name no)
 			(do_not_autoplace no)

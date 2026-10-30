@@ -1005,21 +1005,10 @@
 		)
 		(uuid "b952927d-8238-47ae-bfeb-82f7b05e3e3d")
 	)
-	(text "TODO: confirm how we want to attach antenna and upd sch"
-		(exclude_from_sim no)
-		(at 70.612 29.21 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-				(color 255 25 14 1)
-			)
-		)
-		(uuid "fb7dabe2-e683-4bab-8c41-0eba2b1ff72c")
-	)
 	(text_box "Wio-SX1262: LoRa Module (SPI)"
 		(exclude_from_sim no)
-		(at 41.91 38.1 0)
-		(size 104.14 49.53)
+		(at 19.05 38.1 0)
+		(size 127 49.53)
 		(margins 0.9525 0.9525 0.9525 0.9525)
 		(stroke
 			(width 0)
@@ -1035,6 +1024,12 @@
 			(justify left top)
 		)
 		(uuid "3c856581-0595-448b-b05c-6249a037ccdf")
+	)
+	(junction
+		(at 40.64 64.77)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "5d588d17-8295-4e5e-aaf0-88bc01a286f1")
 	)
 	(junction
 		(at 74.93 73.66)
@@ -1166,7 +1161,7 @@
 	)
 	(wire
 		(pts
-			(xy 87.63 64.77) (xy 90.17 64.77)
+			(xy 35.56 64.77) (xy 40.64 64.77)
 		)
 		(stroke
 			(width 0)
@@ -1203,6 +1198,16 @@
 			(type default)
 		)
 		(uuid "a8ae593c-70bc-4d30-9a06-d8af76d93ca0")
+	)
+	(wire
+		(pts
+			(xy 40.64 64.77) (xy 90.17 64.77)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "ab36d3bf-8b19-4006-aa20-49edcc0b0f12")
 	)
 	(wire
 		(pts
@@ -1376,7 +1381,7 @@
 	)
 	(global_label "LORA_NSS"
 		(shape input)
-		(at 87.63 64.77 180)
+		(at 35.56 64.77 180)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -1386,7 +1391,7 @@
 		)
 		(uuid "68145fc6-24ba-4508-a088-b9b3063f3b97")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 75.2105 64.77 0)
+			(at 23.1405 64.77 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1680,6 +1685,87 @@
 		)
 	)
 	(symbol
+		(lib_id "Device:R_US")
+		(at 40.64 60.96 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "27f30649-7184-47c0-8b4e-dc1f525ac3bb")
+		(property "Reference" "R22"
+			(at 42.418 59.69 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "10k"
+			(at 42.418 62.23 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+			(at 41.656 61.214 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 40.64 60.96 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Resistor, US symbol"
+			(at 40.64 60.96 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "b7afc8d7-d3ee-4814-b3dd-7790458c8012")
+		)
+		(pin "2"
+			(uuid "a14f4422-2cf9-47ea-b8e0-710cf1ffd2d1")
+		)
+		(instances
+			(project "wearable-node"
+				(path "/92d0ab08-6e72-49a1-a8f3-636b46addeb8/39148910-cb20-42cc-9555-d75f446c4c95"
+					(reference "R22")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "power:+3V3")
 		(at 64.77 73.66 0)
 		(unit 1)
@@ -1846,7 +1932,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "9bc25aa2-26ab-4c9a-9290-be90f7766438")
-		(property "Reference" "#PWR062"
+		(property "Reference" "#PWR061"
 			(at 64.77 58.42 0)
 			(hide yes)
 			(show_name no)
@@ -1906,7 +1992,7 @@
 		(instances
 			(project "wearable-node"
 				(path "/92d0ab08-6e72-49a1-a8f3-636b46addeb8/39148910-cb20-42cc-9555-d75f446c4c95"
-					(reference "#PWR062")
+					(reference "#PWR061")
 					(unit 1)
 				)
 			)
@@ -1923,7 +2009,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "a60895ec-26aa-4032-8194-e52cb0cbeef2")
-		(property "Reference" "R22"
+		(property "Reference" "R23"
 			(at 90.17 63.754 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1985,7 +2071,7 @@
 		(instances
 			(project "wearable-node"
 				(path "/92d0ab08-6e72-49a1-a8f3-636b46addeb8/39148910-cb20-42cc-9555-d75f446c4c95"
-					(reference "R22")
+					(reference "R23")
 					(unit 1)
 				)
 			)
@@ -2426,6 +2512,83 @@
 			(project "wearable-node"
 				(path "/92d0ab08-6e72-49a1-a8f3-636b46addeb8/39148910-cb20-42cc-9555-d75f446c4c95"
 					(reference "C16")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:+3V3")
+		(at 40.64 57.15 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "cce474ee-0cd8-44a0-ac1a-c3e21d733157")
+		(property "Reference" "#PWR062"
+			(at 40.64 60.96 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "+3V3"
+			(at 40.64 53.086 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 40.64 57.15 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 40.64 57.15 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"+3V3\""
+			(at 40.64 57.15 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "917f58a2-8c33-4ba7-af58-7aba88e5dbe2")
+		)
+		(instances
+			(project "wearable-node"
+				(path "/92d0ab08-6e72-49a1-a8f3-636b46addeb8/39148910-cb20-42cc-9555-d75f446c4c95"
+					(reference "#PWR062")
 					(unit 1)
 				)
 			)

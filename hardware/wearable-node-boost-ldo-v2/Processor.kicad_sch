@@ -1885,7 +1885,7 @@
 	)
 	(wire
 		(pts
-			(xy 77.47 105.41) (xy 92.71 105.41)
+			(xy 74.93 105.41) (xy 92.71 105.41)
 		)
 		(stroke
 			(width 0)
@@ -1915,7 +1915,7 @@
 	)
 	(wire
 		(pts
-			(xy 64.77 105.41) (xy 69.85 105.41)
+			(xy 64.77 105.41) (xy 67.31 105.41)
 		)
 		(stroke
 			(width 0)
@@ -2776,7 +2776,7 @@
 	)
 	(symbol
 		(lib_id "Device:R_US")
-		(at 73.66 105.41 90)
+		(at 71.12 105.41 90)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -2786,7 +2786,7 @@
 		(dnp no)
 		(uuid "259b657d-5760-406c-82d4-c87877fa5f34")
 		(property "Reference" "R2"
-			(at 69.342 104.394 90)
+			(at 66.802 104.394 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2795,8 +2795,8 @@
 				)
 			)
 		)
-		(property "Value" "1k"
-			(at 77.47 104.394 90)
+		(property "Value" "100k"
+			(at 74.93 104.394 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2806,7 +2806,7 @@
 			)
 		)
 		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
-			(at 73.914 104.394 90)
+			(at 71.374 104.394 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2817,7 +2817,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 73.66 105.41 0)
+			(at 71.12 105.41 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2828,7 +2828,7 @@
 			)
 		)
 		(property "Description" "Resistor, US symbol"
-			(at 73.66 105.41 0)
+			(at 71.12 105.41 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
