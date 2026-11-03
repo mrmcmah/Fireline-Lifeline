@@ -1,5 +1,5 @@
 ## Base Node Software Stack
-A MeshStick USB LoRa radio connected to the base-station computer and operated through meshtasticd. A custom Python bridge receives Meshtastic packets, combines position and telemetry data for each firefighter, converts data to Cursor on Target (CoT) events, and forwards them to OpenTAKServer. No custom base-station hardware is required.
+A MeshStick USB LoRa radio connected to the base-station computer and operated through meshtasticd. meshtasticd publishes the mesh over MQTT to OpenTAKServer, whose Meshtastic support converts positions, telemetry and messages to Cursor on Target (CoT) events. Retreat calls go the other way with `retreat.sh`. Setup: [docs/base_station_setup.md](../docs/base_station_setup.md). No custom base-station hardware is required.
 
 ## System Dataflow Overview
 ```
@@ -9,9 +9,8 @@ Wearable node (GPS + temp sensor, LoRa + BLE)  ◀── mesh peers ──▶  W
 MeshStick, USB into the bridge machine (on the vehicle)
         │
         ▼
-Python Backend
-Packet Parsing →  combined node state  →  CoT XML → TAK integration
-        │
+meshtasticd (MQTT gateway)
+        │  MQTT, RabbitMQ :1883, topic opentakserver/#
         ▼
 OpenTAKServer (local)
 Receives and distribues firefighter position events

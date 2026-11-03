@@ -1,0 +1,4 @@
+[submodule "firmware"]
+	path = firmware
+	url = git@github.com:mrmcmah/firmware.git
+	branch = wildfire/2.7

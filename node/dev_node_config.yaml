@@ -1,0 +1,104 @@
+# Apply with: node/configure_node.py node/dev_node_config.yaml <port> ["<name>"]
+
+# Team channel: name + encryption key + LoRa settings.
+channel_url: !secret channel_url
+
+user:
+  longName: Node 1 # <<<<<<<< SET NODE NUMBER HERE
+  shortName: N1     # 4 characters max (N1, N2, N3, etc.)
+  isUnmessagable: false       # false: people can DM this node
+
+config:
+  device:
+    role: CLIENT
+    nodeInfoBroadcastSecs: 10800
+    rebroadcastMode: KNOWN_ONLY
+
+  lora:
+    region: US               
+    usePreset: true
+    modemPreset: LONG_SLOW
+    hopLimit: 3
+    txEnabled: true
+    txPower: 22 # SX1262 maximum
+    sx126xRxBoostedGain: true 
+
+  position:
+    gpsMode: ENABLED
+    # GPS UART, as ESP32 GPIO numbers (not XIAO D-labels).
+    # rxGpio is the pin the ESP32 receives on, wired to the GPS TX.
+    rxGpio: 44                # XIAO D7 <- GPS TX
+    txGpio: 43                # XIAO D6 -> GPS RX
+    # seconds between GPS reads (Wakes up the GPS module, reads a position, then powers it down again).
+    gpsUpdateInterval: 30
+    # set to true to use stored values for position (module not moving)
+    fixedPosition: false
+    # Only send position when the wearer has moved enough,
+    # to reduce mesh traffic and save battery.
+    positionBroadcastSmartEnabled: true
+    # Send position when the wearer has moved at least 10 m 
+    broadcastSmartMinimumDistance: 10
+    # Acts as a minimum interval between position broadcasts, 
+    # even if the wearer has moved enough. This is to avoid flooding 
+    # the mesh with position updates when the wearer is moving quickly
+    broadcastSmartMinimumIntervalSecs: 30
+    positionFlags: 811
+
+  # Power: values are the firmware defaults for a CLIENT, written out so a
+  # reused board doesn't keep old settings. The sleep timers only matter with
+  # isPowerSaving on.
+  power:
+    isPowerSaving: false            # true: CPU light-sleeps between packets, Bluetooth off after waitBluetoothSecs
+    onBatteryShutdownAfterSecs: 0   # 0 = never shut down on battery power
+    adcMultiplierOverride: 0        # 0 = use ADC_MULTIPLIER from the firmware
+    waitBluetoothSecs: 60           # stay awake this long for a phone to connect
+    lsSecs: 300                     # light sleep length
+    minWakeSecs: 10                 # stay awake at least this long after a wake
+    sdsSecs: 4294967295             # super deep sleep: never
+
+  bluetooth:
+    enabled: true
+    mode: FIXED_PIN
+    fixedPin: !secret ble_pin # same PIN on every node for phone pairing
+
+  security:
+    serialEnabled: true         # needed for the CLI and for meshtasticd/bridge debugging
+    debugLogApiEnabled: false   # true streams debug logs to connected clients
+    adminChannelEnabled: false  # legacy remote admin via an "admin" channel; we use admin keys
+    # Public keys allowed to change this node's settings over the mesh (the base).
+    adminKey: !secret admin_keys
+    # true locks the node: settings can then only be changed with an admin key,
+    # not over USB or the phone app. Leave false while we're still developing.
+    isManaged: false
+
+module_config:
+
+  # Temperature sensor
+  telemetry:
+    #  I2C pins are compiled into the seeed-xiao-s3 firmware, not configurable here:
+    # SDA = GPIO5 (XIAO D4), SCL = GPIO6 (XIAO D5).
+    environmentMeasurementEnabled: true
+    environmentUpdateInterval: 300
+    deviceUpdateInterval: 1800  # battery/voltage reports
+
+  # Panic button
+  detectionSensor:
+    enabled: true 
+    name: SOS                   # The message that get's sent when the button is pressed.
+    monitorPin: 4               # XIAO D3
+    detectionTriggerType: FALLING_EDGE 
+    usePullup: true             # There's a 10k pull-up on the PCB
+    sendBell: false             # a panic must not sound every node's retreat buzzer
+    minimumBroadcastSecs: 15    # rate limit if the button is pressed repeatedly
+    stateBroadcastSecs: 0       # no periodic "still not pressed" messages
+
+
+  # Buzzer: it's a plain on/off output not a PWM buzzer output.
+  externalNotification:
+    enabled: true
+    output: 2                   # XIAO D1
+    active: true                # pin high = buzzer on
+    outputMs: 250               # pulse length: on 250 ms, off 250 ms
+    nagTimeout: 15              # keep pulsing for 15 s after a bell
+    alertBell: true             # buzz on messages with a bell (base retreat call)
+    alertMessage: false         # don't buzz on every ordinary text message

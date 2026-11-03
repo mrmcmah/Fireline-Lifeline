@@ -1,0 +1,67 @@
+# Meshtastic config for the base node: the MeshStick USB LoRa radio, run by
+# meshtasticd on the bridge machine.
+#
+# Apply with: node/configure_node.py node/base_config.yaml localhost
+#
+# meshtasticd's own hardware config (/etc/meshtasticd/config.yaml, which tells
+# it the radio is a MeshStick) is set up separately on the bridge machine.
+
+# Same team channel as the wearables, so the base is on the same mesh, but
+# with MQTT uplink + downlink turned on, so the base relays the channel to
+# OpenTAKServer and back. That makes it a different URL from the wearables'
+# `channel_url`; docs/base_station_setup.md step 7 shows how to get it.
+channel_url: !secret base_channel_url
+
+user:
+  longName: Base
+  shortName: BASE
+  isUnmessagable: false       # false: people can DM the base
+  
+config:
+  device:
+    role: CLIENT
+    nodeInfoBroadcastSecs: 10800
+
+  # Must match the wearables, or the base can't hear them.
+  lora:
+    region: US
+    usePreset: true
+    modemPreset: LONG_SLOW
+    hopLimit: 3
+    txEnabled: true
+    txPower: 22 # MeshStick maximum
+    sx126xRxBoostedGain: true
+
+  # No GPS on the MeshStick.
+  position:
+    gpsMode: NOT_PRESENT
+
+  # Mains powered through the bridge machine: never sleep or shut down.
+  power:
+    isPowerSaving: false
+    onBatteryShutdownAfterSecs: 0
+
+  # No admin keys: the base is configured locally, not over the mesh. Its own
+  # public key is the wearables' admin key (node/secrets.yaml).
+  security:
+    serialEnabled: true
+    debugLogApiEnabled: false
+    adminChannelEnabled: false
+    adminKey: []
+    isManaged: false
+
+# MQTT gateway to OpenTAKServer's RabbitMQ (base_station/deployment), which
+# turns the wearables' positions and telemetry into CoT for ATAK. Settings
+# follow https://docs.opentakserver.io/meshtastic.html, except TLS: the broker
+# runs on this same machine on plain port 1883.
+module_config:
+  mqtt:
+    enabled: true
+    address: localhost:1883
+    username: !secret mqtt_username   # RABBITMQ_DEFAULT_USER in deployment/.env
+    password: !secret mqtt_password   # RABBITMQ_DEFAULT_PASS in deployment/.env
+    root: opentakserver               # OTS_MESHTASTIC_TOPIC in docker-compose.yml
+    encryptionEnabled: false          # OTS reads the packets in the clear
+    jsonEnabled: false
+    tlsEnabled: false
+    proxyToClientEnabled: false       # meshtasticd talks to the broker itself
