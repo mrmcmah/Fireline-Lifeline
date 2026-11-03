@@ -1,11 +1,19 @@
-# Apply with: node/configure_node.py node/dev_node_config.yaml <port> ["<name>"]
+# Apply with: node/configure_node.py node/main_node_config.yaml <port> ["<name>"]
+#
+# Anything not listed here keeps the value already on the radio, including
+# each node's own security keys, which must never be shared between nodes.
 
-# Team channel: name + encryption key + LoRa settings.
+# Team channel: name + encryption key + LoRa settings. Every node gets the same
+# one, which is what puts them all on one mesh. Anyone with this URL can join
+# and read the mesh, so it lives in node/secrets.yaml, not in git.
 channel_url: !secret channel_url
 
+# Owner name shown on the mesh. Every wearable shares this file, so give each
+# node its own name on the command line, which overrides these:
+#   node/configure_node.py node/main_node_config.yaml <port> "Node 3"      (short name -> N3)
 user:
-  longName: Node 1 # <<<<<<<< SET NODE NUMBER HERE
-  shortName: N1     # 4 characters max (N1, N2, N3, etc.)
+  longName: Node {NUMBER} # <<<<<<<< SET NODE NUMBER HERE
+  shortName: N{NUMBER}          # 4 characters max
   isUnmessagable: false       # false: people can DM this node
 
 config:
@@ -24,11 +32,7 @@ config:
     sx126xRxBoostedGain: true 
 
   position:
-    gpsMode: ENABLED
-    # GPS UART, as ESP32 GPIO numbers (not XIAO D-labels).
-    # rxGpio is the pin the ESP32 receives on, wired to the GPS TX.
-    rxGpio: 44                # XIAO D7 <- GPS TX
-    txGpio: 43                # XIAO D6 -> GPS RX
+    gpsMode: ENABLED          # GPS UART pins: GPS_RX_PIN/GPS_TX_PIN in variant.h
     # seconds between GPS reads (Wakes up the GPS module, reads a position, then powers it down again).
     gpsUpdateInterval: 30
     # set to true to use stored values for position (module not moving)
@@ -72,20 +76,17 @@ config:
     isManaged: false
 
 module_config:
-
-  # Temperature sensor
   telemetry:
-    #  I2C pins are compiled into the seeed-xiao-s3 firmware, not configurable here:
-    # SDA = GPIO5 (XIAO D4), SCL = GPIO6 (XIAO D5).
+    # Temperature sensor on I2C is auto-detected by the firmware at boot. I2C
+    # pins are compiled into the firmware, not configurable here
     environmentMeasurementEnabled: true
     environmentUpdateInterval: 300
     deviceUpdateInterval: 1800  # battery/voltage reports
 
-  # Panic button
+  # Panic button. Pin: DETECTION_SENSOR_PIN in variant.h.
   detectionSensor:
-    enabled: true 
+    enabled: true
     name: SOS                   # The message that get's sent when the button is pressed.
-    monitorPin: 4               # XIAO D3
     detectionTriggerType: FALLING_EDGE 
     usePullup: true             # There's a 10k pull-up on the PCB
     sendBell: false             # a panic must not sound every node's retreat buzzer
@@ -94,9 +95,9 @@ module_config:
 
 
   # Buzzer: it's a plain on/off output not a PWM buzzer output.
+  # Pin: EXT_NOTIFY_OUT in variant.h.
   externalNotification:
     enabled: true
-    output: 2                   # XIAO D1
     active: true                # pin high = buzzer on
     outputMs: 250               # pulse length: on 250 ms, off 250 ms
     nagTimeout: 15              # keep pulsing for 15 s after a bell

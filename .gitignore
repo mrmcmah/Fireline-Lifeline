@@ -25,5 +25,3 @@ desktop.ini
 # vscode sutff
 .vscode/
 __pycache__/
-# Mesh secrets (channel key, BLE PIN, admin keys); see node/secrets.example.yaml
-node/secrets.yaml
