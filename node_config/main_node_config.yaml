@@ -18,14 +18,30 @@ user:
 
 config:
   device:
-    role: CLIENT
-    nodeInfoBroadcastSecs: 10800
+    # TRACKER: position packets go out at high priority and keep sending up to
+    # 40% channel use (CLIENT stops at 25%). It still relays others' packets.
+    # Changing the role resets isUnmessagable and deviceUpdateInterval to the
+    # role's defaults; configure_node.py sets the role first, then re-applies them.
+    role: TRACKER
+    # A TRACKER doesn't ask a newly heard node for its NodeInfo, and
+    # KNOWN_ONLY won't relay a node until its NodeInfo is heard, so broadcast
+    # it hourly (the firmware minimum) instead of every 3 h.
+    nodeInfoBroadcastSecs: 3600
+    # Only relay nodes whose NodeInfo this node has heard.
     rebroadcastMode: KNOWN_ONLY
 
   lora:
     region: US               
     usePreset: true
-    modemPreset: LONG_SLOW
+    # Must match channel_url's LoRa settings (node/secrets.yaml) and the base.
+    modemPreset: LONG_FAST
+    # Frequency slot 40 of 104 = 911.875 MHz. With 0 the slot is hashed from
+    # the channel name, and our unnamed channel would land on slot 20
+    # (906.875 MHz), the public default every stock LONG_FAST node uses.
+    # 40 avoids the other presets' default slots (20, 27-28, 45, 52, 68, 75,
+    # 99-100) and is near 915 MHz, where the antennas are tuned. Must match on
+    # every node and the base. The valid range depends on bandwidth: 1-104 here.
+    channelNum: 40
     hopLimit: 3
     txEnabled: true
     txPower: 22 # SX1262 maximum
@@ -48,11 +64,13 @@ config:
     broadcastSmartMinimumIntervalSecs: 30
     positionFlags: 811
 
-  # Power: values are the firmware defaults for a CLIENT, written out so a
-  # reused board doesn't keep old settings. The sleep timers only matter with
-  # isPowerSaving on.
+  # Power: values are the firmware defaults, written out so a reused board
+  # doesn't keep old settings. The sleep timers only matter with isPowerSaving on.
   power:
-    isPowerSaving: false            # true: CPU light-sleeps between packets, Bluetooth off after waitBluetoothSecs
+    # Must stay false on a TRACKER: with power saving on, a TRACKER deep-sleeps
+    # between positions and stops relaying, drops Bluetooth, and won't hear a
+    # retreat call, so the buzzer never sounds.
+    isPowerSaving: false
     onBatteryShutdownAfterSecs: 0   # 0 = never shut down on battery power
     adcMultiplierOverride: 0        # 0 = use ADC_MULTIPLIER from the firmware
     waitBluetoothSecs: 60           # stay awake this long for a phone to connect
@@ -81,7 +99,10 @@ module_config:
     # pins are compiled into the firmware, not configurable here
     environmentMeasurementEnabled: true
     environmentUpdateInterval: 300
-    deviceUpdateInterval: 1800  # battery/voltage reports
+    # Battery/voltage reports. deviceTelemetryEnabled sends them over the mesh
+    # (to the base); without it they only go to a phone connected to this node.
+    deviceTelemetryEnabled: true
+    deviceUpdateInterval: 1800
 
   # Panic button. Pin: DETECTION_SENSOR_PIN in variant.h.
   detectionSensor:
@@ -103,3 +124,12 @@ module_config:
     nagTimeout: 15              # keep pulsing for 15 s after a bell
     alertBell: true             # buzz on messages with a bell (base retreat call)
     alertMessage: false         # don't buzz on every ordinary text message
+
+  # Range test: this node sends "seq N" every `sender` seconds; a receiver
+  # (the base, with rangeTest.save on) logs each one with SNR/RSSI/distance.
+  # !!! TURN THIS OFF AFTER TESTING: set enabled: false and re-run
+  # configure_node.py. The messages are ordinary channel text, so they show up
+  # in phone apps and the CoT bridge. The firmware also stops sending after 8 h.
+  rangeTest:
+    enabled: true
+    sender: 60                  # seconds between test messages

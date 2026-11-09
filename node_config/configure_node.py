@@ -85,12 +85,25 @@ def main():
     print("  reading current config ...")
     differ = {name for ok, name, _ in compare(cfg, wanted, user, read_config(port)) if not ok}
 
-    # Channel URL first: it also carries LoRa settings, which the individual
+    # Role first: changing it makes the firmware reset some settings to the
+    # new role's defaults (TRACKER sets user.is_unmessagable and
+    # telemetry.device_update_interval), so set it, then re-read the radio and
+    # send whatever now differs, including any setting the role just reset.
+    role_changed = "device.role" in differ
+    if role_changed:
+        role = as_cli(wanted["device.role"])
+        print(f"  device.role = {role}")
+        meshtastic(port, "--set", "device.role", role)
+        wait_out_reboot(port)
+        print("  re-reading config after the role change ...")
+        differ = {name for ok, name, _ in compare(cfg, wanted, user, read_config(port)) if not ok}
+
+    # Channel URL next: it also carries LoRa settings, which the individual
     # lora.* settings below then override.
     commands = []
     if "channel_url" in differ:
         commands.append(("channel_url", ["--seturl", cfg["channel_url"]]))
-    wanted = {k: v for k, v in wanted.items() if k in differ}
+    wanted ={k: v for k, v in wanted.items() if k in differ}
     user = {k: v for k, v in user.items() if k in differ}
     for key, value in wanted.items():
         if isinstance(value, list):
@@ -116,7 +129,7 @@ def main():
         meshtastic(port, *args)
         wait_out_reboot(port)
 
-    if commands:
+    if commands or role_changed:
         # Reboot before checking, so we read what was saved to flash, not
         # what's only held in memory.
         print("  rebooting to verify ...\n")

@@ -23,7 +23,10 @@ config:
   lora:
     region: US
     usePreset: true
-    modemPreset: LONG_SLOW
+    modemPreset: LONG_FAST
+    # Slot 40 = 911.875 MHz, off the public LONG_FAST slot (20). Must match the
+    # wearables; see main_node_config.yaml for why 40.
+    channelNum: 40
     hopLimit: 3
     txEnabled: true
     txPower: 22 # MeshStick maximum
