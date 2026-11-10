@@ -35,3 +35,6 @@ __pycache__/
 
 # OpenTAKServer certificates
 /certs
+
+# Claude Code local settings
+.claude/
