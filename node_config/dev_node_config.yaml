@@ -10,14 +10,14 @@ user:
 
 config:
   device:
-    # TRACKER: position packets go out at high priority and keep sending up to
-    # 40% channel use (CLIENT stops at 25%). It still relays others' packets.
-    # Changing the role resets isUnmessagable and deviceUpdateInterval to the
-    # role's defaults; configure_node.py sets the role first, then re-applies them.
-    role: TRACKER
-    # A TRACKER doesn't ask a newly heard node for its NodeInfo, and
-    # KNOWN_ONLY won't relay a node until its NodeInfo is heard, so broadcast
-    # it hourly (the firmware minimum) instead of every 3 h.
+    # CLIENT: relays others' packets, and its power saving is light sleep (the
+    # radio wakes the CPU for each packet). TRACKER's power saving is deep sleep
+    # between positions, which stops relaying and the retreat buzzer.
+    # A role change resets some settings to the role's defaults;
+    # configure_node.py sets the role first, then re-applies them.
+    role: CLIENT
+    # KNOWN_ONLY won't relay a node until its NodeInfo is heard. Hourly (the
+    # firmware minimum) so a node that missed one is relayed within the hour.
     nodeInfoBroadcastSecs: 3600
     # Only relay nodes whose NodeInfo this node has heard.
     rebroadcastMode: KNOWN_ONLY
@@ -60,13 +60,10 @@ config:
     broadcastSmartMinimumIntervalSecs: 30
     positionFlags: 811
 
-  # Power: values are the firmware defaults, written out so a reused board
-  # doesn't keep old settings. The sleep timers only matter with isPowerSaving on.
+  # The sleep timers only matter with isPowerSaving on.
   power:
-    # Must stay false on a TRACKER: with power saving on, a TRACKER deep-sleeps
-    # between positions and stops relaying, drops Bluetooth, and won't hear a
-    # retreat call, so the buzzer never sounds.
-    isPowerSaving: false
+    # Light sleep
+    isPowerSaving: true
     onBatteryShutdownAfterSecs: 0   # 0 = never shut down on battery power
     adcMultiplierOverride: 0        # 0 = use ADC_MULTIPLIER from the firmware
     waitBluetoothSecs: 60           # stay awake this long for a phone to connect
@@ -96,7 +93,7 @@ module_config:
     #  I2C pins are compiled into the seeed-xiao-s3 firmware, not configurable here:
     # SDA = GPIO5 (XIAO D4), SCL = GPIO6 (XIAO D5).
     environmentMeasurementEnabled: true
-    environmentUpdateInterval: 300
+    environmentUpdateInterval: 30
     # Battery/voltage reports. deviceTelemetryEnabled sends them over the mesh
     # (to the base); without it they only go to a phone connected to this node.
     deviceTelemetryEnabled: true
