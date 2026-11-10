@@ -91,11 +91,50 @@ Phones can connect too. In the Meshtastic app, add a **Network (TCP)** node
 with the laptop's IP (`hostname -I`). The laptop's firewall must allow port
 4403 (`sudo ufw allow 4403/tcp`).
 
+## 7. Connect the base to OpenTAKServer (MQTT)
+
+The base is the MQTT gateway: meshtasticd publishes the mesh to OpenTAKServer's
+RabbitMQ broker, and OTS turns positions, telemetry and text messages into CoT
+for ATAK and the web map. No separate bridge is needed.
+
+1. Start OTS (`base_station/deployment`, `docker compose up -d`). It already
+   enables the broker's MQTT plugin on port 1883 and OTS's Meshtastic support
+   with root topic `opentakserver`.
+2. Get the base's channel URL: the team channel with uplink and downlink on.
+
+   ```
+   meshtastic --host localhost --seturl "<channel_url from node/secrets.yaml>"
+   meshtastic --host localhost --ch-index 0 --ch-set uplink_enabled true
+   meshtastic --host localhost --ch-index 0 --ch-set downlink_enabled true
+   meshtastic --host localhost --qr
+   ```
+
+   Put the printed URL in `node/secrets.yaml` as `base_channel_url`, along with
+   `mqtt_username` / `mqtt_password` (the `RABBITMQ_DEFAULT_USER` /
+   `RABBITMQ_DEFAULT_PASS` from `deployment/.env`). Then re-run step 5, which
+   now also sets the MQTT module.
+3. In the OTS web UI, **Meshtastic** page, add the team channel (paste the
+   team `channel_url`) with **downlink** on. OTS drops packets from channels it
+   doesn't know.
+
+Check: `journalctl -u meshtasticd -f` should show the MQTT connection, and the
+wearables should appear on the OTS map.
+
 ## Calling a retreat
 
 The base is the only node that calls a retreat. It sends a channel message
-containing the bell character, which sounds every wearable's buzzer. We need to 
+containing the bell character, which sounds every wearable's buzzer for 15 s
+(`externalNotification` in [main_node_config.yaml](../node/main_node_config.yaml)):
 
-## Reading Panic buttons
+```
+source .venv/bin/activate
+base_station/retreat.sh              # sends "\aRETREAT"
+base_station/retreat.sh "RETREAT to the trucks"
+```
 
-The base station is the only thing that reads this but the nodes buttons send the message 'SOS' over the network and we can decode this message on the base stations side and rely them to TAK
+## Reading panic buttons
+
+A node's panic button sends the text message `SOS` on the team channel
+(`detectionSensor`, with `sendBell: false` so it doesn't sound the other
+nodes). OTS relays mesh text messages to TAK as GeoChat, so the SOS shows up in
+ATAK chat with the sender's name.

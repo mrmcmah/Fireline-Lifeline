@@ -6,8 +6,11 @@
 # meshtasticd's own hardware config (/etc/meshtasticd/config.yaml, which tells
 # it the radio is a MeshStick) is set up separately on the bridge machine.
 
-# Same team channel as the wearables, so the base is on the same mesh.
-channel_url: !secret channel_url
+# Same team channel as the wearables, so the base is on the same mesh, but
+# with MQTT uplink + downlink turned on, so the base relays the channel to
+# OpenTAKServer and back. That makes it a different URL from the wearables'
+# `channel_url`; docs/base_station_setup.md step 7 shows how to get it.
+channel_url: !secret base_channel_url
 
 user:
   longName: Base
@@ -49,3 +52,19 @@ config:
     adminChannelEnabled: false
     adminKey: []
     isManaged: false
+
+# MQTT gateway to OpenTAKServer's RabbitMQ (base_station/deployment), which
+# turns the wearables' positions and telemetry into CoT for ATAK. Settings
+# follow https://docs.opentakserver.io/meshtastic.html, except TLS: the broker
+# runs on this same machine on plain port 1883.
+module_config:
+  mqtt:
+    enabled: true
+    address: localhost:1883
+    username: !secret mqtt_username   # RABBITMQ_DEFAULT_USER in deployment/.env
+    password: !secret mqtt_password   # RABBITMQ_DEFAULT_PASS in deployment/.env
+    root: opentakserver               # OTS_MESHTASTIC_TOPIC in docker-compose.yml
+    encryptionEnabled: false          # OTS reads the packets in the clear
+    jsonEnabled: false
+    tlsEnabled: false
+    proxyToClientEnabled: false       # meshtasticd talks to the broker itself

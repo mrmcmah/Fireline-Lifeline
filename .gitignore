@@ -22,6 +22,16 @@ desktop.ini
 # Downloaded Meshtastic firmware (node/devboard_bootstrap.sh)
 .firmware/
 
+# deployment 
+.env
+.env.*
+!.env.example
+
+base_station/certs/
+__pycache__
 # vscode sutff
 .vscode/
 __pycache__/
+
+# OpenTAKServer certificates
+/certs

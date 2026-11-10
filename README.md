@@ -3,7 +3,7 @@
 A wearable LoRa mesh node that tracks wildland firefighters' GPS position and
 temperature, relays that telemetry hop-by-hop across a mesh of other nodes, and
 delivers it to a MeshStick base node on the vehicle that puts everyone on a TAK map
-(FreeTAKServer / Webmap / ATAK). The whole pipeline runs on local hardware, so
+(OpenTAKServer / Webmap / ATAK). The whole pipeline runs on local hardware, so
 crews keep situational awareness on-scene even with no cell or internet
 coverage.
 
@@ -16,7 +16,7 @@ Wearable node (GPS + temp sensor, LoRa + BLE)  ◀── mesh peers ──▶  W
 Base node — MeshStick, USB into the bridge machine (on the vehicle)
         │
         ▼
-CoT bridge  →  FreeTAKServer (local)  →  Webmap / ATAK / remote WFTAK relay
+meshtasticd ── MQTT ──▶  OpenTAKServer (local)  →  Webmap / ATAK / remote WFTAK relay
 ```
 
 - **Wearable node**: a custom PCB with an ESP32-S3-WROOM-1, a Seeed
@@ -25,7 +25,8 @@ CoT bridge  →  FreeTAKServer (local)  →  Webmap / ATAK / remote WFTAK relay
   fork of Meshtastic.
 - **Base node**: a MeshStick, an off-the-shelf USB LoRa radio plugged into the
   bridge machine and driven by `meshtasticd` (Meshtastic running on Linux).
-  The CoT bridge reads mesh traffic from meshtasticd and feeds FreeTAKServer.
+  meshtasticd publishes the mesh over MQTT to OpenTAKServer, which turns it
+  into CoT for ATAK.
   No custom base-station hardware is needed.
 - **Fallback**: any phone can pair over BLE to the node someone is wearing and
   use the Meshtastic app to see the mesh, even if the gateway is down.
@@ -135,11 +136,11 @@ then reboots the radio and reads the config back to verify it.
 
 The base node is a MeshStick run by `meshtasticd` on a laptop. See
 [docs/base_station_setup.md](docs/base_station_setup.md) to get it on the
-mesh, and [docs/fts_system_plan.md](docs/fts_system_plan.md) for
-FreeTAKServer, the Webmap and the CoT bridge requirements.
+mesh, connect it to OpenTAKServer over MQTT, and call a retreat.
 
 ## Branches
 
 - `main`: integrated project state
 - `hardware`: PCB and schematic work
 - `meshtastic-time`: firmware fork, node tooling and base station work
+- `software` - Server backend work
