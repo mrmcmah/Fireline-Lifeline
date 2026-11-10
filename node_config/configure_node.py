@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Apply a Meshtastic config YAML to one radio, then verify it with compare_node.py.
 
-    node/configure_node.py <config.yaml> <port> ["<long name>" [short name]]
-    node/configure_node.py node/main_node_config.yaml /dev/ttyACM0 "Node 3"
-    node/configure_node.py node/base_config.yaml localhost "Base"
+    node_config/configure_node.py <config.yaml> <port> ["<long name>" [short name]]
+    node_config/configure_node.py node_config/main_node_config.yaml /dev/ttyACM0 "Node 3"
+    node_config/configure_node.py node_config/base_config.yaml localhost "Base"
 
 <port> is a serial device (/dev/...) or, for a radio run by meshtasticd such
 as a Meshstick, the host meshtasticd listens on (TCP port 4403).

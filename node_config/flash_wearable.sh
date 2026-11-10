@@ -3,8 +3,8 @@
 # submodule), flash it onto the wearable plugged in over USB, then configure it
 # from main_node_config.yaml.
 #
-#   node/flash_wearable.sh "<name>"
-#   node/flash_wearable.sh "Node 3"          (short name -> N3)
+#   node_config/flash_wearable.sh "<name>"
+#   node_config/flash_wearable.sh "Node 3"          (short name -> N3)
 #
 # Erases the flash first, so the board's old settings and keys are gone and it
 # gets fresh ones. Exactly one ESP32 board must be plugged in. Needs PlatformIO

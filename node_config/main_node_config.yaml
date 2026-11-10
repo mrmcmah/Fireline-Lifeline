@@ -1,16 +1,16 @@
-# Apply with: node/configure_node.py node/main_node_config.yaml <port> ["<name>"]
+# Apply with: node_config/configure_node.py node_config/main_node_config.yaml <port> ["<name>"]
 #
 # Anything not listed here keeps the value already on the radio, including
 # each node's own security keys, which must never be shared between nodes.
 
 # Team channel: name + encryption key + LoRa settings. Every node gets the same
 # one, which is what puts them all on one mesh. Anyone with this URL can join
-# and read the mesh, so it lives in node/secrets.yaml, not in git.
+# and read the mesh. It lives in node_config/secrets.yaml (tracked in git).
 channel_url: !secret channel_url
 
 # Owner name shown on the mesh. Every wearable shares this file, so give each
 # node its own name on the command line, which overrides these:
-#   node/configure_node.py node/main_node_config.yaml <port> "Node 3"      (short name -> N3)
+#   node_config/configure_node.py node_config/main_node_config.yaml <port> "Node 3"      (short name -> N3)
 user:
   longName: Node {NUMBER} # <<<<<<<< SET NODE NUMBER HERE
   shortName: N{NUMBER}          # 4 characters max
@@ -33,7 +33,7 @@ config:
   lora:
     region: US               
     usePreset: true
-    # Must match channel_url's LoRa settings (node/secrets.yaml) and the base.
+    # Must match channel_url's LoRa settings (node_config/secrets.yaml) and the base.
     modemPreset: LONG_FAST
     # Frequency slot 40 of 104 = 911.875 MHz. With 0 the slot is hashed from
     # the channel name, and our unnamed channel would land on slot 20

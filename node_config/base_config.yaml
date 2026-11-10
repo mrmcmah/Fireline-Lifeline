@@ -1,7 +1,7 @@
 # Meshtastic config for the base node: the MeshStick USB LoRa radio, run by
 # meshtasticd on the bridge machine.
 #
-# Apply with: node/configure_node.py node/base_config.yaml localhost
+# Apply with: node_config/configure_node.py node_config/base_config.yaml localhost
 #
 # meshtasticd's own hardware config (/etc/meshtasticd/config.yaml, which tells
 # it the radio is a MeshStick) is set up separately on the bridge machine.
@@ -45,7 +45,7 @@ config:
     onBatteryShutdownAfterSecs: 0
 
   # No admin keys: the base is configured locally, not over the mesh. Its own
-  # public key is the wearables' admin key (node/secrets.yaml).
+  # public key is the wearables' admin key (node_config/secrets.yaml).
   security:
     serialEnabled: true
     debugLogApiEnabled: false

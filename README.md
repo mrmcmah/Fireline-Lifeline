@@ -39,7 +39,7 @@ architecture, setup steps and failure-mode analysis.
 ```
 firmware/                 Meshtastic fork (git submodule, branch wildfire/2.7)
   variants/esp32s3/wildfire_wearable/   Our board variant (pins, build flags)
-node/                     Flash and configure radios
+node_config/              Flash and configure radios
   flash_wearable.sh       Build, flash and configure one wearable
   configure_node.py       Apply a config YAML to a radio, then verify it
   compare_node.py         Read-only diff of a radio's config against a YAML
@@ -110,22 +110,23 @@ and don't need this fork. See
 
 ## Flashing and configuring nodes
 
-Every radio is configured from a YAML file in [node/](node/). The team channel
+Every radio is configured from a YAML file in [node_config/](node_config/). The team channel
 URL and other secrets are referenced as `!secret <name>` and live in
-`node/secrets.yaml`, which is gitignored. Get a copy from a teammate.
+`node_config/secrets.yaml`, which is tracked in git, so anyone with the repo can
+join and read the mesh.
 
 Flash and configure a wearable (needs PlatformIO; erases the board first):
 
 ```
-node/flash_wearable.sh "Node 3"          # short name becomes N3
+node_config/flash_wearable.sh "Node 3"          # short name becomes N3
 ```
 
 Reconfigure a radio without reflashing, or check what's on it:
 
 ```
-node/configure_node.py node/main_node_config.yaml /dev/ttyACM0 "Node 3"
-node/configure_node.py node/base_config.yaml localhost      # MeshStick via meshtasticd
-node/compare_node.py   node/main_node_config.yaml /dev/ttyACM0
+node_config/configure_node.py node_config/main_node_config.yaml /dev/ttyACM0 "Node 3"
+node_config/configure_node.py node_config/base_config.yaml localhost      # MeshStick via meshtasticd
+node_config/compare_node.py   node_config/main_node_config.yaml /dev/ttyACM0
 ```
 
 `configure_node.py` sends only the settings that differ, one `--set` at a

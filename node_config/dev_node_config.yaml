@@ -1,4 +1,4 @@
-# Apply with: node/configure_node.py node/dev_node_config.yaml <port> ["<name>"]
+# Apply with: node_config/configure_node.py node_config/dev_node_config.yaml <port> ["<name>"]
 
 # Team channel: name + encryption key + LoRa settings.
 channel_url: !secret channel_url
@@ -25,7 +25,7 @@ config:
   lora:
     region: US               
     usePreset: true
-    # Must match channel_url's LoRa settings (node/secrets.yaml) and the base.
+    # Must match channel_url's LoRa settings (node_config/secrets.yaml) and the base.
     modemPreset: LONG_FAST
     # Frequency slot 40 of 104 = 911.875 MHz. With 0 the slot is hashed from
     # the channel name, and our unnamed channel would land on slot 20

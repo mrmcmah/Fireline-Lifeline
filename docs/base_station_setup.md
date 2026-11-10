@@ -72,7 +72,7 @@ meshtastic --host localhost --info
 From the repo, apply the base config:
 
 ```
-node/configure_node.py node/base_config.yaml localhost "Base"
+node_config/configure_node.py node_config/base_config.yaml localhost "Base"
 ```
 
 [base_config.yaml](../node/base_config.yaml) gives the base the same channel
@@ -97,7 +97,7 @@ The base is the MQTT gateway: meshtasticd publishes the mesh to OpenTAKServer's
 RabbitMQ broker, and OTS turns positions, telemetry and text messages into CoT
 for ATAK and the web map. No separate bridge is needed.
 
-1. Start OTS (`base_station/deployment`, `docker compose up -d`). It already
+1. Start OTS (`base_station_software/deployment`, `docker compose up -d`). It already
    enables the broker's MQTT plugin on port 1883 and OTS's Meshtastic support
    with root topic `opentakserver`.
 2. Get the base's channel URL: the team channel with uplink and downlink on.
@@ -128,8 +128,8 @@ containing the bell character, which sounds every wearable's buzzer for 15 s
 
 ```
 source .venv/bin/activate
-base_station/retreat.sh              # sends "\aRETREAT"
-base_station/retreat.sh "RETREAT to the trucks"
+base_station_software/retreat.sh              # sends "\aRETREAT"
+base_station_software/retreat.sh "RETREAT to the trucks"
 ```
 
 ## Reading panic buttons

@@ -19,7 +19,7 @@ desktop.ini
 # Python virtual environments
 .venv/
 
-# Downloaded Meshtastic firmware (node/devboard_bootstrap.sh)
+# Downloaded Meshtastic firmware (node_config/devboard_bootstrap.sh)
 .firmware/
 
 # deployment 

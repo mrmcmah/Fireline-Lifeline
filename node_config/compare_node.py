@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Compare a radio's config with a Meshtastic config YAML. Read-only.
 
-    node/compare_node.py <config.yaml> <port> ["<long name>" [short name]]
-    node/compare_node.py node/main_node_config.yaml /dev/ttyACM0
-    node/compare_node.py node/base_config.yaml localhost
+    node_config/compare_node.py <config.yaml> <port> ["<long name>" [short name]]
+    node_config/compare_node.py node_config/main_node_config.yaml /dev/ttyACM0
+    node_config/compare_node.py node_config/base_config.yaml localhost
 
 <port> is a serial device (/dev/...) or the host meshtasticd listens on.
 Prints every setting in the YAML with the radio's value, and exits 1 if any
@@ -13,8 +13,7 @@ name given on the command line overrides the YAML's (wearables share one
 config, but each has its own name). Runs itself under the repo's .venv if
 started with another Python.
 
-Values written `!secret <name>` in the YAML come from node/secrets.yaml, which
-isn't in git; copy node/secrets.example.yaml to make it.
+Values written `!secret <name>` in the YAML come from node_config/secrets.yaml.
 """
 
 import os
@@ -33,7 +32,7 @@ except ImportError:
     # Started with a Python that lacks our tools: re-run under the repo's venv.
     if os.path.exists(VENV_PY) and os.path.realpath(sys.prefix) != VENV:
         os.execv(VENV_PY, [VENV_PY, *sys.argv])
-    sys.exit("error: PyYAML or the meshtastic package not found; run node/devboard_bootstrap.sh")
+    sys.exit("error: PyYAML or the meshtastic package not found; run node_config/devboard_bootstrap.sh")
 RETRIES = 3
 TCP_PORT = 4403      # meshtasticd's API port
 SECRETS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "secrets.yaml")
@@ -96,8 +95,7 @@ def load(config_path, names=()):
         name = loader.construct_scalar(node)
         if secrets is None:
             if not os.path.exists(SECRETS):
-                sys.exit(f"error: {config_path} uses !secret but {SECRETS} doesn't exist; "
-                         "copy secrets.example.yaml to it and fill it in")
+                sys.exit(f"error: {config_path} uses !secret but {SECRETS} doesn't exist")
             secrets = yaml.safe_load(open(SECRETS)) or {}
         if name not in secrets:
             sys.exit(f"error: no `{name}` in {SECRETS}")
