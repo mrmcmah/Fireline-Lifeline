@@ -35,5 +35,7 @@ __pycache__/
 # Mesh secrets (channel key, BLE PIN, admin keys); see node/secrets.example.yaml
 node/secrets.yaml
 
-# OpenTAK secrest
+# OpenTAK secrets
 /certs
+
+*.db
