@@ -6,7 +6,7 @@ keep current state of each firefighter (for page) and raw log of every packet
 """
 import json, pathlib, sqlite3, threading
 
-SCHEMA = pathlib.Path(__file__).with_name("nodes.sql")
+SCHEMA = pathlib.Path(__file__).with_name("schema.sql")
 NODE_FIELDS = ("long_name", "short_name", "lat", "lon", "temp_c", 
                "humidity", "voltage", "battery", "snr", "rssi", "hops")
 
@@ -17,7 +17,7 @@ class Store:
 
         self.lock = threading.Lock()
         self.db.execute("PRAGMA journal_mode=WAL")
-        self.db.execite("SCHEMA.read_text()")
+        self.db.executescript(SCHEMA.read_text())
 
     def record(self, ev):
         """Store one event. Return false if event is a duplicate"""
@@ -37,13 +37,58 @@ class Store:
                 row["last_position_at"] = ev["received_at"]
             cols = list(row)
 
-            self.db.execute(f"INSERT INTO nodes ({', '.join(cols)})) VALUES ({', '.join('?' * len(cols))})"
-                            f" ON CONFLICT (node) DO UPDATE SET {', '. join(f'{c}=exlcuded.{c}' for c in cols[1:])}",
+            self.db.execute(f"INSERT INTO nodes ({', '.join(cols)}) VALUES ({', '.join('?' * len(cols))})"
+                            f" ON CONFLICT (node) DO UPDATE SET {', '. join(f'{c}=excluded.{c}' for c in cols[1:])}",
                             list(row.values()))
             return True
                         
 
+    def nodes(self):
+        """Returns list of dicts of all nodes"""
+        with self.lock:
+            return [dict(r) for r in self.db.execute("SELECT * FROM nodes ORDER BY node")]
 
-        def nodes(self):
-            with self.lock:
-                return [dict(r) for r in self.db.execute("SELECT * FROM nodes ORDER BY node")]
+    def open_alarm(self,node, kind, now):
+        """Returns new alarm as dict"""
+        with self.lock, self.db:
+            cur = self.db.execute("SELECT * FROM alarms WHERE node = ? AND kind = ? AND cleared_at IS NULL", (node ,kind,))
+            row = cur.fetchone()
+
+            if row is not None:
+                # alarm already open
+                return None
+            else:
+                # update and return dict
+                cur = self.db.execute("INSERT INTO alarms (node, kind, raised_at)"
+                                "VALUES (?, ?, ?)",
+                                (node, kind, now))
+                new_id = cur.lastrowid
+                cur = self.db.execute("SELECT * FROM alarms WHERE id = ?", (new_id,))
+                row = cur.fetchone()
+                return dict(row) if row else None
+        
+
+    def clear_alarm(self, node, kind, now):
+        """Sets open alarm as cleared"""
+        with self.lock, self.db:
+            self.db.execute("UPDATE alarms SET cleared_at = ? WHERE node = ? AND kind = ? AND cleared_at IS NULL", 
+                            (now, node, kind,))
+        
+
+    def ack_alarm(self, alarm_id, now):
+        "Sets open alarm as acked"
+        with self.lock, self.db:
+            self.db.execute("UPDATE alarms SET acked_at = ? WHERE id = ? AND acked_at IS NULL", 
+                            (now, alarm_id,))
+
+    def open_alarms(self):
+        """Returns list of dicts of of all open alarms"""
+        with self.lock:
+            return[dict(r) for r in self.db.execute("SELECT * FROM alarms WHERE cleared_at IS NULL ORDER BY raised_at")]
+
+    def log_retreat(self, now, text, ok, error):
+        """Log retreat message"""
+        with self.lock, self.db:
+            self.db.execute("INSERT INTO retreats (sent_at, text, ok, error)"
+                            "VALUES(?, ?, ?, ?)",
+                            (now, text, True, error))
