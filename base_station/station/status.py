@@ -22,7 +22,7 @@ def check_event(store, ev, now):
     """Alarms raised by one new event. Return new ones"""
     new = []
     if ev.get("is_sos"):
-        new.append(store.open_alarm(ev["node"]), "sos", now)
+        new.append(store.open_alarm(ev["node"], "sos", now))
     temp = ev.get("temp_c")
     if temp is not None:
         if temp >= HEAT_ON:

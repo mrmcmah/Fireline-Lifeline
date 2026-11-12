@@ -23,14 +23,51 @@ def create_app(store, iface, listeners):
     def nodes():
         now = time.time()
         rows = [n | {"status": node_status(n["last_heard"], now)} for n in store.nodes()]
-        return jsonify(nodes=rows, alarms=store.open_alarms, now=now)
+        return jsonify(nodes=rows, alarms=store.open_alarms(), now=now)
 
     @app.get("/events")
     def events():
-        pass
+        q = queue.Queue()
+        listeners.append(q)
+        def stream():
+            try:
+                yield ": connected\n\n"
 
+                while True:
+                    try:
+                        yield f"data {json.dumps(q.get(timeout=15))}\n\n"
+                    except queue.Empty():
+                        yield ": ping\n\n"
+            finally:
+                listeners.remove(q)
+        return Response(stream(), mimetype="text/event-stream")
+
+    @app.post("/alarms/<int:alarm_id>/ack")
+    def ack(alarm_id):
+        store.ack_alarm(alarm_id, time.time())
+        return jsonify(ok=True)
+    
     @app.post("/retreat")
     def retreat():
-        pass
+        body = request.get_json(silent=True) or {}
+        if body.get("confirm") is not True:
+            return jsonify(sent=False, error="confirm required"), 400
+        text = str(body.get("text") or "RETREAT").strip()
+        if len(text.encode()) > 200:
+            return jsonify(sent=False, error="message too long"), 400
+        with retreat_lock: # one retreat every 10 seconds
+            now = time.time()
+            if now - last_retreat[0] < COOLDOWN:
+                return jsonify(sent=False, error="cooldown"), 429
+            last_retreat[0] = now
+        try:
+            iface.sendText("\a" + text) # bell character
+            ok, err = True, None
+        except Exception as e:
+            ok, err= False, str(e)
+        store.log_retreat(now, text, ok, err)
+        if not ok:
+            return jsonify(sent=False, error=err), 502
+        return jsonify(sent=True, confirmed=False, at=now)
 
     return app
