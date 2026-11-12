@@ -1,0 +1,109 @@
+<!-- station/static/index.html -->
+<!doctype html>
+<html lang = "en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="/static/styles/style.css">
+<title>Base Station</title>
+</head>
+<body>
+<p id="base">Base connecting...</p>
+<button id="arm">Arm alarm sound</button>
+<div id="banner" role="alert"></div>
+<table>
+    <thead><tr><th>Name</th><th>Status</th><th>Temp °C</th><th>Humidity</th><th>Volts</th>
+    <th>Battery</th><th>SNR</th><th>Hops</th><th>Last Heard</th>
+    </tr></thead>
+    <tbody id="rows"></tbody>
+    </table>
+
+    <button id="retreat">RETREAT</button> <span id="retreat-result" role="status"></span>
+    <dialog id="confirm">
+        <form method="dialog">
+            <p>Send RETREAT to all firefighters?</p>
+            <button value ="cancel">Cancel</button><button value="send">Send</button>
+        </form>
+    </dialog>
+    <script>
+    const $ = (id) => document.getElementById(id);
+    let audio = null;
+
+    $("arm").onclick = () => {audio = new AudioContext(); $("arm").textContent = "Alarm sound armed"; };
+
+    function beep() {
+        if (!audio) return;
+        const osc = audio.createOscillator();
+        osc.frequency.value = 900;
+        osc.connect(audio.destination);
+        osc.start();
+        osc.stop(audio.currentTime + 0.5);
+    }
+
+    function cell(text){
+        const td = document.createElement("td")
+        td.textContent = text ?? "-"
+        return td
+    }
+
+    async function refresh() {
+        const data = await (await fetch("/nodes")).json();
+        $("rows").replaceChildren(...data.nodes.map((n) => {
+            const tr = document.createElement("tr");
+            const mins = Math.round((data.now - n.last_heard) / 60);
+            tr.append(cell(n.long_name || n.node), cell(n.status), cell(n.temp_c),
+            cell(n.humidity), cell(n.voltage), cell(n.battery), cell(n.snr),
+            cell(n.hops), cell(mins + " min ago"));
+            tr.children[1].className = n.status;
+
+            return tr;
+        }));
+        showAlarms(data.alarms, data.nodes);
+    }
+
+    function showAlarms(alarms, nodes){
+        const name = (id) => (nodes.find((n) => n.node === id) || {}).long_name || id;
+        const active = alarms.filter((a) => a.kind === "sos" && !a.acked_at);
+        document.body.classList.toggle("sos", active.length > 0);
+        $("banner").replaceChildren(...alarms.map((a) => {
+            const p = document.createElement("p");
+            p.textContent = `${a.kind.toUpperCase()}: ${name(a.node)} ` +
+            `(${new Date(a.raised_at * 1000).toLocaleTimeString()})`;
+            if (!a.acked_at){
+                const b = document.createElement("button");
+                b.textContent = "Acknowledge";
+                b.onclick = async () => {await fetch(`/alarms/${a.id}/ack`, {method:"POST"}); refresh();};
+                p.append(b);
+            }
+            return p;
+        } ));
+    }
+
+    const events = new EventSource("/events");
+    events.onmessage = () => { beep(); refresh(); };
+    events.onerror = () => {$("base").textContent = "Base: connection to server, lost, retrying...";};
+    events.onopen = () => {$("base").textContent = "Base: connected"; };
+
+    $("retreat").onclick = () => {
+        $("confirm").returnValue = "";
+        $("confirm").showModal();
+    };
+    $("confirm").onclose = async() => {
+        if ($("confirm").returnValue !== "send") return;
+        const r = await fetch("/retreat", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({text: "RETREAT", confirm: true}),
+        });
+        const j = await r.json()
+        $("retreat-result").textContent = j.sent
+        ? `Sent, not confirmed (${new Date(j.at *1000).toLocaleTimeString()})`
+        : `Not sent: ${j.error}`;
+    };
+
+    refresh();
+    setInterval(refresh, 3000)
+
+    </script>
+
+</body>

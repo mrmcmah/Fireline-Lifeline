@@ -17,7 +17,7 @@ def handle(packet, my_num=None):
     hop_start = packet.get("hopStart")
 
     ev = {
-        "node": f"!{num:08}",
+        "node": f"!{num:08x}",
         "id": packet.get("id"),
         "received_at": time.time(),
         "snr": packet.get("rxSnr"),

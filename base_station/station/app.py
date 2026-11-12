@@ -35,8 +35,8 @@ def create_app(store, iface, listeners):
 
                 while True:
                     try:
-                        yield f"data {json.dumps(q.get(timeout=15))}\n\n"
-                    except queue.Empty():
+                        yield f"data: {json.dumps(q.get(timeout=15))}\n\n"
+                    except queue.Empty:
                         yield ": ping\n\n"
             finally:
                 listeners.remove(q)
