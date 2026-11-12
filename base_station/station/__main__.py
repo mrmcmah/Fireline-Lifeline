@@ -30,7 +30,7 @@ def main():
     stop = threading.Event()
     threading.Thread(target=lost_loop, args=(stop,), daemon=True).start()
     try:
-        create_app(store, iface, listeners).run(host="127.0.0.1", port=5000, threaded=True)
+        create_app(store, iface, listeners).run(host="127.0.0.1", port=8000, threaded=True)
     finally:
         stop.set()
         iface.close()
