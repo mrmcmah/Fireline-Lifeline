@@ -12,7 +12,7 @@
 <button id="arm">Arm alarm sound</button>
 <div id="banner" role="alert"></div>
 <table>
-    <thead><tr><th>Name</th><th>Status</th><th>Temp °C</th><th>Humidity</th><th>Volts</th>
+    <thead><tr><th>Name</th><th>Status</th><th>Temp °C</th><th>Humidity %</th><th>Volts</th>
     <th>Battery</th><th>SNR</th><th>Hops</th><th>Last Heard</th>
     </tr></thead>
     <tbody id="rows"></tbody>
@@ -51,8 +51,8 @@
         $("rows").replaceChildren(...data.nodes.map((n) => {
             const tr = document.createElement("tr");
             const mins = Math.round((data.now - n.last_heard) / 60);
-            tr.append(cell(n.long_name || n.node), cell(n.status), cell(n.temp_c),
-            cell(n.humidity), cell(n.voltage), cell(n.battery), cell(n.snr),
+            tr.append(cell(n.long_name || n.node), cell(n.status), cell(n.temp_c?.toFixed(2)),
+            cell(n.humidity?.toFixed(2)), cell(n.voltage), cell(n.battery), cell(n.snr),
             cell(n.hops), cell(mins + " min ago"));
             tr.children[1].className = n.status;
 
@@ -64,7 +64,7 @@
     function showAlarms(alarms, nodes){
         const name = (id) => (nodes.find((n) => n.node === id) || {}).long_name || id;
         const active = alarms.filter((a) => a.kind === "sos" && !a.acked_at);
-        document.body.classList.toggle("sos", active.length > 0);
+        $("banner").classList.toggle("sos", active.length > 0);
         $("banner").replaceChildren(...alarms.map((a) => {
             const p = document.createElement("p");
             p.textContent = `${a.kind.toUpperCase()}: ${name(a.node)} ` +
