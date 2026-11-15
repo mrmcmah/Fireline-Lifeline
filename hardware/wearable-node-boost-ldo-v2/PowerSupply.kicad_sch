@@ -3815,17 +3815,6 @@
 		)
 		(uuid "a59e053d-78ac-4266-a31c-7b1dd33c1cc5")
 	)
-	(text "TODO: double check current calculations here"
-		(exclude_from_sim no)
-		(at 191.262 17.78 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-				(color 255 43 58 1)
-			)
-		)
-		(uuid "ad6e09de-70fa-45e8-b638-f1e65fd86272")
-	)
 	(text "Set output to +3.3V by soldering 3V3 pads together"
 		(exclude_from_sim no)
 		(at 145.542 175.26 0)
@@ -3836,7 +3825,7 @@
 		)
 		(uuid "b7e49fc0-674e-4ea9-890a-06d7ea4de150")
 	)
-	(text "IN+ = CHGMOD_IN, IN- = GND, B+ = +BATT, B- = GND\nSet module to 3.6 V (LiFePO4) by unsoldering pads marked F. \nNo thermistor or CHG_STAT on this path."
+	(text "J2: 1 IN+, 2 GND, 3 GND, 4 B+\nSet module to 3.6 V (LiFePO4) by unsoldering pads marked F. \nNo thermistor or CHG_STAT on this path."
 		(exclude_from_sim no)
 		(at 170.434 51.308 0)
 		(effects
@@ -3949,7 +3938,7 @@
 		)
 		(uuid "30b6c188-550d-48b4-ae0c-0b3a9fc05d38")
 	)
-	(text_box "TPS3840PL26DBVR: Battery Undervoltage Cutoff (2.63 V)"
+	(text_box "TPS3840PL26DBVR: Battery Undervoltage Cutoff (2.73 V)"
 		(exclude_from_sim no)
 		(at 25.4 232.41 0)
 		(size 77.47 43.18)
@@ -4290,6 +4279,12 @@
 		(uuid "bb9a695d-e485-4998-9d66-eafd814f0b55")
 	)
 	(junction
+		(at 184.15 35.56)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "bcd19fbd-0c6a-481c-a26c-c4d74699fbf3")
+	)
+	(junction
 		(at 77.47 158.75)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -4572,16 +4567,6 @@
 			(type default)
 		)
 		(uuid "2bc2f1ab-f383-4623-8480-d306c4b1b1b0")
-	)
-	(wire
-		(pts
-			(xy 200.66 36.83) (xy 184.15 36.83)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "2be1cab4-cc7f-4a4f-8767-b8247576eaaa")
 	)
 	(wire
 		(pts
@@ -4895,7 +4880,7 @@
 	)
 	(wire
 		(pts
-			(xy 184.15 34.29) (xy 195.58 34.29)
+			(xy 184.15 35.56) (xy 195.58 35.56)
 		)
 		(stroke
 			(width 0)
@@ -4975,6 +4960,16 @@
 	)
 	(wire
 		(pts
+			(xy 200.66 36.83) (xy 200.66 39.37)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "9e3d8662-92bf-4a54-8e5b-2162ed2b03f9")
+	)
+	(wire
+		(pts
 			(xy 300.99 165.1) (xy 303.53 165.1)
 		)
 		(stroke
@@ -5002,6 +4997,16 @@
 			(type default)
 		)
 		(uuid "a771c28d-19f3-43c0-956f-4aa1620b626b")
+	)
+	(wire
+		(pts
+			(xy 184.15 34.29) (xy 184.15 36.83)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "a7ba171d-aaa5-49a3-b2d6-a783f3a4ceec")
 	)
 	(wire
 		(pts
@@ -5092,6 +5097,16 @@
 			(type default)
 		)
 		(uuid "c5c2e67f-c58c-444e-92ba-1e06d68146f0")
+	)
+	(wire
+		(pts
+			(xy 200.66 39.37) (xy 184.15 39.37)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c7a0e8e3-59e6-4af0-81e5-7e0492e6e4af")
 	)
 	(wire
 		(pts
@@ -5215,7 +5230,7 @@
 	)
 	(wire
 		(pts
-			(xy 195.58 34.29) (xy 195.58 29.21)
+			(xy 195.58 35.56) (xy 195.58 29.21)
 		)
 		(stroke
 			(width 0)
@@ -5506,7 +5521,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "04a3be07-7dae-488d-bd38-b0c77ed25438")
-		(property "Reference" "#PWR031"
+		(property "Reference" "#PWR030"
 			(at 24.13 115.57 0)
 			(hide yes)
 			(show_name no)
@@ -5566,7 +5581,7 @@
 		(instances
 			(project "wearable-node"
 				(path "/92d0ab08-6e72-49a1-a8f3-636b46addeb8/f2fd4656-e8fc-41f0-9605-6dc7f9afada3"
-					(reference "#PWR031")
+					(reference "#PWR030")
 					(unit 1)
 				)
 			)
@@ -5583,7 +5598,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "05ae4502-4526-45dc-a3d4-185afbca5343")
-		(property "Reference" "#PWR046"
+		(property "Reference" "#PWR045"
 			(at 280.67 166.37 0)
 			(hide yes)
 			(show_name no)
@@ -5643,7 +5658,7 @@
 		(instances
 			(project "wearable-node"
 				(path "/92d0ab08-6e72-49a1-a8f3-636b46addeb8/f2fd4656-e8fc-41f0-9605-6dc7f9afada3"
-					(reference "#PWR046")
+					(reference "#PWR045")
 					(unit 1)
 				)
 			)
@@ -5660,7 +5675,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "0b521490-928f-4813-a7d5-7f648f85f282")
-		(property "Reference" "#PWR037"
+		(property "Reference" "#PWR036"
 			(at 199.39 149.86 0)
 			(hide yes)
 			(show_name no)
@@ -5721,7 +5736,7 @@
 		(instances
 			(project "wearable-node"
 				(path "/92d0ab08-6e72-49a1-a8f3-636b46addeb8/f2fd4656-e8fc-41f0-9605-6dc7f9afada3"
-					(reference "#PWR037")
+					(reference "#PWR036")
 					(unit 1)
 				)
 			)
@@ -5949,7 +5964,7 @@
 				)
 			)
 		)
-		(property "Value" "TPS3840PL26DBVR"
+		(property "Value" "TPS3840PL27DBVR"
 			(at 69.85 242.57 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6170,7 +6185,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "1dd36c8c-8c84-4a61-9af3-f00bd6ac3fd6")
-		(property "Reference" "#PWR049"
+		(property "Reference" "#PWR048"
 			(at 303.53 171.45 0)
 			(hide yes)
 			(show_name no)
@@ -6230,7 +6245,7 @@
 		(instances
 			(project "wearable-node"
 				(path "/92d0ab08-6e72-49a1-a8f3-636b46addeb8/f2fd4656-e8fc-41f0-9605-6dc7f9afada3"
-					(reference "#PWR049")
+					(reference "#PWR048")
 					(unit 1)
 				)
 			)
@@ -6328,7 +6343,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "206e6d04-06ec-4f5e-84be-1c25717a79a5")
-		(property "Reference" "#PWR034"
+		(property "Reference" "#PWR033"
 			(at 325.12 134.62 0)
 			(hide yes)
 			(show_name no)
@@ -6388,7 +6403,7 @@
 		(instances
 			(project "wearable-node"
 				(path "/92d0ab08-6e72-49a1-a8f3-636b46addeb8/f2fd4656-e8fc-41f0-9605-6dc7f9afada3"
-					(reference "#PWR034")
+					(reference "#PWR033")
 					(unit 1)
 				)
 			)
@@ -6405,7 +6420,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "206f7d9a-3b0d-408c-97bc-39caa3bf9acd")
-		(property "Reference" "#PWR044"
+		(property "Reference" "#PWR043"
 			(at 100.33 154.94 0)
 			(hide yes)
 			(show_name no)
@@ -6465,7 +6480,7 @@
 		(instances
 			(project "wearable-node"
 				(path "/92d0ab08-6e72-49a1-a8f3-636b46addeb8/f2fd4656-e8fc-41f0-9605-6dc7f9afada3"
-					(reference "#PWR044")
+					(reference "#PWR043")
 					(unit 1)
 				)
 			)
@@ -6564,7 +6579,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "25b70fe9-702d-4ecd-b08c-ca60b4e12df6")
-		(property "Reference" "#PWR039"
+		(property "Reference" "#PWR038"
 			(at 137.16 153.67 0)
 			(hide yes)
 			(show_name no)
@@ -6624,7 +6639,7 @@
 		(instances
 			(project "wearable-node"
 				(path "/92d0ab08-6e72-49a1-a8f3-636b46addeb8/f2fd4656-e8fc-41f0-9605-6dc7f9afada3"
-					(reference "#PWR039")
+					(reference "#PWR038")
 					(unit 1)
 				)
 			)
@@ -6722,7 +6737,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "2b6b7b91-4a70-4c4c-bd6d-99d89b6fbba7")
-		(property "Reference" "#PWR045"
+		(property "Reference" "#PWR044"
 			(at 167.64 163.83 0)
 			(hide yes)
 			(show_name no)
@@ -6783,7 +6798,7 @@
 		(instances
 			(project "wearable-node"
 				(path "/92d0ab08-6e72-49a1-a8f3-636b46addeb8/f2fd4656-e8fc-41f0-9605-6dc7f9afada3"
-					(reference "#PWR045")
+					(reference "#PWR044")
 					(unit 1)
 				)
 			)
@@ -6800,7 +6815,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "2d5c611f-14ca-4f14-99f5-125ebd4c7079")
-		(property "Reference" "#PWR038"
+		(property "Reference" "#PWR037"
 			(at 229.87 152.4 0)
 			(hide yes)
 			(show_name no)
@@ -6861,84 +6876,7 @@
 		(instances
 			(project "wearable-node"
 				(path "/92d0ab08-6e72-49a1-a8f3-636b46addeb8/f2fd4656-e8fc-41f0-9605-6dc7f9afada3"
-					(reference "#PWR038")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:GND")
-		(at 184.15 39.37 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "2f5275c7-0fad-47e3-82b6-e11dd2cdca4e")
-		(property "Reference" "#PWR022"
-			(at 184.15 45.72 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "GND"
-			(at 184.15 43.434 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 184.15 39.37 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 184.15 39.37 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 184.15 39.37 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "7d99bc5b-f96f-42d2-a321-da02b83fc50f")
-		)
-		(instances
-			(project "wearable-node"
-				(path "/92d0ab08-6e72-49a1-a8f3-636b46addeb8/f2fd4656-e8fc-41f0-9605-6dc7f9afada3"
-					(reference "#PWR022")
+					(reference "#PWR037")
 					(unit 1)
 				)
 			)
@@ -7031,7 +6969,7 @@
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
-		(in_bom yes)
+		(in_bom no)
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
@@ -7755,7 +7693,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "5b75fcbf-41f2-4a42-a25b-3f5cfe2637e9")
-		(property "Reference" "#PWR060"
+		(property "Reference" "#PWR059"
 			(at 49.53 266.7 0)
 			(hide yes)
 			(show_name no)
@@ -7815,7 +7753,7 @@
 		(instances
 			(project "wearable-node"
 				(path "/92d0ab08-6e72-49a1-a8f3-636b46addeb8/f2fd4656-e8fc-41f0-9605-6dc7f9afada3"
-					(reference "#PWR060")
+					(reference "#PWR059")
 					(unit 1)
 				)
 			)
@@ -7991,7 +7929,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "68041e66-4cd7-41ec-8e5b-13091df25160")
-		(property "Reference" "#PWR048"
+		(property "Reference" "#PWR047"
 			(at 25.4 157.48 0)
 			(hide yes)
 			(show_name no)
@@ -8051,7 +7989,7 @@
 		(instances
 			(project "wearable-node"
 				(path "/92d0ab08-6e72-49a1-a8f3-636b46addeb8/f2fd4656-e8fc-41f0-9605-6dc7f9afada3"
-					(reference "#PWR048")
+					(reference "#PWR047")
 					(unit 1)
 				)
 			)
@@ -8068,7 +8006,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "682a99bd-bf06-47e5-a2dd-cdff97f03f10")
-		(property "Reference" "#PWR042"
+		(property "Reference" "#PWR041"
 			(at 280.67 148.59 0)
 			(hide yes)
 			(show_name no)
@@ -8128,7 +8066,7 @@
 		(instances
 			(project "wearable-node"
 				(path "/92d0ab08-6e72-49a1-a8f3-636b46addeb8/f2fd4656-e8fc-41f0-9605-6dc7f9afada3"
-					(reference "#PWR042")
+					(reference "#PWR041")
 					(unit 1)
 				)
 			)
@@ -8146,7 +8084,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "692235d5-9e34-44c4-9688-bd4efc6bc71b")
-		(property "Reference" "#PWR057"
+		(property "Reference" "#PWR056"
 			(at 179.07 247.65 0)
 			(hide yes)
 			(show_name no)
@@ -8206,7 +8144,7 @@
 		(instances
 			(project "wearable-node"
 				(path "/92d0ab08-6e72-49a1-a8f3-636b46addeb8/f2fd4656-e8fc-41f0-9605-6dc7f9afada3"
-					(reference "#PWR057")
+					(reference "#PWR056")
 					(unit 1)
 				)
 			)
@@ -8223,7 +8161,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "6d1f1002-2a8c-444a-824f-5174c22f4c34")
-		(property "Reference" "#PWR041"
+		(property "Reference" "#PWR040"
 			(at 146.05 158.75 0)
 			(hide yes)
 			(show_name no)
@@ -8283,7 +8221,7 @@
 		(instances
 			(project "wearable-node"
 				(path "/92d0ab08-6e72-49a1-a8f3-636b46addeb8/f2fd4656-e8fc-41f0-9605-6dc7f9afada3"
-					(reference "#PWR041")
+					(reference "#PWR040")
 					(unit 1)
 				)
 			)
@@ -8539,7 +8477,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "74235e73-1ac7-4b69-8e82-6627d2d792ed")
-		(property "Reference" "#PWR047"
+		(property "Reference" "#PWR046"
 			(at 342.9 166.37 0)
 			(hide yes)
 			(show_name no)
@@ -8599,7 +8537,7 @@
 		(instances
 			(project "wearable-node"
 				(path "/92d0ab08-6e72-49a1-a8f3-636b46addeb8/f2fd4656-e8fc-41f0-9605-6dc7f9afada3"
-					(reference "#PWR047")
+					(reference "#PWR046")
 					(unit 1)
 				)
 			)
@@ -9013,7 +8951,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "7d8d498e-ae62-474c-b239-7c80faa658ea")
-		(property "Reference" "#PWR061"
+		(property "Reference" "#PWR060"
 			(at 96.52 264.16 0)
 			(hide yes)
 			(show_name no)
@@ -9073,7 +9011,7 @@
 		(instances
 			(project "wearable-node"
 				(path "/92d0ab08-6e72-49a1-a8f3-636b46addeb8/f2fd4656-e8fc-41f0-9605-6dc7f9afada3"
-					(reference "#PWR061")
+					(reference "#PWR060")
 					(unit 1)
 				)
 			)
@@ -9085,7 +9023,7 @@
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
-		(in_bom yes)
+		(in_bom no)
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
@@ -9176,7 +9114,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "80055977-6355-4431-bc7b-5b41b2e8dd5e")
-		(property "Reference" "#PWR059"
+		(property "Reference" "#PWR058"
 			(at 185.42 265.43 0)
 			(hide yes)
 			(show_name no)
@@ -9236,7 +9174,7 @@
 		(instances
 			(project "wearable-node"
 				(path "/92d0ab08-6e72-49a1-a8f3-636b46addeb8/f2fd4656-e8fc-41f0-9605-6dc7f9afada3"
-					(reference "#PWR059")
+					(reference "#PWR058")
 					(unit 1)
 				)
 			)
@@ -9253,7 +9191,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "81695832-6f92-4e0f-9dcf-4e8edad78b19")
-		(property "Reference" "#PWR052"
+		(property "Reference" "#PWR051"
 			(at 33.02 175.26 0)
 			(hide yes)
 			(show_name no)
@@ -9313,7 +9251,7 @@
 		(instances
 			(project "wearable-node"
 				(path "/92d0ab08-6e72-49a1-a8f3-636b46addeb8/f2fd4656-e8fc-41f0-9605-6dc7f9afada3"
-					(reference "#PWR052")
+					(reference "#PWR051")
 					(unit 1)
 				)
 			)
@@ -9330,7 +9268,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "835b2d64-3b63-43d1-9cd4-3da3942fa478")
-		(property "Reference" "#PWR054"
+		(property "Reference" "#PWR053"
 			(at 62.23 175.26 0)
 			(hide yes)
 			(show_name no)
@@ -9390,7 +9328,7 @@
 		(instances
 			(project "wearable-node"
 				(path "/92d0ab08-6e72-49a1-a8f3-636b46addeb8/f2fd4656-e8fc-41f0-9605-6dc7f9afada3"
-					(reference "#PWR054")
+					(reference "#PWR053")
 					(unit 1)
 				)
 			)
@@ -9586,7 +9524,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Inductor_SMD:L_Coilcraft_XxL4020"
+		(property "Footprint" "Inductor_SMD:L_Wuerth_MAPI-4020"
 			(at 77.47 149.86 0)
 			(hide yes)
 			(show_name no)
@@ -9656,7 +9594,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "8e050164-5342-4062-bb25-6982aa173ee5")
-		(property "Reference" "#PWR043"
+		(property "Reference" "#PWR042"
 			(at 342.9 148.59 0)
 			(hide yes)
 			(show_name no)
@@ -9716,7 +9654,7 @@
 		(instances
 			(project "wearable-node"
 				(path "/92d0ab08-6e72-49a1-a8f3-636b46addeb8/f2fd4656-e8fc-41f0-9605-6dc7f9afada3"
-					(reference "#PWR043")
+					(reference "#PWR042")
 					(unit 1)
 				)
 			)
@@ -9810,7 +9748,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "90063a0a-4e31-47c7-8a73-b9d17830f071")
-		(property "Reference" "#PWR055"
+		(property "Reference" "#PWR054"
 			(at 318.77 177.8 0)
 			(hide yes)
 			(show_name no)
@@ -9870,7 +9808,7 @@
 		(instances
 			(project "wearable-node"
 				(path "/92d0ab08-6e72-49a1-a8f3-636b46addeb8/f2fd4656-e8fc-41f0-9605-6dc7f9afada3"
-					(reference "#PWR055")
+					(reference "#PWR054")
 					(unit 1)
 				)
 			)
@@ -10044,7 +9982,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "9f352ffe-5ca5-493b-97ee-ef3b9b86fde0")
-		(property "Reference" "#PWR032"
+		(property "Reference" "#PWR031"
 			(at 76.2 113.03 0)
 			(hide yes)
 			(show_name no)
@@ -10104,7 +10042,7 @@
 		(instances
 			(project "wearable-node"
 				(path "/92d0ab08-6e72-49a1-a8f3-636b46addeb8/f2fd4656-e8fc-41f0-9605-6dc7f9afada3"
-					(reference "#PWR032")
+					(reference "#PWR031")
 					(unit 1)
 				)
 			)
@@ -10121,7 +10059,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "a03ca192-c559-4b0e-8785-c04fa7c6597f")
-		(property "Reference" "#PWR056"
+		(property "Reference" "#PWR055"
 			(at 77.47 184.15 0)
 			(hide yes)
 			(show_name no)
@@ -10181,7 +10119,7 @@
 		(instances
 			(project "wearable-node"
 				(path "/92d0ab08-6e72-49a1-a8f3-636b46addeb8/f2fd4656-e8fc-41f0-9605-6dc7f9afada3"
-					(reference "#PWR056")
+					(reference "#PWR055")
 					(unit 1)
 				)
 			)
@@ -10357,7 +10295,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "a30edff8-8341-4dda-a992-a169e5682e36")
-		(property "Reference" "#PWR033"
+		(property "Reference" "#PWR032"
 			(at 139.7 119.38 0)
 			(hide yes)
 			(show_name no)
@@ -10417,7 +10355,7 @@
 		(instances
 			(project "wearable-node"
 				(path "/92d0ab08-6e72-49a1-a8f3-636b46addeb8/f2fd4656-e8fc-41f0-9605-6dc7f9afada3"
-					(reference "#PWR033")
+					(reference "#PWR032")
 					(unit 1)
 				)
 			)
@@ -10514,7 +10452,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "a8eed661-e7f3-45e4-83ef-d2ad201ceceb")
-		(property "Reference" "#PWR030"
+		(property "Reference" "#PWR029"
 			(at 255.27 111.76 0)
 			(hide yes)
 			(show_name no)
@@ -10574,7 +10512,7 @@
 		(instances
 			(project "wearable-node"
 				(path "/92d0ab08-6e72-49a1-a8f3-636b46addeb8/f2fd4656-e8fc-41f0-9605-6dc7f9afada3"
-					(reference "#PWR030")
+					(reference "#PWR029")
 					(unit 1)
 				)
 			)
@@ -10591,7 +10529,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "aa4ee480-659c-4039-95ba-aa078e9bd49d")
-		(property "Reference" "#PWR050"
+		(property "Reference" "#PWR049"
 			(at 88.9 172.72 0)
 			(hide yes)
 			(show_name no)
@@ -10651,7 +10589,7 @@
 		(instances
 			(project "wearable-node"
 				(path "/92d0ab08-6e72-49a1-a8f3-636b46addeb8/f2fd4656-e8fc-41f0-9605-6dc7f9afada3"
-					(reference "#PWR050")
+					(reference "#PWR049")
 					(unit 1)
 				)
 			)
@@ -10750,7 +10688,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "aed85f9b-ac7d-4a6a-a438-c1a8933f1731")
-		(property "Reference" "#PWR029"
+		(property "Reference" "#PWR028"
 			(at 210.82 111.76 0)
 			(hide yes)
 			(show_name no)
@@ -10810,7 +10748,7 @@
 		(instances
 			(project "wearable-node"
 				(path "/92d0ab08-6e72-49a1-a8f3-636b46addeb8/f2fd4656-e8fc-41f0-9605-6dc7f9afada3"
-					(reference "#PWR029")
+					(reference "#PWR028")
 					(unit 1)
 				)
 			)
@@ -10999,7 +10937,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "b472b6dc-cacb-458b-add1-dbac2be41002")
-		(property "Reference" "#PWR027"
+		(property "Reference" "#PWR026"
 			(at 111.76 109.22 0)
 			(hide yes)
 			(show_name no)
@@ -11059,7 +10997,7 @@
 		(instances
 			(project "wearable-node"
 				(path "/92d0ab08-6e72-49a1-a8f3-636b46addeb8/f2fd4656-e8fc-41f0-9605-6dc7f9afada3"
-					(reference "#PWR027")
+					(reference "#PWR026")
 					(unit 1)
 				)
 			)
@@ -11325,7 +11263,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "bc41e21a-ba8c-499c-a922-63257d0be265")
-		(property "Reference" "#PWR036"
+		(property "Reference" "#PWR035"
 			(at 77.47 142.24 0)
 			(hide yes)
 			(show_name no)
@@ -11385,7 +11323,7 @@
 		(instances
 			(project "wearable-node"
 				(path "/92d0ab08-6e72-49a1-a8f3-636b46addeb8/f2fd4656-e8fc-41f0-9605-6dc7f9afada3"
-					(reference "#PWR036")
+					(reference "#PWR035")
 					(unit 1)
 				)
 			)
@@ -11397,7 +11335,7 @@
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
-		(in_bom yes)
+		(in_bom no)
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
@@ -11489,7 +11427,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "c1ca72ac-7db7-4e2a-9c58-62e5a1403e74")
-		(property "Reference" "#PWR028"
+		(property "Reference" "#PWR027"
 			(at 162.56 109.22 0)
 			(hide yes)
 			(show_name no)
@@ -11549,7 +11487,7 @@
 		(instances
 			(project "wearable-node"
 				(path "/92d0ab08-6e72-49a1-a8f3-636b46addeb8/f2fd4656-e8fc-41f0-9605-6dc7f9afada3"
-					(reference "#PWR028")
+					(reference "#PWR027")
 					(unit 1)
 				)
 			)
@@ -11822,7 +11760,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "c7a7797f-b994-4d08-89f2-0d574aaada9a")
-		(property "Reference" "#PWR058"
+		(property "Reference" "#PWR057"
 			(at 34.29 259.08 0)
 			(hide yes)
 			(show_name no)
@@ -11882,7 +11820,7 @@
 		(instances
 			(project "wearable-node"
 				(path "/92d0ab08-6e72-49a1-a8f3-636b46addeb8/f2fd4656-e8fc-41f0-9605-6dc7f9afada3"
-					(reference "#PWR058")
+					(reference "#PWR057")
 					(unit 1)
 				)
 			)
@@ -12066,7 +12004,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "cce3a0f8-0d2d-4c4e-9db7-8030c26b0e9c")
-		(property "Reference" "#PWR023"
+		(property "Reference" "#PWR022"
 			(at 110.49 36.83 0)
 			(hide yes)
 			(show_name no)
@@ -12126,7 +12064,7 @@
 		(instances
 			(project "wearable-node"
 				(path "/92d0ab08-6e72-49a1-a8f3-636b46addeb8/f2fd4656-e8fc-41f0-9605-6dc7f9afada3"
-					(reference "#PWR023")
+					(reference "#PWR022")
 					(unit 1)
 				)
 			)
@@ -12143,7 +12081,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "cf09f801-47ff-466c-afad-e09da9f212aa")
-		(property "Reference" "#PWR051"
+		(property "Reference" "#PWR050"
 			(at 100.33 172.72 0)
 			(hide yes)
 			(show_name no)
@@ -12203,7 +12141,7 @@
 		(instances
 			(project "wearable-node"
 				(path "/92d0ab08-6e72-49a1-a8f3-636b46addeb8/f2fd4656-e8fc-41f0-9605-6dc7f9afada3"
-					(reference "#PWR051")
+					(reference "#PWR050")
 					(unit 1)
 				)
 			)
@@ -12297,7 +12235,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "d37df8a5-443f-456f-9cd2-03e896f369ec")
-		(property "Reference" "#PWR035"
+		(property "Reference" "#PWR034"
 			(at 43.18 142.24 0)
 			(hide yes)
 			(show_name no)
@@ -12357,7 +12295,7 @@
 		(instances
 			(project "wearable-node"
 				(path "/92d0ab08-6e72-49a1-a8f3-636b46addeb8/f2fd4656-e8fc-41f0-9605-6dc7f9afada3"
-					(reference "#PWR035")
+					(reference "#PWR034")
 					(unit 1)
 				)
 			)
@@ -13013,7 +12951,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "f2987fa5-e200-492d-9c50-bbe132006bf8")
-		(property "Reference" "#PWR024"
+		(property "Reference" "#PWR023"
 			(at 91.44 48.26 0)
 			(hide yes)
 			(show_name no)
@@ -13073,7 +13011,7 @@
 		(instances
 			(project "wearable-node"
 				(path "/92d0ab08-6e72-49a1-a8f3-636b46addeb8/f2fd4656-e8fc-41f0-9605-6dc7f9afada3"
-					(reference "#PWR024")
+					(reference "#PWR023")
 					(unit 1)
 				)
 			)
@@ -13090,7 +13028,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "f4541dcb-fc89-4e99-ab20-f84bc661bc5c")
-		(property "Reference" "#PWR026"
+		(property "Reference" "#PWR025"
 			(at 60.96 58.42 0)
 			(hide yes)
 			(show_name no)
@@ -13150,7 +13088,7 @@
 		(instances
 			(project "wearable-node"
 				(path "/92d0ab08-6e72-49a1-a8f3-636b46addeb8/f2fd4656-e8fc-41f0-9605-6dc7f9afada3"
-					(reference "#PWR026")
+					(reference "#PWR025")
 					(unit 1)
 				)
 			)
@@ -13167,7 +13105,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "f4920fc0-dc8c-462a-b94c-e9bc4368a8ac")
-		(property "Reference" "#PWR025"
+		(property "Reference" "#PWR024"
 			(at 34.29 54.61 0)
 			(hide yes)
 			(show_name no)
@@ -13227,7 +13165,7 @@
 		(instances
 			(project "wearable-node"
 				(path "/92d0ab08-6e72-49a1-a8f3-636b46addeb8/f2fd4656-e8fc-41f0-9605-6dc7f9afada3"
-					(reference "#PWR025")
+					(reference "#PWR024")
 					(unit 1)
 				)
 			)
@@ -13243,7 +13181,6 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(fields_autoplaced yes)
 		(uuid "f5378e95-06ec-40b6-9835-68ef8cde77b5")
 		(property "Reference" "#PWR019"
 			(at 200.66 40.64 0)
@@ -13257,7 +13194,7 @@
 			)
 		)
 		(property "Value" "+BATT"
-			(at 200.66 31.75 0)
+			(at 200.66 32.766 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -13403,7 +13340,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "f7ea07aa-2e2e-42a9-be18-40d7b919774f")
-		(property "Reference" "#PWR053"
+		(property "Reference" "#PWR052"
 			(at 44.45 175.26 0)
 			(hide yes)
 			(show_name no)
@@ -13463,7 +13400,7 @@
 		(instances
 			(project "wearable-node"
 				(path "/92d0ab08-6e72-49a1-a8f3-636b46addeb8/f2fd4656-e8fc-41f0-9605-6dc7f9afada3"
-					(reference "#PWR053")
+					(reference "#PWR052")
 					(unit 1)
 				)
 			)
@@ -13561,7 +13498,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "fc9abdb1-3f9b-4db8-8687-bd79da288aa1")
-		(property "Reference" "#PWR040"
+		(property "Reference" "#PWR039"
 			(at 240.03 154.94 0)
 			(hide yes)
 			(show_name no)
@@ -13622,7 +13559,7 @@
 		(instances
 			(project "wearable-node"
 				(path "/92d0ab08-6e72-49a1-a8f3-636b46addeb8/f2fd4656-e8fc-41f0-9605-6dc7f9afada3"
-					(reference "#PWR040")
+					(reference "#PWR039")
 					(unit 1)
 				)
 			)
