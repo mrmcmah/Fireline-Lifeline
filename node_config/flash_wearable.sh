@@ -1,13 +1,13 @@
 #!/usr/bin/env bash
 # Build our Meshtastic firmware (target wildfire-wearable, from the firmware
-# submodule), flash it onto the wearable plugged in over USB, then configure it
-# from main_node_config.yaml.
+# submodule) with main_node_config.yaml and this node's name built in, flash it
+# onto the wearable plugged in over USB, then check its settings.
 #
 #   node_config/flash_wearable.sh "<name>"
 #   node_config/flash_wearable.sh "Node 3"          (short name -> N3)
 #
 # Erases the flash first, so the board's old settings and keys are gone and it
-# gets fresh ones. Exactly one ESP32 board must be plugged in. Needs PlatformIO
+# boots with the built-in ones and fresh keys. Exactly one ESP32 board must be plugged in. Needs PlatformIO
 # (~/.platformio/penv/bin/pio, or set PIO=).
 
 set -euo pipefail
@@ -42,7 +42,7 @@ PORT=${PORTS[0]}
 echo "Board: $PORT"
 
 step "Building $ENV"
-(cd "$FW" && "$PIO" run -e "$ENV")
+(cd "$FW" && WILDFIRE_NODE_NAME="$NAME" "$PIO" run -e "$ENV")
 FACTORY="$(ls "$FW/.pio/build/$ENV"/firmware-*.factory.bin)"
 
 step "Flashing $(basename "$FACTORY")"
@@ -63,5 +63,5 @@ done
 PORT=${PORTS[0]}
 sleep 10   # first boot formats the filesystem and generates keys
 
-step "Configuring as \"$NAME\""
-"$VENV/bin/python" "$SCRIPT_DIR/configure_node.py" "$CONFIG" "$PORT" "$NAME"
+step "Checking its settings"
+"$VENV/bin/python" "$SCRIPT_DIR/compare_node.py" "$CONFIG" "$PORT" "$NAME"

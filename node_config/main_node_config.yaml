@@ -29,6 +29,9 @@ config:
     nodeInfoBroadcastSecs: 3600
     # Only relay nodes whose NodeInfo this node has heard.
     rebroadcastMode: KNOWN_ONLY
+  
+  network:
+    wifiEnabled: false
 
   lora:
     region: US               
@@ -72,7 +75,7 @@ config:
     # for now: the panic button isn't a wake-up source, so a press during sleep
     # is only seen if it's still held when the radio or a timer wakes the CPU
     # (up to lsSecs). Turn it on once the fork wakes on the panic button pin.
-    isPowerSaving: false
+    isPowerSaving: true
     onBatteryShutdownAfterSecs: 0   # 0 = never shut down on battery power
     adcMultiplierOverride: 0        # 0 = use ADC_MULTIPLIER from the firmware
     waitBluetoothSecs: 60           # stay awake this long for a phone to connect
@@ -100,7 +103,7 @@ module_config:
     # Temperature sensor on I2C is auto-detected by the firmware at boot. I2C
     # pins are compiled into the firmware, not configurable here
     environmentMeasurementEnabled: true
-    environmentUpdateInterval: 300
+    environmentUpdateInterval: 30
     # Battery/voltage reports. deviceTelemetryEnabled sends them over the mesh
     # (to the base); without it they only go to a phone connected to this node.
     deviceTelemetryEnabled: true
@@ -126,6 +129,14 @@ module_config:
     nagTimeout: 15              # keep pulsing for 15 s after a bell
     alertBell: true             # buzz on messages with a bell (base retreat call)
     alertMessage: false         # don't buzz on every ordinary text message
+
+  # 
+  serial:
+    enabled: true
+    mode: PROTO
+    rxd: 44
+    txd: 43
+    baud: BAUD_115200
 
   # Range test: this node sends "seq N" every `sender` seconds; a receiver
   # (the base, with rangeTest.save on) logs each one with SNR/RSSI/distance.

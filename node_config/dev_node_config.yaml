@@ -4,9 +4,9 @@
 channel_url: !secret channel_url
 
 user:
-  longName: Node 1 # <<<<<<<< SET NODE NUMBER HERE
-  shortName: N1     # 4 characters max (N1, N2, N3, etc.)
-  isUnmessagable: false       # false: people can DM this node
+  longName: Node 1           # SET NODE NUMBER HERE
+  shortName: N1              # 4 characters max (N1, N2, N3, etc.)
+  isUnmessagable: false      # false: people can DM this node
 
 config:
   device:
