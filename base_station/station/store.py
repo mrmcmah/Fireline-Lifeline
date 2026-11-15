@@ -76,10 +76,17 @@ class Store:
         
 
     def ack_alarm(self, alarm_id, now):
-        "Sets open alarm as acked"
+        """Sets open alarm as acked"""
         with self.lock, self.db:
             self.db.execute("UPDATE alarms SET acked_at = ? WHERE id = ? AND acked_at IS NULL", 
                             (now, alarm_id,))
+
+    def resolve_alarm(self, alarm_id, now):
+        """Closes open SOS alarm"""
+        with self.lock, self.db:
+            cur = self.db.execute("UPDATE alarms SET cleared_at = ? WHERE id = ? AND kind = 'sos' AND cleared_at IS NULL",
+                    (now, alarm_id))
+            return cur.rowcount == 1
 
     def open_alarms(self):
         """Returns list of dicts of of all open alarms"""
@@ -91,4 +98,4 @@ class Store:
         with self.lock, self.db:
             self.db.execute("INSERT INTO retreats (sent_at, text, ok, error)"
                             "VALUES(?, ?, ?, ?)",
-                            (now, text, True, error))
+                            (now, text, ok, error))

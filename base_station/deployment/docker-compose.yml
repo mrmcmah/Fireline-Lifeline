@@ -26,6 +26,7 @@ services:
 
   rabbitmq:
     image: rabbitmq:3.13-management
+    hostname: rabbitmq
     container_name: ots-rabbitmq
     restart: unless-stopped
     command: bash -c "rabbitmq-plugins enable --offline rabbitmq_mqtt && rabbitmq-server"

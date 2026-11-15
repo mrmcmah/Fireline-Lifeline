@@ -70,4 +70,10 @@ def create_app(store, iface, listeners):
             return jsonify(sent=False, error=err), 502
         return jsonify(sent=True, confirmed=False, at=now)
 
+    @app.post("/alarms/<int:alarm_id>/resolve")
+    def resolve(alarm_id):
+        if not store.resolve_alarm(alarm_id, time.time()):
+            return jsonify(ok=False, error="SOS not open"), 404
+        return jsonify(ok=True)
+
     return app
