@@ -58,5 +58,4 @@ reflashing, plug it in over USB and run:
 node_config/configure_node.py node_config/main_node_config.yaml /dev/ttyACM0 "Node 1"
 ```
 
-Don't share the built `.bin` files outside the team: they contain the channel
-key.
+Don't share the built `.bin` files outside the team: they contain the channel key.

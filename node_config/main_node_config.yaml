@@ -12,9 +12,9 @@ channel_url: !secret channel_url
 # node its own name on the command line, which overrides these:
 #   node_config/configure_node.py node_config/main_node_config.yaml <port> "Node 3"      (short name -> N3)
 user:
-  longName: Node {NUMBER} # <<<<<<<< SET NODE NUMBER HERE
-  shortName: N{NUMBER}          # 4 characters max
-  isUnmessagable: false       # false: people can DM this node
+  longName: WFNode 1 # SET NODE NUMBER HERE
+  shortName: WFN1 # 4 characters max
+  isUnmessagable: false # false: people can DM this node
 
 config:
   device:

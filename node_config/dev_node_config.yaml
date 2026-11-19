@@ -62,8 +62,10 @@ config:
 
   # The sleep timers only matter with isPowerSaving on.
   power:
-    # Light sleep
-    isPowerSaving: true
+    # Light sleep. OFF for bench work: while the ESP32-S3 light-sleeps its
+    # native USB serial stops responding, so the CLI and configure_node.py hang.
+    # Set back to true (and re-run configure_node.py) for battery tests.
+    isPowerSaving: false
     onBatteryShutdownAfterSecs: 0   # 0 = never shut down on battery power
     adcMultiplierOverride: 0        # 0 = use ADC_MULTIPLIER from the firmware
     waitBluetoothSecs: 60           # stay awake this long for a phone to connect
