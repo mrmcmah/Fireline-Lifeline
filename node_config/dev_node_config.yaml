@@ -16,11 +16,15 @@ config:
     # A role change resets some settings to the role's defaults;
     # configure_node.py sets the role first, then re-applies them.
     role: CLIENT
-    # KNOWN_ONLY won't relay a node until its NodeInfo is heard. Hourly (the
-    # firmware minimum) so a node that missed one is relayed within the hour.
+    # Hourly (the firmware minimum), so names and positions in the node list
+    # stay current.
     nodeInfoBroadcastSecs: 3600
-    # Only relay nodes whose NodeInfo this node has heard.
-    rebroadcastMode: KNOWN_ONLY
+    # LOCAL_ONLY: handle and relay only packets on our own channels; other
+    # meshes are ignored. Not KNOWN_ONLY: that also drops every packet, NodeInfo
+    # included, from a node not already in this node's NodeDB, so a freshly
+    # flashed or reset node hears nothing (not even a retreat call) and a
+    # newcomer's SOS isn't relayed. See perhapsDecode() in firmware/src/mesh/Router.cpp.
+    rebroadcastMode: LOCAL_ONLY
 
   lora:
     region: US               
