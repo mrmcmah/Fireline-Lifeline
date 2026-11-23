@@ -16,6 +16,12 @@ SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 REPO="$(cd "$SCRIPT_DIR/.." && pwd)"
 FW="$REPO/firmware"
 VENV="$REPO/.venv"
+# PlatformIO: $PIO, else its own installer's location, else the repo venv or PATH.
+if [[ -z ${PIO:-} ]]; then
+    for p in "$HOME/.platformio/penv/bin/pio" "$VENV/bin/pio" "$(command -v pio || true)"; do
+        [[ -n $p && -x $p ]] && { PIO=$p; break; }
+    done
+fi
 PIO="${PIO:-$HOME/.platformio/penv/bin/pio}"
 ENV=wildfire-wearable
 CONFIG="$SCRIPT_DIR/main_node_config.yaml"
@@ -26,17 +32,28 @@ die() { echo "error: $*" >&2; exit 1; }
 [[ $# -eq 1 && -n $1 ]] || { sed -n '2,11p' "$0"; exit 1; }
 NAME=$1
 [[ -x $PIO ]] || die "PlatformIO not found at $PIO (pip install platformio, or set PIO=)"
-if [[ ! -x $VENV/bin/esptool ]]; then
+if [[ ! -x $VENV/bin/esptool && ! -x $VENV/bin/esptool.py ]]; then
     step "Setting up venv at $VENV"
     python3 -m venv "$VENV"
     "$VENV/bin/pip" install --quiet --upgrade pip esptool meshtastic
 fi
+# esptool 5 installs `esptool`; 4.x (the newest for Python 3.9, e.g. macOS's
+# python3) installs `esptool.py`. Both take the hyphenated commands used below.
 ESPTOOL="$VENV/bin/esptool"
+[[ -x $ESPTOOL ]] || ESPTOOL="$VENV/bin/esptool.py"
 
-# The board's USB serial device, by its stable by-id name (ttyACM numbers can
-# change when it reboots).
-find_port() { compgen -G "/dev/serial/by-id/usb-Espressif*" || true; }
-mapfile -t PORTS < <(find_port)
+# The board's USB serial device. Linux: its stable by-id name (ttyACM numbers
+# can change when it reboots). macOS: /dev/cu.usbmodem*.
+find_port() {
+    if [[ $(uname) == Darwin ]]; then
+        compgen -G "/dev/cu.usbmodem*" || true
+    else
+        compgen -G "/dev/serial/by-id/usb-Espressif*" || true
+    fi
+}
+# No mapfile: macOS ships bash 3.2. Port names have no spaces.
+read_ports() { PORTS=(); local p; while read -r p; do [[ -n $p ]] && PORTS+=("$p"); done < <(find_port); }
+read_ports
 [[ ${#PORTS[@]} -eq 1 ]] || die "expected one ESP32 board on USB, found ${#PORTS[@]}: ${PORTS[*]:-none}"
 PORT=${PORTS[0]}
 echo "Board: $PORT"
@@ -55,7 +72,7 @@ step "Flashing $(basename "$FACTORY")"
 
 step "Waiting for Meshtastic to boot"
 for _ in $(seq 60); do
-    mapfile -t PORTS < <(find_port)
+    read_ports
     [[ ${#PORTS[@]} -eq 1 ]] && break
     sleep 0.5
 done
