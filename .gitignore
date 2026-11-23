@@ -39,3 +39,5 @@ node/secrets.yaml
 /certs
 
 *.db
+*.db-wal
+*.db-shm
