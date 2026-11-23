@@ -135,9 +135,10 @@ then reboots the radio and reads the config back to verify it.
 
 ## Base station
 
-The base node is a MeshStick run by `meshtasticd` on a laptop. See
-[docs/base_station_setup.md](docs/base_station_setup.md) to get it on the
-mesh, connect it to OpenTAKServer over MQTT, and call a retreat.
+The base node is a MeshStick run by `meshtasticd` on a laptop (macOS, Linux, or Windows via WSL2), alongside
+OpenTAKServer and the station dashboard (map, SOS alarms, retreat). See
+[base_station/README.md](base_station/README.md) for setup and daily use
+(`base_station/up.sh` starts everything).
 
 ## Branches
 

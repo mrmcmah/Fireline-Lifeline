@@ -33,6 +33,7 @@ __pycache__
 .vscode/
 __pycache__/
 
+<<<<<<< HEAD
 # OpenTAKServer certificates
 /certs
 
@@ -40,3 +41,11 @@ __pycache__/
 .claude/
 
 custom_web_app/
+=======
+# OpenTAK secrets
+/certs
+
+*.db
+*.db-wal
+*.db-shm
+>>>>>>> origin/dashboard
