@@ -17,13 +17,20 @@ if [ ! -x "$PY" ]; then
     "$PY" -m pip install -r requirements.txt
 fi
 
+# macOS uses Homebrew's meshtasticd; Linux and Windows (inside WSL2) use apt + systemd
+if [ "$(uname)" = Darwin ]; then
+    has_stick() { system_profiler SPUSBHostDataType | grep -qi 1a86; }
+    meshd()     { brew services "$1" meshtasticd; }
+else
+    has_stick() { lsusb | grep -qi 1a86:5512; }
+    meshd()     { sudo systemctl "$1" meshtasticd; }
+fi
+
 # Check tools and hardware before starting anything
 command -v docker >/dev/null || fail "Docker isn't installed"
 docker info >/dev/null 2>&1  || fail "Docker Desktop isn't running. Open it and try again"
 [ -f deployment/.env ]       || fail "Missing deployment/.env (needs RABBITMQ_DEFAULT_PASS)"
-if ! system_profiler SPUSBHostDataType | grep -qi 1a86; then
-    fail "MeshStick not found. Plug it in"
-fi
+has_stick || fail "MeshStick not found. Plug it in (Windows: usbipd attach --wsl, see README)"
 say "Docker and MeshStick OK"
 
 wait_for() {                       # usage: wait_for NAME PORT SECONDS
@@ -45,12 +52,12 @@ wait_for "RabbitMQ (MQTT)" 1883 60
 wait_for "OpenTAKServer web UI" 8080 180
 
 say "Starting meshtasticd..."
-brew services start meshtasticd
+meshd start
 wait_for "meshtasticd" 4403 30
 
 cleanup() {
     say "Stopping..."
-    brew services stop meshtasticd || true
+    meshd stop || true
     docker compose -f "$COMPOSE" down || true    # never add -v: it deletes OTS data
 }
 trap cleanup EXIT
