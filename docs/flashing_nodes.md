@@ -23,7 +23,9 @@ Plug in **one** wearable over USB with its antenna attached, then:
 node_config/flash_wearable.sh "Node 1"
 ```
 
-The name sets the short name too: "Node 1" becomes N1. The script builds the
+The name sets the short name too: "Node 1" becomes N1. To pick the short name
+yourself (4 characters max), add it after the long name:
+`node_config/flash_wearable.sh "Mason" MM`. The script builds the
 firmware for that node, erases the board, flashes it, and checks every setting
 against the YAML. It ends with "All settings match." if everything worked.
 

@@ -3,8 +3,9 @@
 # submodule) with main_node_config.yaml and this node's name built in, flash it
 # onto the wearable plugged in over USB, then check its settings.
 #
-#   node_config/flash_wearable.sh "<name>"
+#   node_config/flash_wearable.sh "<long name>" [short name]
 #   node_config/flash_wearable.sh "Node 3"          (short name -> N3)
+#   node_config/flash_wearable.sh "Mason" MM        (short name: 4 characters max)
 #
 # Erases the flash first, so the board's old settings and keys are gone and it
 # boots with the built-in ones and fresh keys. Exactly one ESP32 board must be plugged in. Needs PlatformIO
@@ -29,8 +30,12 @@ CONFIG="$SCRIPT_DIR/main_node_config.yaml"
 step() { printf '\n==> %s\n' "$*"; }
 die() { echo "error: $*" >&2; exit 1; }
 
-[[ $# -eq 1 && -n $1 ]] || { sed -n '2,11p' "$0"; exit 1; }
+[[ $# -ge 1 && $# -le 2 && -n $1 ]] || { sed -n '2,12p' "$0"; exit 1; }
 NAME=$1
+SHORT=${2:-}
+[[ ${#SHORT} -le 4 ]] || die "short name must be 4 characters or fewer: $SHORT"
+NAMES=("$NAME")
+[[ -n $SHORT ]] && NAMES+=("$SHORT")
 [[ -x $PIO ]] || die "PlatformIO not found at $PIO (pip install platformio, or set PIO=)"
 if [[ ! -x $VENV/bin/esptool && ! -x $VENV/bin/esptool.py ]]; then
     step "Setting up venv at $VENV"
@@ -59,7 +64,7 @@ PORT=${PORTS[0]}
 echo "Board: $PORT"
 
 step "Building $ENV"
-(cd "$FW" && WILDFIRE_NODE_NAME="$NAME" "$PIO" run -e "$ENV")
+(cd "$FW" && WILDFIRE_NODE_NAME="$NAME" WILDFIRE_NODE_SHORT_NAME="$SHORT" "$PIO" run -e "$ENV")
 FACTORY="$(ls "$FW/.pio/build/$ENV"/firmware-*.factory.bin)"
 
 step "Flashing $(basename "$FACTORY")"
@@ -81,4 +86,4 @@ PORT=${PORTS[0]}
 sleep 10   # first boot formats the filesystem and generates keys
 
 step "Checking its settings"
-"$VENV/bin/python" "$SCRIPT_DIR/compare_node.py" "$CONFIG" "$PORT" "$NAME"
+"$VENV/bin/python" "$SCRIPT_DIR/compare_node.py" "$CONFIG" "$PORT" "${NAMES[@]}"

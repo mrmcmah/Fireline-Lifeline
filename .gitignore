@@ -33,7 +33,6 @@ __pycache__
 .vscode/
 __pycache__/
 
-<<<<<<< HEAD
 # OpenTAKServer certificates
 /certs
 
@@ -41,11 +40,17 @@ __pycache__/
 .claude/
 
 custom_web_app/
-=======
-# OpenTAK secrets
-/certs
 
+# Databases
 *.db
 *.db-wal
 *.db-shm
->>>>>>> origin/dashboard
+
+# Firmware builds: PlatformIO (temp_logger, test_firmware; the firmware
+# submodule ignores its own) and any stray build outputs
+.pio/
+.pioenvs/
+.piolibdeps/
+*.elf
+*.uf2
+*.map

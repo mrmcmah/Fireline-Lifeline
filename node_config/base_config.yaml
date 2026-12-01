@@ -18,6 +18,11 @@ config:
   device:
     role: CLIENT
     nodeInfoBroadcastSecs: 10800
+    # LOCAL_ONLY: handle and relay only packets on our own channel; other
+    # meshes are ignored. Must not be left at the default (ALL), which relays
+    # every LoRa packet the base hears. See main_node_config.yaml for why not
+    # KNOWN_ONLY.
+    rebroadcastMode: LOCAL_ONLY
 
   # Must match the wearables, or the base can't hear them.
   lora:
@@ -31,6 +36,9 @@ config:
     txEnabled: true
     txPower: 22 # MeshStick maximum
     sx126xRxBoostedGain: true
+    # Drop packets another node relayed in from the internet (MQTT), so only
+    # packets sent over the air by our own radios get through.
+    ignoreMqtt: true
 
   # No GPS on the MeshStick.
   position:

@@ -33,6 +33,10 @@ docker info >/dev/null 2>&1  || fail "Docker Desktop isn't running. Open it and 
 has_stick || fail "MeshStick not found. Plug it in (Windows: usbipd attach --wsl, see README)"
 say "Docker and MeshStick OK"
 
+# Base GPS (u-blox M10S on an FTDI adapter) is optional: warn if it's missing
+GPS_PORT="${GPS_PORT:-$(ls /dev/serial/by-id/*FTDI* /dev/cu.usbserial-* /dev/ttyUSB0 2>/dev/null | head -n 1 || true)}"
+[ -n "$GPS_PORT" ] || say "WARNING: base GPS not found, Base won't have a position (set GPS_PORT=... to override)"
+
 wait_for() {                       # usage: wait_for NAME PORT SECONDS
     say "Waiting for $1 on port $2..."
     for _ in $(seq 1 "$3"); do
@@ -55,12 +59,20 @@ say "Starting meshtasticd..."
 meshd start
 wait_for "meshtasticd" 4403 30
 
+GPS_PID=""
 cleanup() {
     say "Stopping..."
+    [ -n "$GPS_PID" ] && kill "$GPS_PID" 2>/dev/null || true
     meshd stop || true
     docker compose -f "$COMPOSE" down || true    # never add -v: it deletes OTS data
 }
 trap cleanup EXIT
+
+if [ -n "$GPS_PORT" ]; then
+    say "Starting base GPS on $GPS_PORT..."
+    "$PY" -m station_gps --port "$GPS_PORT" &
+    GPS_PID=$!
+fi
 
 say "Dashboard: http://127.0.0.1:8000   OpenTAKServer: http://127.0.0.1:8080"
 "$PY" -m station                                 # no exec, so cleanup still runs

@@ -53,6 +53,9 @@ config:
     txEnabled: true
     txPower: 22 # SX1262 maximum
     sx126xRxBoostedGain: true 
+    # Drop packets another node relayed in from the internet (MQTT), so only
+    # packets sent over the air by our own radios get through.
+    ignoreMqtt: true
 
   position:
     gpsMode: ENABLED          # GPS UART pins: GPS_RX_PIN/GPS_TX_PIN in variant.h

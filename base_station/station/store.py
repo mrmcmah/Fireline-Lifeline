@@ -48,6 +48,28 @@ class Store:
         with self.lock:
             return [dict(r) for r in self.db.execute("SELECT * FROM nodes ORDER BY node")]
 
+    def touch_node(self, node, now, **fields):
+        """Create or refresh a node row without logging a packet (used for the base's own radio)"""
+        row = {"node": node, "last_heard": now, "source": "real"}
+        row |= {k: v for k, v in fields.items() if k in NODE_FIELDS and v is not None}
+        cols = list(row)
+        with self.lock, self.db:
+            self.db.execute(f"INSERT INTO nodes ({', '.join(cols)}) VALUES ({', '.join('?' * len(cols))})"
+                            f" ON CONFLICT (node) DO UPDATE SET {', '.join(f'{c}=excluded.{c}' for c in cols[1:])}",
+                            list(row.values()))
+
+    def set_position(self, name, lat, lon, now):
+        """Overwrite the position of the node whose long or short name is `name`.
+        Returns that node's id, or None if no such node has been heard yet"""
+        with self.lock, self.db:
+            row = self.db.execute("SELECT node FROM nodes WHERE long_name = ? OR short_name = ?"
+                                  " ORDER BY last_heard DESC LIMIT 1", (name, name)).fetchone()
+            if row is None:
+                return None
+            self.db.execute("UPDATE nodes SET lat = ?, lon = ?, last_position_at = ? WHERE node = ?",
+                            (lat, lon, now, row["node"]))
+            return row["node"]
+
     def open_alarm(self,node, kind, now):
         """Returns new alarm as dict"""
         with self.lock, self.db:

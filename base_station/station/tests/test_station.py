@@ -55,3 +55,22 @@ def test_ack_alarm():
     assert s.open_alarms() is not None # alarm still open after ack
     print(s.open_alarms())
     
+
+def test_set_position_updates_named_node():
+    s = Store(":memory:")
+    assert s.set_position("Base", 1.0, 2.0, 100.0) is None      # not heard yet
+    s.record(event(kind="nodeinfo", long_name="Base", short_name="BASE", received_at=50.0))
+    assert s.set_position("Base", 48.1, -123.4, 100.0) == "!76ad2f1c"
+    n = s.nodes()[0]
+    assert (n["lat"], n["lon"], n["last_position_at"]) == (48.1, -123.4, 100.0)
+    assert n["last_heard"] == 50.0                                 # radio status untouched
+
+
+def test_own_radio_row_gets_gps_position():
+    s = Store(":memory:")
+    s.touch_node("!0000beef", 10.0, long_name="Base", short_name="BASE")
+    assert s.set_position("Base", 48.1, -123.4, 11.0) == "!0000beef"
+    s.touch_node("!0000beef", 20.0)                                # heartbeat keeps names + position
+    n = s.nodes()[0]
+    assert (n["long_name"], n["lat"], n["last_heard"]) == ("Base", 48.1, 20.0)
+    assert s.db.execute("SELECT COUNT(*) FROM packets").fetchone()[0] == 0

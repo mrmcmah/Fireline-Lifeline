@@ -1,21 +1,27 @@
 // SHT45 temperature logger: reads the sensor on the J6 header every
 // LOG_INTERVAL_S seconds and appends a CSV line to LittleFS in flash.
 //
-// Log format (/temps.csv):  boot,uptime_s,temp_c,rh_pct
+// Log format (/temps.csv):  boot,uptime_s,temp_c,rh_pct,reset_reason
 // There is no real-time clock, so each line carries the boot number (counted in
-// /boot.txt) and seconds since that boot. When the log passes MAX_LOG_BYTES it
+// /boot.txt) and seconds since that boot. The first line logged in each boot
+// also carries why the chip last reset (esp_reset_reason(): POWERON, BROWNOUT,
+// PANIC, ...); later lines in that boot leave it blank. Logs written by older
+// firmware have no reset_reason column. When the log passes MAX_LOG_BYTES it
 // moves to /temps_old.csv, replacing the previous one, so flash never fills.
 //
 // Serial commands (115200 baud): d = dump log, m = measure now, s = status,
-// c = clear log, h = help.
+// h = help, and the word "clear" followed by Enter to delete the log.
 
 #include <Arduino.h>
 #include <LittleFS.h>
 #include <Wire.h>
+#include <esp_system.h>
 
 // Pins from firmware/variants/esp32s3/wildfire_wearable/variant.h (J6 header)
 static const int PIN_SDA = 42;
 static const int PIN_SCL = 41;
+static const int PIN_LED = 4;            // LED_LORA in variant.h
+static const uint32_t BLINK_MS = 1000;    // LED toggles every second
 
 static const uint8_t SHT4X_ADDR = 0x44;
 static const uint8_t CMD_MEASURE_HIGH = 0xFD; // T & RH, high repeatability (8.3 ms max)
@@ -27,9 +33,28 @@ static const size_t MAX_LOG_BYTES = 512 * 1024;
 static const char *LOG_PATH = "/temps.csv";
 static const char *OLD_LOG_PATH = "/temps_old.csv";
 static const char *BOOT_PATH = "/boot.txt";
-static const char *CSV_HEADER = "boot,uptime_s,temp_c,rh_pct\n";
+static const char *CSV_HEADER = "boot,uptime_s,temp_c,rh_pct,reset_reason\n";
 
 static uint32_t bootNumber = 0;
+static const char *resetReason = "";
+static bool resetReasonLogged = false;   // only the boot's first line carries it
+
+static const char *resetReasonName(esp_reset_reason_t r)
+{
+    switch (r) {
+    case ESP_RST_POWERON: return "POWERON";     // power applied
+    case ESP_RST_EXT: return "EXT";             // external reset pin
+    case ESP_RST_SW: return "SW";               // esp_restart()
+    case ESP_RST_PANIC: return "PANIC";         // crash
+    case ESP_RST_INT_WDT: return "INT_WDT";     // interrupt watchdog
+    case ESP_RST_TASK_WDT: return "TASK_WDT";   // task watchdog
+    case ESP_RST_WDT: return "WDT";             // other watchdog
+    case ESP_RST_DEEPSLEEP: return "DEEPSLEEP"; // woke from deep sleep
+    case ESP_RST_BROWNOUT: return "BROWNOUT";   // supply dipped too low
+    case ESP_RST_SDIO: return "SDIO";
+    default: return "UNKNOWN";
+    }
+}
 
 // CRC-8, polynomial 0x31, init 0xFF (SHT4x datasheet section 4.4)
 static uint8_t crc8(const uint8_t *data, size_t len)
@@ -109,8 +134,10 @@ static void logReading(bool printOnly)
     }
     if (isNew)
         f.print(CSV_HEADER);
-    f.printf("%u,%u,%.2f,%.1f\n", (unsigned)bootNumber, (unsigned)uptime, t, rh);
+    f.printf("%u,%u,%.2f,%.1f,%s\n", (unsigned)bootNumber, (unsigned)uptime, t, rh,
+             resetReasonLogged ? "" : resetReason);
     f.close();
+    resetReasonLogged = true;
 }
 
 static void dumpFile(const char *path)
@@ -134,8 +161,8 @@ static void printStatus()
         if (f.read() == '\n')
             lines++;
     f.close();
-    Serial.printf("boot %u, uptime %lus, logging every %us\n", (unsigned)bootNumber, millis() / 1000,
-                  (unsigned)LOG_INTERVAL_S);
+    Serial.printf("boot %u, uptime %lus, logging every %us, last reset: %s\n", (unsigned)bootNumber,
+                  millis() / 1000, (unsigned)LOG_INTERVAL_S, resetReason);
     Serial.printf("%s: %u bytes, %u readings (rotates at %u bytes)%s\n", LOG_PATH, (unsigned)size,
                   (unsigned)(lines ? lines - 1 : 0), (unsigned)MAX_LOG_BYTES,
                   LittleFS.exists(OLD_LOG_PATH) ? ", plus an older rotated log" : "");
@@ -145,13 +172,45 @@ static void printStatus()
 
 static void printHelp()
 {
-    Serial.println("Commands: d = dump log, m = measure now, s = status, c = clear log, h = help");
+    Serial.println("Commands: d = dump log, m = measure now, s = status, h = help,");
+    Serial.println("          type clear + Enter = delete the log");
+}
+
+static void clearLog()
+{
+    LittleFS.remove(LOG_PATH);
+    LittleFS.remove(OLD_LOG_PATH);
+    Serial.println("Log cleared");
+}
+
+// Deleting the log takes the whole word "clear" on a line of its own. A single
+// letter used to do it, and one stray byte on the UART (noise when the adapter
+// powers up, or another program's binary traffic) wiped the log. Any byte other
+// than a lowercase letter spoils the line until the next Enter.
+static void collectClearWord(int c)
+{
+    static const char WORD[] = "clear";
+    static char line[sizeof(WORD)];
+    static size_t len = 0;
+    static bool spoiled = false;
+    if (c == '\r' || c == '\n') {
+        if (!spoiled && len == sizeof(WORD) - 1 && memcmp(line, WORD, len) == 0)
+            clearLog();
+        len = 0;
+        spoiled = false;
+    } else if (c < 'a' || c > 'z' || len >= sizeof(WORD) - 1) {
+        spoiled = true;
+    } else {
+        line[len++] = c;
+    }
 }
 
 static void handleSerial()
 {
     while (Serial.available()) {
-        switch (Serial.read()) {
+        int c = Serial.read();
+        collectClearWord(c);
+        switch (c) {
         case 'd':
             dumpFile(OLD_LOG_PATH);
             dumpFile(LOG_PATH);
@@ -161,11 +220,6 @@ static void handleSerial()
             break;
         case 's':
             printStatus();
-            break;
-        case 'c':
-            LittleFS.remove(LOG_PATH);
-            LittleFS.remove(OLD_LOG_PATH);
-            Serial.println("Log cleared");
             break;
         case 'h':
             printHelp();
@@ -195,6 +249,8 @@ static uint32_t nextBootNumber()
 
 void setup()
 {
+    pinMode(PIN_LED, OUTPUT);
+    digitalWrite(PIN_LED, LOW);
     Serial.begin(115200);
     delay(300);
     Serial.println("\n=== SHT45 flash logger ===");
@@ -202,6 +258,7 @@ void setup()
     if (!LittleFS.begin(true)) // formats the partition the first time
         Serial.println("!! LittleFS mount failed; readings will not be saved");
     bootNumber = nextBootNumber();
+    resetReason = resetReasonName(esp_reset_reason());
 
     Wire.begin(PIN_SDA, PIN_SCL, 100000);
     Wire.beginTransmission(SHT4X_ADDR);
@@ -218,11 +275,22 @@ void setup()
     printStatus();
     printHelp();
     logReading(false);
+
+    // Drop whatever arrived during boot: it's power-up noise, not a command.
+    while (Serial.available())
+        Serial.read();
 }
 
 void loop()
 {
     static uint32_t lastLog = millis();
+    static uint32_t lastBlink = millis();
+    static bool ledOn = false;
+    if (millis() - lastBlink >= BLINK_MS) {
+        lastBlink += BLINK_MS;
+        ledOn = !ledOn;
+        digitalWrite(PIN_LED, ledOn);
+    }
     handleSerial();
     if (millis() - lastLog >= LOG_INTERVAL_S * 1000UL) {
         lastLog += LOG_INTERVAL_S * 1000UL;
