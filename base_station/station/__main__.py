@@ -5,10 +5,11 @@ from .parse import handle
 from .radio import make_radio
 from .status import check_event, check_lost
 from .store import Store
-from .gps import read_loop
+#from .gps import read_loop
 
 store = Store("station.db")
 listeners = [] # one queue per open /events stream
+base = {} # latest base station fix
 
 def push(alarms):
     for alarm in alarms:
@@ -20,9 +21,8 @@ def on_rx(packet, interface):
     if ev and store.record(ev): # false for duplicates
         push(check_event(store, ev, ev["received_at"]))
 
-def on_gps(ev):
-    if ev and store.record(ev):
-        push(check_event(store, ev, ev["received_at"]))
+def on_gps(lat, lon):
+    base["fix"] = {"lat": lat, "lon": lon, "at": time.time()}
 
 def lost_loop(stop):
     while not stop.wait(5):
@@ -34,9 +34,9 @@ def main():
     iface = make_radio()
     stop = threading.Event()
     threading.Thread(target=lost_loop, args=(stop,), daemon=True).start()
-    threading.Thread(target=read_loop, args=(read_loop, stop), daemon=True).start()
+    #threading.Thread(target=read_loop, args=(on_gps, stop), daemon=True).start()
     try:
-        create_app(store, iface, listeners).run(host="127.0.0.1", port=8000, threaded=True)
+        create_app(store, iface, listeners, base).run(host="127.0.0.1", port=8000, threaded=True)
     finally:
         stop.set()
         iface.close()

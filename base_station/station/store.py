@@ -48,6 +48,15 @@ class Store:
         with self.lock:
             return [dict(r) for r in self.db.execute("SELECT * FROM nodes ORDER BY node")]
 
+    def remove_node(self, node, now):
+        """Removes node from the dashboard. False if it has open SOS or does not exit"""
+        with self.lock, self.db:
+            if self.db.execute("SELECT 1 FROM alarms WHERE node = ? AND kind = 'sos' AND cleared_at IS NULL",
+                                   (node,)).fetchone():
+                return False
+            self.db.execute("UPDATE alarms SET cleared_at = ? WHERE node = ? AND cleared_at IS NULL", (now, node))
+            return self.db.execute("DELETE FROM nodes WHERE node = ?", (node,)).rowcount == 1
+
     def open_alarm(self,node, kind, now):
         """Returns new alarm as dict"""
         with self.lock, self.db:

@@ -16,7 +16,7 @@
 <div id="map"></div>
 <table>
     <thead><tr><th>Name</th><th>Status</th><th>Temp °C</th><th>Humidity %</th><th>Volts</th>
-    <th>Battery</th><th>SNR</th><th>Hops</th><th>Last Heard</th>
+    <th>Battery</th><th>SNR</th><th>Hops</th><th>Last Heard</th><th></th>
     </tr></thead>
     <tbody id="rows"></tbody>
     </table>
@@ -49,11 +49,16 @@
 
     const COLORS = { live: "#4caf50", stale: "#f9a825", lost: "#ef5350" };
     const markers = {};
+    let baseMarker = null;
 
     let lastSos = new Set(); // SOS nodes seen on previous refresh
     let fitted = false;
 
     function drawMarkers(nodes, alarms, now) {
+        const ids = new Set(nodes.map((n) => n.node));
+        for (const id of Object.keys(markers)) {
+            if (!ids.has(id)) { map.removeLayer(markers[id]); delete markers[id]; }
+        }
         const sos = new Set(alarms.filter((a) =>
         a.kind === "sos").map((a) => a.node));
         for (const n of nodes){
@@ -63,7 +68,7 @@
             label.textContent = `${sos.has(n.node) ? "SOS: ": 
             ""}${n.long_name || n.node} ` + `(${n.status}), position ${age} min old`;
             const style = sos.has(n.node) ? { radius: 14, color: "#fff", weight: 3, fillColor: "#b00020", fillOpacity: 1 } 
-            : { radius: 9, color: COLORS[n.status], weight: 3, fllcoloer: COLORS[n.status], fillOpacity: 0.6 };
+            : { radius: 9, color: COLORS[n.status], weight: 3, fillColor: COLORS[n.status], fillOpacity: 0.6 };
             if (!markers[n.node]) markers[n.node] = L.circleMarker([n.lat, n.lon]).bindTooltip("").addTo(map);
             markers[n.node].setLatLng([n.lat, n.lon]).setStyle(style).setTooltipContent(label);
         }
@@ -77,6 +82,14 @@
             map.fitBounds(L.latLngBounds(points), {maxZoom: 16, padding: [30, 30] });
             fitted = true;
         }
+    }
+
+    function drawBase(base, now) {
+        if (!base) return;
+        const label = `Base station, fix ${Math.round(now - base.at)} s old`;
+        if (!baseMarker) baseMarker = L.circleMarker([base.lat, base.lon],
+        { radius: 8, color: "#000", weight: 3, fillColor: "#fff", fillOpacity: 1 }).bindTooltip("").addTo(map);
+        baseMarker.setLatLng([base.lat, base.lon]).setTooltipContent(label);
     }
 
     $("arm").onclick = () => {audio = new AudioContext(); $("arm").textContent = "Alarm sound armed"; };
@@ -106,10 +119,24 @@
             cell(n.hops), cell(mins + " min ago"));
             tr.children[1].className = n.status;
 
+            // remove node button
+            const x = document.createElement("button");
+            x.textContent = "x"
+            x.setAttribute("aria-label", `Remove ${n.long_name || n.node}`);
+            x.onclick = async () => {
+                if (!confirm(`Remove ${n.long_name || n.node} from the dashboard?`)) return;
+                const r = await fetch(`/nodes/${encodeURIComponent(n.node)}`, { method: "DELETE"} )
+                if (!r.ok) alert("Can't remove: ack/resolve its SOS first.");
+                refresh();
+            };
+            const td = document.createElement("td");
+            td.append(x)
+            tr.append(td)
             return tr;
         }));
         showAlarms(data.alarms, data.nodes);
         drawMarkers(data.nodes, data.alarms, data.now);
+        drawBase(data.base, data.now);
     }
 
     function showAlarms(alarms, nodes){

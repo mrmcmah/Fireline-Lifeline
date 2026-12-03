@@ -10,7 +10,7 @@ from .status import node_status
 
 COOLDOWN = 10 # seconds between retreat calls
 
-def create_app(store, iface, listeners):
+def create_app(store, iface, listeners, base):
     app = Flask(__name__, static_folder="static")
     retreat_lock = threading.Lock()
     last_retreat = [0.0]
@@ -23,7 +23,7 @@ def create_app(store, iface, listeners):
     def nodes():
         now = time.time()
         rows = [n | {"status": node_status(n["last_heard"], now)} for n in store.nodes()]
-        return jsonify(nodes=rows, alarms=store.open_alarms(), now=now)
+        return jsonify(nodes=rows, alarms=store.open_alarms(), now=now, base=base.get("fix"))
 
     @app.get("/events")
     def events():
@@ -75,5 +75,12 @@ def create_app(store, iface, listeners):
         if not store.resolve_alarm(alarm_id, time.time()):
             return jsonify(ok=False, error="SOS not open"), 404
         return jsonify(ok=True)
+
+    @app.delete("/nodes/<node>")
+    def remove(node):
+        if not store.remove_node(node, time.time()):
+            return jsonify(ok=False, error="unknown node or open SOS"), 409
+        return jsonify(ok=True)
+    
 
     return app
