@@ -1,8 +1,4 @@
-"""
-app.py
-
-The custom web api woohoo
-"""
+"""Dashboard web API."""
 import json, queue, threading, time
 from flask import Flask, Response, jsonify, request
 from .status import node_status
@@ -55,13 +51,13 @@ def create_app(store, iface, listeners):
         text = str(body.get("text") or "RETREAT").strip()
         if len(text.encode()) > 200:
             return jsonify(sent=False, error="message too long"), 400
-        with retreat_lock: # one retreat every 10 seconds
+        with retreat_lock:
             now = time.time()
             if now - last_retreat[0] < COOLDOWN:
                 return jsonify(sent=False, error="cooldown"), 429
             last_retreat[0] = now
         try:
-            iface.sendText("\a" + text) # bell character
+            iface.sendText("\a" + text) # bell sounds the wearables' buzzers
             ok, err = True, None
         except Exception as e:
             ok, err= False, str(e)

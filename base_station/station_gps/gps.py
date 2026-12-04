@@ -1,12 +1,6 @@
 """
-gps.py
-
-Read the base station's u-blox M10S (NMEA over a UART-to-USB adapter) and
-overwrite the position of the mesh node named "Base" in the database the
-dashboard reads. Only lat/lon/last_position_at are touched: last_heard and
-status still come from the radio.
-
-Run from base_station/, next to the dashboard's station.db:
+Read the base's u-blox M10S and write its position to the "Base" node in station.db.
+Run from base_station/:
     ../.venv/bin/python -m station_gps [--port /dev/ttyUSB0] [--baud 9600]
 """
 import argparse, datetime, logging, time
@@ -17,7 +11,6 @@ log = logging.getLogger("station_gps")
 
 
 def checksum_ok(line):
-    """True if a '$...*hh' sentence has a correct XOR checksum"""
     if not line.startswith("$") or "*" not in line:
         return False
     body, _, given = line[1:].partition("*")
@@ -40,7 +33,6 @@ def to_degrees(value, hemi):
 
 
 def parse(line):
-    """One NMEA sentence -> dict of fields, or None if unused/invalid"""
     line = line.strip()
     if not checksum_ok(line):
         return None

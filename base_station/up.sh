@@ -2,7 +2,7 @@
 # Start the base station: OpenTAKServer, meshtasticd, then the station dashboard.
 # Usage: ./up.sh   (Ctrl+C stops everything)
 set -euo pipefail
-cd "$(dirname "$0")"          # run from base_station/ no matter where you call it
+cd "$(dirname "$0")"
 
 COMPOSE="deployment/docker-compose.yml"
 PY="../.venv/bin/python"
@@ -10,7 +10,6 @@ PY="../.venv/bin/python"
 say()  { echo "[up] $1"; }
 fail() { echo "[up] ERROR: $1" >&2; exit 1; }
 
-# First run only: create the venv and install packages (needs internet)
 if [ ! -x "$PY" ]; then
     say "First run: creating the venv and installing packages (needs internet)..."
     python3 -m venv ../.venv
@@ -26,18 +25,17 @@ else
     meshd()     { sudo systemctl "$1" meshtasticd; }
 fi
 
-# Check tools and hardware before starting anything
 command -v docker >/dev/null || fail "Docker isn't installed"
 docker info >/dev/null 2>&1  || fail "Docker Desktop isn't running. Open it and try again"
 [ -f deployment/.env ]       || fail "Missing deployment/.env (needs RABBITMQ_DEFAULT_PASS)"
 has_stick || fail "MeshStick not found. Plug it in (Windows: usbipd attach --wsl, see README)"
 say "Docker and MeshStick OK"
 
-# Base GPS (u-blox M10S on an FTDI adapter) is optional: warn if it's missing
+# Base GPS is optional.
 GPS_PORT="${GPS_PORT:-$(ls /dev/serial/by-id/*FTDI* /dev/cu.usbserial-* /dev/ttyUSB0 2>/dev/null | head -n 1 || true)}"
 [ -n "$GPS_PORT" ] || say "WARNING: base GPS not found, Base won't have a position (set GPS_PORT=... to override)"
 
-wait_for() {                       # usage: wait_for NAME PORT SECONDS
+wait_for() {                       # NAME PORT SECONDS
     say "Waiting for $1 on port $2..."
     for _ in $(seq 1 "$3"); do
         if nc -z localhost "$2"; then
@@ -75,4 +73,4 @@ if [ -n "$GPS_PORT" ]; then
 fi
 
 say "Dashboard: http://127.0.0.1:8000   OpenTAKServer: http://127.0.0.1:8080"
-"$PY" -m station                                 # no exec, so cleanup still runs
+"$PY" -m station                                 # not exec: cleanup must run

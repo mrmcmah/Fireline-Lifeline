@@ -3,38 +3,20 @@
 
     node_config/gen_firmware_defaults.py <config.yaml> <out.h> ["<long name>" [short name]]
 
-Run at build time by the wildfire-wearable firmware env
-(firmware/variants/esp32s3/wildfire_wearable/gen_node_config.py), so a freshly
-erased or factory-reset wearable boots already configured as the YAML says,
-channel and channel key included. The firmware applies these from its variant
-default hooks; settings saved on the board still win.
-
-Applies the same settings configure_node.py would, in the same way:
-  - channel_url: its channels replace the defaults, and its LoRa settings replace config.lora, as `meshtastic --seturl` does;
-  - config: / module_config: settings, which override the channel URL's LoRa settings.
-The node's name comes from the command line, since every wearable gets its own
-(flash_wearable.sh builds one firmware per node). The short name defaults to
-the long name's initials plus digits ("Node 1" -> N1). With no name, the
-firmware's default ("Meshtastic 1a2b") is kept. The YAML's `user:` names are
-ignored (main_node_config.yaml's are placeholders); isUnmessagable is used.
-
-The output holds the channel key, BLE PIN and admin keys: keep it in the build
-directory, out of git. Rewritten only when its content changes, so an
-unchanged config doesn't trigger a rebuild.
+Run at build time by the wildfire-wearable env.
 """
 
 import base64
 import os
 import sys
 
-# Importing compare_node also re-runs this script under the repo's .venv if needed.
+# Also re-runs this script under the repo's .venv if needed.
 from compare_node import load
 from google.protobuf.descriptor import FieldDescriptor as FD
 from meshtastic.protobuf import apponly_pb2, localonly_pb2
 
 INTS = {FD.TYPE_INT32, FD.TYPE_INT64, FD.TYPE_SINT32, FD.TYPE_SINT64, FD.TYPE_SFIXED32, FD.TYPE_SFIXED64}
 UINTS = {FD.TYPE_UINT32, FD.TYPE_UINT64, FD.TYPE_FIXED32, FD.TYPE_FIXED64}
-# Firmware globals for each top-level protobuf.
 ROOTS = ((localonly_pb2.LocalConfig, "config"), (localonly_pb2.LocalModuleConfig, "moduleConfig"))
 
 
@@ -45,7 +27,6 @@ def repeated(field):
 
 def c_enum(field, number):
     """nanopb's C name for an enum value: meshtastic_Config_DeviceConfig_Role_CLIENT."""
-    # The Python package is meshtastic.protobuf; the firmware's nanopb one is meshtastic.
     name = field.enum_type.full_name.replace("meshtastic.protobuf.", "meshtastic.", 1)
     return f"{name.replace('.', '_')}_{field.enum_type.values_by_number[number].name}"
 
@@ -58,7 +39,6 @@ def c_bytes(target, data, size_field):
 
 
 def c_scalar(field, target, value):
-    """C statements that set one non-repeated, non-message field."""
     if field.type == FD.TYPE_BOOL:
         return [f"{target} = {'true' if value else 'false'};"]
     if field.type == FD.TYPE_ENUM:
@@ -77,7 +57,6 @@ def c_scalar(field, target, value):
 
 
 def c_field(field, target, value):
-    """C statements that set one field (repeated, message or scalar) to a protobuf value."""
     if repeated(field):
         if field.type == FD.TYPE_MESSAGE:
             sys.exit(f"error: {target}: repeated messages aren't supported")
@@ -92,7 +71,6 @@ def c_field(field, target, value):
 
 
 def c_message(msg, target):
-    """C statements that set every field a protobuf message has set (non-default)."""
     out = []
     for field, value in msg.ListFields():
         out += c_field(field, f"{target}.{field.name}", value)
@@ -100,7 +78,6 @@ def c_message(msg, target):
 
 
 def from_yaml(field, key, value):
-    """A YAML value as the protobuf value for `field`."""
     def one(v):
         if field.type == FD.TYPE_ENUM:
             if isinstance(v, int):
@@ -154,7 +131,6 @@ def yaml_setting(key, value):
 
 
 def channel_set(url):
-    """The ChannelSet in a meshtastic.org/e/#... URL, decoded as `meshtastic --seturl` does."""
     b64 = url.split("/#")[-1].split("?")[0]
     channels = apponly_pb2.ChannelSet()
     channels.ParseFromString(base64.urlsafe_b64decode(b64 + "=" * (-len(b64) % 4)))
@@ -169,8 +145,7 @@ def c_string(target, value):
 
 
 def generate(config_path, names):
-    # With no name, a stand-in: main_node_config.yaml's placeholder short name
-    # (N{NUMBER}) would fail load()'s length check.
+    # Placeholder so load()'s short-name check passes.
     cfg, wanted, user = load(config_path, names or ["Node"])
     owner_lines = []
     if names:
@@ -179,13 +154,12 @@ def generate(config_path, names):
     if "user.is_unmessagable" in user:
         owner_lines += ["owner.has_is_unmessagable = true;",
                         f"owner.is_unmessagable = {'true' if user['user.is_unmessagable'] else 'false'};"]
-    sections = {}   # section -> C statements, in YAML order
+    sections = {}
     for key, value in wanted.items():
         section, lines = yaml_setting(key, value)
         sections.setdefault(section, []).extend(lines)
 
-    # LoRa: the channel URL's settings replace config.lora wholesale, then the
-    # YAML's lora: settings override them.
+    # As `--seturl` does: the URL's LoRa settings replace config.lora.
     lora = []
     channel_lines = []
     if cfg.get("channel_url"):
@@ -211,9 +185,8 @@ def generate(config_path, names):
 
     source = os.path.relpath(config_path, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
     return f"""\
-// Generated from {source} (plus secrets.yaml) by
-// node_config/gen_firmware_defaults.py at build time. Do not edit or commit:
-// it holds the channel key, BLE PIN and admin keys.
+// Generated from {source} by node_config/gen_firmware_defaults.py.
+// Do not edit or commit: it holds the channel key.
 #pragma once
 
 #include "mesh/Channels.h"
@@ -223,12 +196,10 @@ def generate(config_path, names):
 
 #define WILDFIRE_NODE_CONFIG_SOURCE "{source}"
 
-// The node's name, given at build time.
 static inline void wildfireDefaultOwner()
 {{
 {body(owner_lines)}}}
 
-// LoRa: the channel URL's settings, then the YAML's lora: overrides.
 static inline void wildfireDefaultLora()
 {{
 {body(lora)}}}
@@ -242,8 +213,7 @@ static inline void wildfireDefaultModuleConfig()
 {{
 {body(module_lines)}}}
 
-// The channel URL's channels. Channels::initDefaults() has already disabled
-// every channel and reset the LoRa preset, so the LoRa settings go in again.
+// initDefaults() has reset the LoRa preset, so it's applied again.
 static inline void wildfireDefaultChannels()
 {{
 {body(channel_lines)}    wildfireDefaultLora();

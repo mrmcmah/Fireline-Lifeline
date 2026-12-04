@@ -4,16 +4,8 @@
     ../.venv/bin/python download_log.py [port] [output.csv]
     ../.venv/bin/python download_log.py /dev/ttyUSB0 temps.csv     (defaults)
 
-Sends 'd' to the logger firmware and saves everything between its
-BEGIN/END markers (the rotated older log first, then the current one).
-
-The board has no clock: each reading carries only its boot number and seconds
-since that boot. This script adds a `timestamp` column (PC local time) for the
-readings from the board's current boot, worked out from the PC's clock and
-the board's uptime ('s' status). Readings from earlier boots can't be dated
-that way, so timestamps already in the output file from an earlier download
-are kept. Download at least once per power-on and every reading keeps its
-date and time; a reading with no way to date it gets a blank timestamp.
+The board has no clock, so only readings from its current boot can be
+timestamped. Download at least once per power-on to keep every timestamp.
 """
 
 import csv
@@ -94,8 +86,7 @@ if current_boot is None:
     print("warning: no status reply from the board; only timestamps from the old file are kept")
 
 known = previous_timestamps(out_path)
-# Fixed columns, not the board's header: a log started by older firmware has a
-# 4-column header (no reset_reason) above lines from newer firmware with 5.
+# Fixed columns: logs from older firmware have a 4-column header.
 rows = [dict(zip(BOARD_FIELDS, values)) for values in csv.reader(lines)
         if values and values[0] != "boot"]
 dated = 0

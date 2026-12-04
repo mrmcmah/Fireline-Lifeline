@@ -1,16 +1,9 @@
 # Apply with: node_config/configure_node.py node_config/main_node_config.yaml <port> ["<name>"]
-#
-# Anything not listed here keeps the value already on the radio, including
-# each node's own security keys, which must never be shared between nodes.
+# Unlisted settings (including each node's own keys) are left as they are on the radio.
 
-# Team channel: name + encryption key + LoRa settings. Every node gets the same
-# one, which is what puts them all on one mesh. Anyone with this URL can join
-# and read the mesh. It lives in node_config/secrets.yaml (tracked in git).
 channel_url: !secret channel_url
 
-# Owner name shown on the mesh. Every wearable shares this file, so give each
-# node its own name on the command line, which overrides these:
-#   node_config/configure_node.py node_config/main_node_config.yaml <port> "Node 3"      (short name -> N3)
+
 user:
   longName: WFNode 1 # SET NODE NUMBER HERE
   shortName: WFN1 # 4 characters max
@@ -18,70 +11,44 @@ user:
 
 config:
   device:
-    # CLIENT: relays others' packets, and its power saving is light sleep (the
-    # radio wakes the CPU for each packet). TRACKER's power saving is deep sleep
-    # between positions, which stops relaying and the retreat buzzer.
-    # A role change resets some settings to the role's defaults;
-    # configure_node.py sets the role first, then re-applies them.
     role: CLIENT
-    # Hourly (the firmware minimum), so names and positions in the node list
-    # stay current.
-    nodeInfoBroadcastSecs: 3600
-    # LOCAL_ONLY: handle and relay only packets on our own channels; other
-    # meshes are ignored. Not KNOWN_ONLY: that also drops every packet, NodeInfo
-    # included, from a node not already in this node's NodeDB, so a freshly
-    # flashed or reset node hears nothing (not even a retreat call) and a
-    # newcomer's SOS isn't relayed. See perhapsDecode() in firmware/src/mesh/Router.cpp.
+    nodeInfoBroadcastSecs: 3600 # firmware minimum
     rebroadcastMode: LOCAL_ONLY
-  
+
   network:
     wifiEnabled: false
 
   lora:
     region: US               
     usePreset: true
-    # Must match channel_url's LoRa settings (node_config/secrets.yaml) and the base.
     modemPreset: LONG_FAST
     # Frequency slot 40 of 104 = 911.875 MHz. With 0 the slot is hashed from
-    # the channel name, and our unnamed channel would land on slot 20
+    # the channel name, and our unnamed channel s on slot 20
     # (906.875 MHz), the public default every stock LONG_FAST node uses.
-    # 40 avoids the other presets' default slots (20, 27-28, 45, 52, 68, 75,
-    # 99-100) and is near 915 MHz, where the antennas are tuned. Must match on
-    # every node and the base. The valid range depends on bandwidth: 1-104 here.
+    # 40 avoids the other presets' default slots and is near 915 MHz where the antennas are tuned. 
+    # Must match on every node and the base. The valid range depends on bandwidth: 1-104 here.
     channelNum: 40
     hopLimit: 3
     txEnabled: true
     txPower: 22 # SX1262 maximum
-    sx126xRxBoostedGain: true 
-    # Drop packets another node relayed in from the internet (MQTT), so only
-    # packets sent over the air by our own radios get through.
+    sx126xRxBoostedGain: true
     ignoreMqtt: true
 
   position:
-    gpsMode: ENABLED          # GPS UART pins: GPS_RX_PIN/GPS_TX_PIN in variant.h
+    # GPS UART pins: GPS_RX_PIN/GPS_TX_PIN in variant.h
+    gpsMode: ENABLED          
     # seconds between GPS reads (Wakes up the GPS module, reads a position, then powers it down again).
     gpsUpdateInterval: 30
     # set to true to use stored values for position (module not moving)
     fixedPosition: false
-    # Only send position when the wearer has moved enough,
-    # to reduce mesh traffic and save battery.
     positionBroadcastSmartEnabled: true
     # Send position when the wearer has moved at least 10 m 
     broadcastSmartMinimumDistance: 10
-    # Acts as a minimum interval between position broadcasts, 
-    # even if the wearer has moved enough. This is to avoid flooding 
-    # the mesh with position updates when the wearer is moving quickly
     broadcastSmartMinimumIntervalSecs: 30
     positionFlags: 811
 
-  # Power: values are the firmware defaults, written out so a reused board
-  # doesn't keep old settings. The sleep timers only matter with isPowerSaving on.
+  # Firmware defaults, written out so a reused board doesn't keep old settings.
   power:
-    # Light sleep (CPU sleeps between packets, Bluetooth off after
-    # waitBluetoothSecs) would roughly halve the node's current, but stays off
-    # for now: the panic button isn't a wake-up source, so a press during sleep
-    # is only seen if it's still held when the radio or a timer wakes the CPU
-    # (up to lsSecs). Turn it on once the fork wakes on the panic button pin.
     isPowerSaving: true
     onBatteryShutdownAfterSecs: 0   # 0 = never shut down on battery power
     adcMultiplierOverride: 0        # 0 = use ADC_MULTIPLIER from the firmware
@@ -96,27 +63,20 @@ config:
     fixedPin: !secret ble_pin # same PIN on every node for phone pairing
 
   security:
-    serialEnabled: true         # needed for the CLI and for meshtasticd/bridge debugging
-    debugLogApiEnabled: false   # true streams debug logs to connected clients
-    adminChannelEnabled: false  # legacy remote admin via an "admin" channel; we use admin keys
-    # Public keys allowed to change this node's settings over the mesh (the base).
+    serialEnabled: true
+    debugLogApiEnabled: false
+    adminChannelEnabled: false
     adminKey: !secret admin_keys
-    # true locks the node: settings can then only be changed with an admin key,
-    # not over USB or the phone app. Leave false while we're still developing.
-    isManaged: false
+    isManaged: false # true locks out USB/app config; leave off during development
 
 module_config:
   telemetry:
-    # Temperature sensor on I2C is auto-detected by the firmware at boot. I2C
-    # pins are compiled into the firmware, not configurable here
     environmentMeasurementEnabled: true
     environmentUpdateInterval: 30
-    # Battery/voltage reports. deviceTelemetryEnabled sends them over the mesh
-    # (to the base); without it they only go to a phone connected to this node.
     deviceTelemetryEnabled: true
     deviceUpdateInterval: 1800
 
-  # Panic button. Pin: DETECTION_SENSOR_PIN in variant.h.
+  # Panic button
   detectionSensor:
     enabled: true
     name: SOS                   # The message that get's sent when the button is pressed.
@@ -127,8 +87,7 @@ module_config:
     stateBroadcastSecs: 0       # no periodic "still not pressed" messages
 
 
-  # Buzzer: it's a plain on/off output not a PWM buzzer output.
-  # Pin: EXT_NOTIFY_OUT in variant.h.
+  # Buzzer (plain on/off, not PWM)
   externalNotification:
     enabled: true
     active: true                # pin high = buzzer on
@@ -137,19 +96,3 @@ module_config:
     alertBell: true             # buzz on messages with a bell (base retreat call)
     alertMessage: false         # don't buzz on every ordinary text message
 
-  # 
-  serial:
-    enabled: true
-    mode: PROTO
-    rxd: 44
-    txd: 43
-    baud: BAUD_115200
-
-  # Range test: this node sends "seq N" every `sender` seconds; a receiver
-  # (the base, with rangeTest.save on) logs each one with SNR/RSSI/distance.
-  # !!! TURN THIS OFF AFTER TESTING: set enabled: false and re-run
-  # configure_node.py. The messages are ordinary channel text, so they show up
-  # in phone apps and the CoT bridge. The firmware also stops sending after 8 h.
-  rangeTest:
-    enabled: true
-    sender: 60                  # seconds between test messages

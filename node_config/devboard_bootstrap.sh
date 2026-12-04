@@ -1,10 +1,6 @@
 #!/usr/bin/env bash
-# Set up everything needed to flash a Seeed XIAO ESP32S3 + Wio-SX1262 dev
-# board with Meshtastic. See devboard_bootstrap.md for the full walkthrough.
-#
-# Creates <repo>/.venv with esptool and the Meshtastic CLI, then downloads the
-# latest seeed-xiao-s3 firmware into .firmware/<version>/ next to this script and verifies
-# its checksums. Doesn't touch the board; it prints the flash commands at the end.
+# Set up the venv and download stock seeed-xiao-s3 firmware for the XIAO ESP32S3
+# dev board (see docs/devboard_bootstrap.md). Prints the flash commands at the end.
 
 set -euo pipefail
 
@@ -17,8 +13,6 @@ TARGET=seeed-xiao-s3
 step() { printf '\n==> %s\n' "$*"; }
 die() { echo "error: $*" >&2; exit 1; }
 
-# --- Tooling ----------------------------------------------------------------
-
 if dpkg -s esptool >/dev/null 2>&1; then
     echo "warning: the distro esptool package is installed. It's missing the"
     echo "         ESP32-S3 stub flasher and breaks outside the venv. Remove it with:"
@@ -30,8 +24,6 @@ step "Setting up venv at $VENV"
 "$VENV/bin/pip" install --quiet --upgrade pip esptool meshtastic
 PY="$VENV/bin/python"
 echo "esptool $("$VENV/bin/esptool" version | tail -1), meshtastic $("$VENV/bin/meshtastic" --version)"
-
-# --- Firmware ---------------------------------------------------------------
 
 step "Resolving latest Meshtastic release"
 TAG="$(curl -fsSL https://api.github.com/repos/meshtastic/firmware/releases/latest \
@@ -79,9 +71,8 @@ print(next(p["offset"] for p in meta["part"] if p["name"] == "spiffs"))
 EOF
 )"
 
-# --- Next steps -------------------------------------------------------------
-
-step "Done"
+step
+ "Done"
 cat <<EOF
 Firmware files: $DEST
 

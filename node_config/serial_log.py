@@ -4,14 +4,8 @@
     node_config/serial_log.py [port] [logfile]
     node_config/serial_log.py /dev/ttyACM0 boot.log
 
-A wearable's USB console disappears from the PC at every reset and comes back
-as a new device, which ends a normal serial terminal and loses the start of the
-boot. This keeps reopening the port, so each boot is shown from its first line.
-Ctrl-C to stop. With a logfile, everything is also appended there.
-
-DTR is held high (the USB console drops output while it's low) and RTS low, so
-opening the port never resets the board or puts it in download mode. Reset it
-with the board's RESET button to watch a boot.
+DTR high (the USB console drops output while it's low) and RTS low, so opening
+the port never resets the board.
 """
 
 import os

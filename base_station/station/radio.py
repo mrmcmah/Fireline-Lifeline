@@ -1,9 +1,4 @@
-"""
-radio.py
-
-fake radio, backend without hardware
-
-"""
+"""Radio connection, or a fake one for running without hardware."""
 import time
 from pubsub import pub
 from meshtastic.tcp_interface import TCPInterface

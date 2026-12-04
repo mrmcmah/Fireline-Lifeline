@@ -1,20 +1,7 @@
 import cadquery as cq
 
-# All dimensions in mm, in the footprint's own coordinate frame:
-#   X = EagleX - 19.05
-#   Y = 15.24 - EagleY
-#   Z = 0 at the top copper/pad plane; PCB body hangs below (-Z), populated
-#       parts rise above it (+Z).
-#
-# IMPORTANT: KiCad flips the Y axis when it places a linked custom 3D model
-# onto a footprint (offset/rotation all zero) -- confirmed by round-tripping
-# this exact file through `kicad-cli pcb export step` and comparing the
-# resulting hole centers against the raw model: every hole came back at
-# (x, -y) instead of (x, y). So this script builds everything pre-mirrored
-# in Y; KiCad's own flip on import cancels it back out, landing the holes on
-# the real pads. (Vendor STEP models rarely show this because they're often
-# Y-symmetric enough to hide it -- our asymmetric J1(6-pin)/J3(4-pin) headers
-# made it obvious.)
+# mm, footprint frame: X = EagleX - 19.05, Y = 15.24 - EagleY, Z = 0 at the pads.
+# Built mirrored in Y: KiCad flips linked 3D models in Y when placing them.
 def ky(y):
     return -y
 

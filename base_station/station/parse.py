@@ -1,15 +1,11 @@
-"""
-Turn nested dicts into one flat app
-
-"""
+"""Turn a Meshtastic packet into one flat event dict."""
 
 import time
 
 def handle(packet, my_num=None):
-    num = packet.get("from") # sender node number
+    num = packet.get("from")
 
     if num is None or num == my_num:
-       # skip base's own packets
         return None
 
     d = packet.get("decoded", {})

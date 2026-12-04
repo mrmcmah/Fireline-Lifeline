@@ -1,27 +1,17 @@
-// SHT45 temperature logger: reads the sensor on the J6 header every
-// LOG_INTERVAL_S seconds and appends a CSV line to LittleFS in flash.
-//
-// Log format (/temps.csv):  boot,uptime_s,temp_c,rh_pct,reset_reason
-// There is no real-time clock, so each line carries the boot number (counted in
-// /boot.txt) and seconds since that boot. The first line logged in each boot
-// also carries why the chip last reset (esp_reset_reason(): POWERON, BROWNOUT,
-// PANIC, ...); later lines in that boot leave it blank. Logs written by older
-// firmware have no reset_reason column. When the log passes MAX_LOG_BYTES it
-// moves to /temps_old.csv, replacing the previous one, so flash never fills.
-//
-// Serial commands (115200 baud): d = dump log, m = measure now, s = status,
-// h = help, and the word "clear" followed by Enter to delete the log.
+// SHT45 temperature logger to LittleFS: boot,uptime_s,temp_c,rh_pct,reset_reason
+// No RTC, so each line has a boot number and seconds since that boot.
+// Serial (115200): d dump, m measure, s status, h help, "clear"+Enter deletes.
 
 #include <Arduino.h>
 #include <LittleFS.h>
 #include <Wire.h>
 #include <esp_system.h>
 
-// Pins from firmware/variants/esp32s3/wildfire_wearable/variant.h (J6 header)
+// Pins from firmware/variants/esp32s3/wildfire_wearable/variant.h
 static const int PIN_SDA = 42;
 static const int PIN_SCL = 41;
-static const int PIN_LED = 4;            // LED_LORA in variant.h
-static const uint32_t BLINK_MS = 1000;    // LED toggles every second
+static const int PIN_LED = 4;
+static const uint32_t BLINK_MS = 1000;
 
 static const uint8_t SHT4X_ADDR = 0x44;
 static const uint8_t CMD_MEASURE_HIGH = 0xFD; // T & RH, high repeatability (8.3 ms max)
@@ -37,20 +27,20 @@ static const char *CSV_HEADER = "boot,uptime_s,temp_c,rh_pct,reset_reason\n";
 
 static uint32_t bootNumber = 0;
 static const char *resetReason = "";
-static bool resetReasonLogged = false;   // only the boot's first line carries it
+static bool resetReasonLogged = false;
 
 static const char *resetReasonName(esp_reset_reason_t r)
 {
     switch (r) {
-    case ESP_RST_POWERON: return "POWERON";     // power applied
-    case ESP_RST_EXT: return "EXT";             // external reset pin
-    case ESP_RST_SW: return "SW";               // esp_restart()
-    case ESP_RST_PANIC: return "PANIC";         // crash
-    case ESP_RST_INT_WDT: return "INT_WDT";     // interrupt watchdog
-    case ESP_RST_TASK_WDT: return "TASK_WDT";   // task watchdog
-    case ESP_RST_WDT: return "WDT";             // other watchdog
-    case ESP_RST_DEEPSLEEP: return "DEEPSLEEP"; // woke from deep sleep
-    case ESP_RST_BROWNOUT: return "BROWNOUT";   // supply dipped too low
+    case ESP_RST_POWERON: return "POWERON";
+    case ESP_RST_EXT: return "EXT";
+    case ESP_RST_SW: return "SW";
+    case ESP_RST_PANIC: return "PANIC";
+    case ESP_RST_INT_WDT: return "INT_WDT";
+    case ESP_RST_TASK_WDT: return "TASK_WDT";
+    case ESP_RST_WDT: return "WDT";(J6 header)
+    case ESP_RST_DEEPSLEEP: return "DEEPSLEEP";
+    case ESP_RST_BROWNOUT: return "BROWNOUT";
     case ESP_RST_SDIO: return "SDIO";
     default: return "UNKNOWN";
     }
@@ -68,7 +58,6 @@ static uint8_t crc8(const uint8_t *data, size_t len)
     return crc;
 }
 
-// Send a command, wait, read two CRC-protected 16-bit words.
 static bool sht4xCommand(uint8_t cmd, uint16_t waitMs, uint16_t *word0, uint16_t *word1)
 {
     Wire.beginTransmission(SHT4X_ADDR);
@@ -183,10 +172,7 @@ static void clearLog()
     Serial.println("Log cleared");
 }
 
-// Deleting the log takes the whole word "clear" on a line of its own. A single
-// letter used to do it, and one stray byte on the UART (noise when the adapter
-// powers up, or another program's binary traffic) wiped the log. Any byte other
-// than a lowercase letter spoils the line until the next Enter.
+// A whole word, not one letter: a single stray UART byte used to wipe the log.
 static void collectClearWord(int c)
 {
     static const char WORD[] = "clear";
@@ -236,8 +222,7 @@ static uint32_t nextBootNumber()
         n = f.parseInt();
         f.close();
     }
-    // Write a temp file and rename it over the old one: a reset mid-write must
-    // not leave the counter empty (it would restart at 1 and repeat boot numbers).
+    // Temp file + rename, so a reset mid-write can't empty the counter.
     f = LittleFS.open("/boot.tmp", "w");
     if (f) {
         f.print(n + 1);
@@ -255,7 +240,7 @@ void setup()
     delay(300);
     Serial.println("\n=== SHT45 flash logger ===");
 
-    if (!LittleFS.begin(true)) // formats the partition the first time
+    if (!LittleFS.begin(true))
         Serial.println("!! LittleFS mount failed; readings will not be saved");
     bootNumber = nextBootNumber();
     resetReason = resetReasonName(esp_reset_reason());

@@ -1,13 +1,5 @@
-// Bare SX1262 SPI test for the wearable board.
-//
-// Every few seconds it:
-//   1. Checks each radio pin's idle level (is MISO driven or floating?).
-//   2. Resets the SX1262 and times how long BUSY takes to go low.
-//   3. Sends GetStatus, reads the version string (should start "SX1261"),
-//      reads the sync-word register (reset value 0x14 0x24), then writes and
-//      reads back a register to prove MOSI and MISO both work.
-// Everything is printed on UART0 at 115200 baud. SPI runs at 500 kHz so a
-// logic analyzer at 24 MHz sees ~48 samples per clock.
+// Bare SX1262 SPI test for the wearable board. Output on UART0, 115200 baud.
+// SPI runs at 500 kHz so a 24 MHz logic analyzer gets ~48 samples per clock.
 
 #include <Arduino.h>
 #include <SPI.h>
@@ -55,7 +47,6 @@ static bool waitBusyLow(uint32_t timeoutMs, uint32_t *tookUs = nullptr)
     return true;
 }
 
-// One NSS-framed transaction: send tx[], capture what came back in rx[].
 static bool transfer(const uint8_t *tx, uint8_t *rx, size_t n)
 {
     if (!waitBusyLow(100)) {
@@ -82,8 +73,7 @@ static void decodeStatus(uint8_t s)
     Serial.println();
 }
 
-// Idle level of a pin with the ESP32's own pull-down, then pull-up.
-// Reads 1 with pull-down => something is actively driving it high.
+// Reads 1 with pull-down => something is driving it high.
 static void probePin(const char *name, int pin)
 {
     pinMode(pin, INPUT_PULLDOWN);
@@ -126,7 +116,6 @@ static void pinCheck()
     digitalWrite(PIN_NSS, HIGH);
     Serial.println("    NSS driven HIGH now; measure J7 pin 4 with a meter (should be 3.3 V).");
 
-    // Give the SPI peripheral its pins back after the probing.
     radioSpi.end();
     radioSpi.begin(PIN_SCK, PIN_MISO, PIN_MOSI, -1);
 }
@@ -224,7 +213,7 @@ void setup()
     pinMode(PIN_RST, OUTPUT);
     digitalWrite(PIN_RST, HIGH);
     pinMode(PIN_RXEN, OUTPUT);
-    digitalWrite(PIN_RXEN, LOW); // antenna switch off; not needed for SPI
+    digitalWrite(PIN_RXEN, LOW);
     pinMode(PIN_BUSY, INPUT);
     pinMode(PIN_DIO1, INPUT);
     radioSpi.begin(PIN_SCK, PIN_MISO, PIN_MOSI, -1); // NSS is driven by hand

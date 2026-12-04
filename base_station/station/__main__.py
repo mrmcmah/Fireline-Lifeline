@@ -9,7 +9,7 @@ from .store import Store
 BASE_LONG, BASE_SHORT = "Base", "BASE" # MeshStick's owner name; station_gps looks it up by this
 
 store = Store("station.db")
-listeners = [] # one queue per open /events stream
+listeners = []
 
 def push(alarms):
     for alarm in alarms:
@@ -18,11 +18,10 @@ def push(alarms):
 
 def on_rx(packet, interface):
     ev = handle(packet, interface.myInfo.my_node_num if interface.myInfo else None)
-    if ev and store.record(ev): # false for duplicates
+    if ev and store.record(ev):
         push(check_event(store, ev, ev["received_at"]))
 
 def own_node(iface):
-    """Node id of the base's own radio (the MeshStick), or None"""
     return f"!{iface.myInfo.my_node_num:08x}" if iface.myInfo else None
 
 def lost_loop(stop, iface):
@@ -38,9 +37,9 @@ def main():
     pub.subscribe(on_rx, "meshtastic.receive")
     iface = make_radio()
     me = own_node(iface)
-    if me: # give the MeshStick (Base) its own row; station_gps fills in its position by name
+    if me: # station_gps fills in its position by name
         if (iface.getLongName(), iface.getShortName()) != (BASE_LONG, BASE_SHORT):
-            iface.localNode.setOwner(long_name=BASE_LONG, short_name=BASE_SHORT)  # saved on the stick
+            iface.localNode.setOwner(long_name=BASE_LONG, short_name=BASE_SHORT)
         store.touch_node(me, time.time(), long_name=BASE_LONG, short_name=BASE_SHORT)
     stop = threading.Event()
     threading.Thread(target=lost_loop, args=(stop, iface), daemon=True).start()

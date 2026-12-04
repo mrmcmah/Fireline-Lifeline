@@ -3,7 +3,6 @@ from .parse import handle
 from .store import Store
 from .status import check_event
 
-# Start fresh each time
 db = pathlib.Path(__file__).with_name("replay.db")
 for suffix in ("", "-wal", "-shm"):
     db.with_name(db.name + suffix).unlink(missing_ok=True)

@@ -1,5 +1,4 @@
-
-# station/__main__.py
+"""Record raw packets to tests/samples.jsonl."""
 import json, pathlib, time
 from pubsub import pub
 from .radio import make_radio

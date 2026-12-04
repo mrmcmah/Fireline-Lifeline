@@ -5,15 +5,7 @@
     node_config/compare_node.py node_config/main_node_config.yaml /dev/ttyACM0
     node_config/compare_node.py node_config/base_config.yaml localhost
 
-<port> is a serial device (/dev/...) or the host meshtasticd listens on.
-Prints every setting in the YAML with the radio's value, and exits 1 if any
-differ. Settings the radio leaves out are at their protobuf default and are
-compared as such. The `user:` block is checked against the radio's owner; a
-name given on the command line overrides the YAML's (wearables share one
-config, but each has its own name). Runs itself under the repo's .venv if
-started with another Python.
-
-Values written `!secret <name>` in the YAML come from node_config/secrets.yaml.
+<port> is a serial device or a meshtasticd host. Exits 1 if any setting differs.
 """
 
 import os
@@ -29,12 +21,11 @@ try:
     import meshtastic  # noqa: F401
     import yaml
 except ImportError:
-    # Started with a Python that lacks our tools: re-run under the repo's venv.
     if os.path.exists(VENV_PY) and os.path.realpath(sys.prefix) != VENV:
         os.execv(VENV_PY, [VENV_PY, *sys.argv])
     sys.exit("error: PyYAML or the meshtastic package not found; run node_config/devboard_bootstrap.sh")
 RETRIES = 3
-TCP_PORT = 4403      # meshtasticd's API port
+TCP_PORT = 4403
 SECRETS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "secrets.yaml")
 # Per-node keys the firmware generates; sharing them between nodes breaks DMs.
 NEVER_SET = {"security.private_key", "security.public_key"}
@@ -45,7 +36,6 @@ def is_host(port):
 
 
 def reachable(port):
-    """Serial device present, or meshtasticd accepting connections."""
     if not is_host(port):
         return os.path.exists(port)
     try:
@@ -56,13 +46,12 @@ def reachable(port):
 
 
 def check_port(port):
-    """Exit unless the port is there; returns a name for it that survives reboots."""
     if not reachable(port):
         sys.exit(f"error: no such port: {port}" if not is_host(port) else
                  f"error: nothing listening on {port}:{TCP_PORT}; is meshtasticd running?")
     if is_host(port):
         return port
-    # /dev/ttyACMn numbers change on reboot; the /dev/serial/by-id link doesn't.
+    # ttyACM numbers change on reboot; by-id links don't.
     by_id = "/dev/serial/by-id"
     real = os.path.realpath(port)
     if os.path.isdir(by_id):
@@ -86,8 +75,7 @@ def flatten(tree, prefix=""):
 
 
 def load(config_path, names=()):
-    """The YAML; its config + module_config settings, flattened; and its
-    `user:` block, flattened, with any [long name [short name]] applied."""
+    """Returns (yaml, flattened config settings, flattened user settings)."""
     secrets = None
 
     def secret(loader, node):
@@ -125,12 +113,9 @@ def as_cli(value):
 
 
 def same(key, want, have):
-    """YAML value vs radio value: numbers by value (0 == 0.0), names exactly,
-    anything else (enums, booleans) ignoring case."""
     if key in ("user.long_name", "user.short_name"):
         return str(want) == str(have)
     if isinstance(want, list) or isinstance(have, list):
-        # Keys: the CLI writes them "base64:...", the radio reports bare base64.
         def keys(v):
             return sorted(str(x).removeprefix("base64:") for x in (v or []))
         return keys(want) == keys(have)
@@ -148,18 +133,14 @@ def short_from(long_name):
 
 
 def read_config(port):
-    """Current radio config, flattened, read through the Python API.
-
-    Not --export-config: that also asks for the canned messages, which
-    meshtasticd (2.7.26) never answers, and the CLI waits for the reply forever.
-    """
+    # Not --export-config: it hangs on meshtasticd 2.7.26.
     from google.protobuf.json_format import MessageToDict
     from meshtastic.serial_interface import SerialInterface
     from meshtastic.tcp_interface import TCPInterface
     for _ in range(RETRIES):
         try:
             iface = TCPInterface(port) if is_host(port) else SerialInterface(port)
-        except Exception as e:  # radio mid-reboot or busy
+        except Exception as e:
             error = e
             time.sleep(5)
             continue
@@ -172,16 +153,14 @@ def read_config(port):
             current.setdefault("user.is_unmessagable", False)
             return current
         finally:
-            # Closing straight after connecting races the library's first
-            # heartbeat and prints a BrokenPipeError traceback.
+            # Closing immediately races the first heartbeat (BrokenPipeError).
             time.sleep(1)
             iface.close()
     sys.exit(f"error: couldn't read the radio's config: {error}")
 
 
 def default_for(key):
-    """Protobuf default for "section.field". The radio's config leaves out
-    settings at their default (0, false, or an enum's first value such as CLIENT)."""
+    # The radio omits settings that are at their default.
     from meshtastic.protobuf import localonly_pb2
     section, field = key.split(".", 1)
     for root in (localonly_pb2.LocalConfig, localonly_pb2.LocalModuleConfig):
@@ -193,7 +172,6 @@ def default_for(key):
 
 
 def compare(cfg, wanted, user, current):
-    """(ok, name, detail) for channel_url and every user/config setting."""
     rows = []
     if cfg.get("channel_url"):
         rows.append((cfg["channel_url"] == current["channel_url"], "channel_url", ""))
