@@ -38,7 +38,7 @@ config:
     # GPS UART pins: GPS_RX_PIN/GPS_TX_PIN in variant.h
     gpsMode: ENABLED          
     # seconds between GPS reads (Wakes up the GPS module, reads a position, then powers it down again).
-    gpsUpdateInterval: 30
+    gpsUpdateInterval: 25
     # set to true to use stored values for position (module not moving)
     fixedPosition: false
     positionBroadcastSmartEnabled: true
