@@ -35,14 +35,14 @@ sudo systemctl status meshtasticd
 journalctl -u meshtasticd -f
 ```
 
-## Flash wearable (USB)
+## Flash wearable (USB) (CHANGE THE NAME)
 
 ```bash
 node_config/flash_wearable.sh "Node 1"
 node_config/flash_wearable.sh "Node 1" N1        # optional short name, 4 chars max
 ```
 
-## Flash wearable (UART)
+## Flash wearable (UART) (CHANGE THE NAME)
 
 ```bash
 cd firmware
