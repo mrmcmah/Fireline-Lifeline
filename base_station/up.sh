@@ -52,6 +52,14 @@ wait_for() {                       # usage: wait_for NAME PORT SECONDS
     done
     fail "$1 didn't come up on port $2 within $3 s"
 }
+cleanup() {
+    say "Stopping..."
+    meshd stop || true
+    if [ "$USE_DOCKER" = 1 ]; then
+        docker compose -f "$COMPOSE" down || true 
+    fi
+}
+trap cleanup EXIT
 
 # OpenTAKServer first: its RabbitMQ is the MQTT broker meshtasticd publishes to
 if [ "$USE_DOCKER" = 1 ]; then
@@ -65,14 +73,7 @@ say "Starting meshtasticd..."
 meshd start
 wait_for "meshtasticd" 4403 30
 
-cleanup() {
-    say "Stopping..."
-    meshd stop || true
-    if [ "$USE_DOCKER" = 1 ]; then
-        docker compose -f "$COMPOSE" down || true 
-    fi
-}
-trap cleanup EXIT
+
 
 say "Dashboard: http://127.0.0.1:8000"
 [ "$USE_DOCKER" = 1 ] && say "OpenTAKServer: http://127.0.0.1:8080"
