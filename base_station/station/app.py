@@ -59,13 +59,13 @@ def create_app(store, iface, listeners, base):
             now = time.time()
             if now - last_retreat[0] < COOLDOWN:
                 return jsonify(sent=False, error="cooldown"), 429
-        try:
-            iface.sendText("\a" + text) # bell character
-            ok, err = True, None
-            last_retreat[0] = now #cooldown after successful send
-        except Exception as e:
-            ok, err= False, str(e)
-        store.log_retreat(now, text, ok, err)
+            try:
+                iface.sendText("\a" + text) # bell character
+                ok, err = True, None
+                last_retreat[0] = now #cooldown after successful send
+            except Exception as e:
+                ok, err= False, str(e)
+            store.log_retreat(now, text, ok, err)
         
         if not ok:
             return jsonify(sent=False, error=err), 502
