@@ -1,0 +1,99 @@
+# Apply with: node_config/configure_node.py node_config/dev_node_config.yaml <port> ["<name>"]
+
+channel_url: !secret channel_url
+
+user:
+  longName: Node 1
+  shortName: N1 # 4 characters max
+  isUnmessagable: false
+
+config:
+  device:
+    # Not TRACKER: its deep sleep stops relaying and the retreat buzzer.
+    role: CLIENT
+    nodeInfoBroadcastSecs: 3600 # firmware minimum
+    # Not KNOWN_ONLY: that drops packets from nodes not yet in the NodeDB,
+    # so a freshly reset node hears nothing (see perhapsDecode() in Router.cpp).
+    rebroadcastMode: LOCAL_ONLY
+
+  lora:
+    region: US
+    usePreset: true
+    modemPreset: LONG_FAST
+    # 911.875 MHz: off every preset's default slot, near the antennas' 915 MHz.
+    # Must match every node and the base.
+    channelNum: 40
+    hopLimit: 3
+    txEnabled: true
+    txPower: 22 # SX1262 maximum
+    sx126xRxBoostedGain: true
+    ignoreMqtt: true
+
+  position:
+    gpsMode: ENABLED
+    # ESP32 GPIO numbers, not XIAO D-labels
+    rxGpio: 44 # D7 <- GPS TX
+    txGpio: 43 # D6 -> GPS RX
+    gpsUpdateInterval: 30
+    fixedPosition: false
+    positionBroadcastSmartEnabled: true
+    broadcastSmartMinimumDistance: 10
+    broadcastSmartMinimumIntervalSecs: 30
+    positionFlags: 811
+
+  power:
+    # Off for bench work: the S3's USB serial stops responding in light sleep,
+    # so the CLI hangs. Turn on for battery tests.
+    isPowerSaving: false
+    onBatteryShutdownAfterSecs: 0
+    adcMultiplierOverride: 0
+    waitBluetoothSecs: 60
+    lsSecs: 300
+    minWakeSecs: 10
+    sdsSecs: 4294967295 # never
+
+  bluetooth:
+    enabled: true
+    mode: FIXED_PIN
+    fixedPin: !secret ble_pin
+
+  security:
+    serialEnabled: true
+    debugLogApiEnabled: false
+    adminChannelEnabled: false
+    adminKey: !secret admin_keys # the base
+    isManaged: false
+
+module_config:
+  # I2C is GPIO5/6 (XIAO D4/D5), fixed in the firmware.
+  telemetry:
+    environmentMeasurementEnabled: true
+    environmentUpdateInterval: 30
+    deviceTelemetryEnabled: true
+    deviceUpdateInterval: 1800
+
+  # Panic button
+  detectionSensor:
+    enabled: true
+    name: SOS
+    monitorPin: 4 # XIAO D3
+    detectionTriggerType: FALLING_EDGE
+    usePullup: true
+    sendBell: false # an SOS must not sound every node's retreat buzzer
+    minimumBroadcastSecs: 15
+    stateBroadcastSecs: 0
+
+  # Buzzer (plain on/off, not PWM)
+  externalNotification:
+    enabled: true
+    output: 2 # XIAO D1
+    active: true
+    outputMs: 250
+    nagTimeout: 15
+    alertBell: true # the base's retreat call
+    alertMessage: false
+
+  # !!! Turn off after testing: the "seq N" messages are ordinary channel text.
+  rangeTest:
+    enabled: true
+    sender: 60

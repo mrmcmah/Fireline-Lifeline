@@ -1,0 +1,46 @@
+# Base node: the MeshStick run by meshtasticd on the bridge machine.
+# Apply with: node_config/configure_node.py node_config/base_config.yaml localhost
+
+channel_url: !secret channel_url
+
+user:
+  longName: Base
+  shortName: BASE
+  isUnmessagable: false
+
+config:
+  device:
+    role: CLIENT
+    nodeInfoBroadcastSecs: 10800
+    rebroadcastMode: LOCAL_ONLY # the default (ALL) relays every packet heard
+
+  # Must match the wearables.
+  lora:
+    region: US
+    usePreset: true
+    modemPreset: LONG_FAST
+    channelNum: 40
+    hopLimit: 3
+    txEnabled: true
+    txPower: 22
+    sx126xRxBoostedGain: true
+    ignoreMqtt: true
+
+  position:
+    gpsMode: NOT_PRESENT
+
+  power:
+    isPowerSaving: false
+    onBatteryShutdownAfterSecs: 0
+
+  # Configured locally, so no admin keys. Its own key is the wearables' admin key.
+  security:
+    serialEnabled: true
+    debugLogApiEnabled: false
+    adminChannelEnabled: false
+    adminKey: []
+    isManaged: false
+
+module_config:
+  mqtt:
+    enabled: false

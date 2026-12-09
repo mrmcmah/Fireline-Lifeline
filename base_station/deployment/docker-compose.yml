@@ -1,0 +1,115 @@
+# Author: 9M2PJU - https://hamradio.my
+name: 9m2pju-opentakserver-docker
+services:
+  postgres:
+    image: postgres:16
+    container_name: ots-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-ots}
+      POSTGRES_USER: ${POSTGRES_USER:-ots}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?err}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    networks:
+      - ots-net
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-ots} -d ${POSTGRES_DB:-ots}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+  rabbitmq:
+    image: rabbitmq:3.13-management
+    hostname: rabbitmq
+    container_name: ots-rabbitmq
+    restart: unless-stopped
+    command: bash -c "rabbitmq-plugins enable --offline rabbitmq_mqtt && rabbitmq-server"
+    ports:
+      - "1883:1883" # MQTT for Meshtastic gateway node
+    environment:
+      RABBITMQ_DEFAULT_USER: ${RABBITMQ_DEFAULT_USER:-ots}
+      RABBITMQ_DEFAULT_PASS: ${RABBITMQ_DEFAULT_PASS:?err}
+    volumes:
+      - rabbitmq_data:/var/lib/rabbitmq
+    networks:
+      - ots-net
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "-q", "check_running"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+  opentakserver:
+    image: ghcr.io/9m2pju/9m2pju-opentakserver:latest
+    # image: 9m2pju/opentakserver:latest
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: ots-server
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+      rabbitmq:
+        condition: service_healthy
+    ports:
+      - "${OTS_SSL_STREAMING_PORT:-8089}:8089" # CoT over SSL (ATAK)
+      - "8080:8080" # web UI
+      - "8081:8081" # API
+      - "${OTS_CERTIFICATE_ENROLLMENT_PORT:-8446}:8446"
+    environment:
+      SQLALCHEMY_DATABASE_URI: postgresql+psycopg://${POSTGRES_USER:-ots}:${POSTGRES_PASSWORD:?err}@postgres/${POSTGRES_DB:-ots}
+      OTS_RABBITMQ_SERVER_ADDRESS: rabbitmq
+      OTS_RABBITMQ_USERNAME: ${RABBITMQ_DEFAULT_USER:-ots}
+      OTS_RABBITMQ_PASSWORD: ${RABBITMQ_DEFAULT_PASS:?err}
+      OTS_LISTENER_ADDRESS: 0.0.0.0
+      OTS_LISTENER_PORT: 8081
+      OTS_DATA_FOLDER: /data/ots
+      OTS_CA_PASSWORD: ${OTS_CA_PASSWORD:-atakatak}
+      OTS_CA_ORGANIZATION: ${OTS_CA_ORGANIZATION:-MyOrg}
+      OTS_CA_CITY: ${OTS_CA_CITY:-MyCity}
+      OTS_CA_STATE: ${OTS_CA_STATE:-MyState}
+      OTS_CA_COUNTRY: ${OTS_CA_COUNTRY:-US}
+      OTS_SECRET_KEY: ${OTS_SECRET_KEY:-}
+      OTS_SECURITY_PASSWORD_SALT: ${OTS_SECURITY_PASSWORD_SALT:-}
+      OTS_MEDIAMTX_ENABLE: "False"
+      OTS_ENABLE_MESHTASTIC: "True"
+      OTS_MESHTASTIC_TOPIC: "opentakserver"
+      OTS_MESHTASTIC_PUBLISH_INTERVAL: "30"
+    volumes:
+      - ots_data:/data
+      # The prebuilt image's start.sh lacks the RabbitMQ credentials patch.
+      - ./scripts/start.sh:/opt/ots/start.sh:ro
+    networks:
+      - ots-net
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS http://127.0.0.1:8080/ >/dev/null || exit 1"]
+      interval: 30s
+      timeout: 5s
+      start_period: 60s
+      retries: 3
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+volumes:
+  pgdata:
+  rabbitmq_data:
+  ots_data:
+
+networks:
+  ots-net:
+    driver: bridge

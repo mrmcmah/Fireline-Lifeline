@@ -1,145 +1,107 @@
 # Wildfire-Mesh-GPS-Node
 
 A wearable LoRa mesh node that tracks wildland firefighters' GPS position and
-temperature, relays that telemetry hop-by-hop across a mesh of other nodes, and
-delivers it to a MeshStick base node on the vehicle that puts everyone on a TAK map
-(FreeTAKServer / Webmap / ATAK). The whole pipeline runs on local hardware, so
-crews keep situational awareness on-scene even with no cell or internet
+temperature, relays it hop-by-hop across the mesh, and delivers it to a base
+node on the vehicle that puts everyone on a TAK map. Everything runs on local
+hardware, so crews keep situational awareness with no cell or internet
 coverage.
 
-## System overview
+![Wearable node in its enclosure with the lid open, showing the PCB, battery holder, buzzer and LoRa antenna](pictures/Radio.jpeg)
 
-```
-Wearable node (GPS + temp sensor, LoRa + BLE)  ◀── mesh peers ──▶  Wearable node
-        │  LoRa mesh (multi-hop, 915 MHz)
-        ▼
-Base node — MeshStick, USB into the bridge machine (on the vehicle)
-        │
-        ▼
-CoT bridge  →  FreeTAKServer (local)  →  Webmap / ATAK / remote WFTAK relay
-```
+- **Wearable node**: custom PCB running our fork of Meshtastic.
+- **Base node**: an off-the-shelf MeshStick driven by `meshtasticd`, which
+  publishes the mesh over MQTT to OpenTAKServer. No custom base hardware.
+- **Fallback**: any phone can pair over BLE to a worn node and see the mesh in
+  the Meshtastic app, even if the base is down.
 
-- **Wearable node**: a custom PCB with an ESP32-S3-WROOM-1, a Seeed
-  Wio-SX1262 LoRa module, a u-blox MAX-M10S GPS and an SHT45 temperature
-  sensor. It runs on a single LiFePO4 cell and charges over USB-C. It runs our
-  fork of Meshtastic.
-- **Base node**: a MeshStick, an off-the-shelf USB LoRa radio plugged into the
-  bridge machine and driven by `meshtasticd` (Meshtastic running on Linux).
-  The CoT bridge reads mesh traffic from meshtasticd and feeds FreeTAKServer.
-  No custom base-station hardware is needed.
-- **Fallback**: any phone can pair over BLE to the node someone is wearing and
-  use the Meshtastic app to see the mesh, even if the gateway is down.
-
-See [docs/software_stack.md](docs/software_stack.md) for the full
-architecture, setup steps and failure-mode analysis.
+Full architecture and failure-mode analysis:
+[docs/software_stack.md](docs/software_stack.md).
 
 ## Repository layout
 
 ```
-firmware/                 Meshtastic fork (git submodule, branch wildfire/2.7)
-  variants/esp32s3/wildfire_wearable/   Our board variant (pins, build flags)
-node/                     Flash and configure radios
-  flash_wearable.sh       Build, flash and configure one wearable
-  configure_node.py       Apply a config YAML to a radio, then verify it
-  compare_node.py         Read-only diff of a radio's config against a YAML
-  main_node_config.yaml   Config for the custom wearable boards
-  dev_node_config.yaml    Config for the XIAO ESP32S3 dev boards
-  base_config.yaml        Config for the MeshStick base node
-  devboard_bootstrap.sh   Set up the venv and stock firmware for a dev board
-hardware/
-  wearable-node-boost-ldo-v2/   Current wearable PCB (KiCad)
-  wearable-node-boost-ldo/      Earlier revisions, kept for reference
-  wearable-node-buckboost/
-  wearable-node-v1/
-  libraries/              Shared KiCad symbols, footprints and 3D models
-docs/
-  software_stack.md       Software architecture, TAK integration, resilience plan
-  fts_system_plan.md      How to stand up and run FreeTAKServer on the base station
-  base_station_setup.md   MeshStick + meshtasticd setup
-  devboard_bootstrap.md   XIAO ESP32S3 + Wio-SX1262 dev board setup
-  esp32_pin_map.md        Every ESP32-S3 pad on the v2 board and its firmware setting
-  Power_budget/           Power budgets and duty-cycle timeline
-  Proposals/              Project proposal, spec, BOMs and feedback
-  datasheets/             Datasheets for the main parts
-  *.docx                  Stakeholder meeting notes (DNR, BCWS, French firefighters)
+firmware/             Meshtastic fork (submodule, branch wildfire/2.7)
+radio_test_firmware/  Standalone SX1262 SPI test sketch for board bring-up
+node_config/          Node config YAMLs and flash/configure scripts
+base_station/         meshtasticd + OpenTAKServer + station dashboard
+hardware/             KiCad projects (current: wearable-node-boost-ldo-v2/)
+pictures/             Board, enclosure and build photos
+docs/                 Setup guides, pin map, power budget, proposals, datasheets
 ```
 
 ## Hardware
 
 The current board is
-[hardware/wearable-node-boost-ldo-v2/](hardware/wearable-node-boost-ldo-v2/),
-a hierarchical KiCad project (Processor, LoRa, GPS, Sensors, PowerSupply, USB,
-Indicators, TestPoints). Main parts:
+[hardware/wearable-node-boost-ldo-v2/](hardware/wearable-node-boost-ldo-v2/).
+Older folders are earlier power-supply variants, kept for reference. Custom
+parts live in [hardware/libraries/](hardware/libraries/).
 
 | Function | Part |
 |---|---|
 | MCU | ESP32-S3-WROOM-1-N4 (4 MB flash, no PSRAM), native USB |
 | LoRa | Seeed Wio-SX1262, 915 MHz |
 | GPS | u-blox MAX-M10S, ML414H backup cell |
-| Temperature | SHT45 breakout on the I2C header (0x44) |
-| Charger | TI BQ25171-Q1, 1-cell LiFePO4 (3.60 V), ~0.5 A from USB-C, NTC on the cell |
-| Power | TPS61023 boost to 3.72 V, then TPS74601 LDO to 3.3 V; TPS3840 supervisors |
-| Indicators | Power LED, status LED, charge LED, buzzer, panic button |
+| Temperature | SHT45 on the I2C header (0x44) |
+| Power | 1-cell LiFePO4, BQ25171-Q1 charger (USB-C), TPS61023 boost → TPS74601 LDO (3.3 V) |
+| Indicators | Power/status/charge LEDs, buzzer, panic button |
 
-Jumpers JP1 and JP2 let you swap the onboard charger or boost for plug-in
-modules during bring-up. Design notes and calculations are on the schematic
-sheets. The older folders are earlier power-supply variants and aren't being
-updated.
+| Front | Back |
+|---|---|
+| ![Assembled v2 board, front](pictures/PCB_Front.jpeg) | ![Assembled v2 board, back](pictures/PCB_back.jpeg) |
 
-Parts that aren't in KiCad's built-in libraries live in
-[hardware/libraries/](hardware/libraries/). The projects use relative library
-paths, so they open correctly after a fresh clone.
+| Bring-up on the bench | Fitting the board into an enclosure |
+|---|---|
+| <img src="pictures/PXL_20261123_070029633.jpg" width="300" alt="v2 board on a cutting mat with GPS module, LoRa module, an external LED and jumper wires attached"> | <img src="pictures/PXL_20261123_070045719.jpg" width="400" alt="Wiring the board into a 3D-printed enclosure"> |
 
 ## Firmware
 
-[firmware/](firmware/) is a submodule pointing at our Meshtastic fork
-(`wildfire/2.7`, based on v2.7.26). The only change from upstream so far is
-the `wildfire-wearable` PlatformIO target in
-[variants/esp32s3/wildfire_wearable/](firmware/variants/esp32s3/wildfire_wearable/),
-which maps Meshtastic's pin settings to the v2 board.
-[docs/esp32_pin_map.md](docs/esp32_pin_map.md) lists every pin.
+[firmware/](firmware/) is our Meshtastic fork (based on v2.7.26); changes are
+listed in [WILDFIRE_CHANGES.md](firmware/WILDFIRE_CHANGES.md). The
+`wildfire-wearable` target maps the v2 board's pins
+([docs/esp32_pin_map.md](docs/esp32_pin_map.md)).
 
 ```
 git submodule update --init firmware
 ```
 
-The XIAO ESP32S3 + Wio-SX1262 dev kits run stock Meshtastic (`seeed-xiao-s3`)
-and don't need this fork. See
+For bring-up, [radio_test_firmware/](radio_test_firmware/) checks the SX1262
+over SPI and prints results on UART0 (J8):
+`cd radio_test_firmware && pio run -t upload -t monitor`.
+
+XIAO ESP32S3 dev kits run stock Meshtastic; see
 [docs/devboard_bootstrap.md](docs/devboard_bootstrap.md).
 
 ## Flashing and configuring nodes
 
-Every radio is configured from a YAML file in [node/](node/). The team channel
-URL and other secrets are referenced as `!secret <name>` and live in
-`node/secrets.yaml`, which is gitignored. Get a copy from a teammate.
-
-Flash and configure a wearable (needs PlatformIO; erases the board first):
+Each radio is configured from a YAML in [node_config/](node_config/). Secrets
+like the channel URL live in `node_config/secrets.yaml` (Not really secret) Wearable settings are compiled into the firmware, so a freshly flashed
+node boots ready to go:
 
 ```
-node/flash_wearable.sh "Node 3"          # short name becomes N3
+node_config/flash_wearable.sh "Node 3"       # short name becomes N3; erases the board
 ```
 
-Reconfigure a radio without reflashing, or check what's on it:
+Reconfigure or inspect a radio without reflashing:
 
 ```
-node/configure_node.py node/main_node_config.yaml /dev/ttyACM0 "Node 3"
-node/configure_node.py node/base_config.yaml localhost      # MeshStick via meshtasticd
-node/compare_node.py   node/main_node_config.yaml /dev/ttyACM0
+node_config/configure_node.py node_config/main_node_config.yaml /dev/ttyACM0 "Node 3"
+node_config/configure_node.py node_config/meshstick_config.yaml localhost
+node_config/compare_node.py   node_config/main_node_config.yaml /dev/ttyACM0
 ```
 
-`configure_node.py` sends only the settings that differ, one `--set` at a
-time, because batched settings transactions don't save on firmware 2.7. It
-then reboots the radio and reads the config back to verify it.
+More options, including UART flashing:
+[docs/flashing_nodes.md](docs/flashing_nodes.md). Built `.bin` files contain
+the channel key; don't share them outside the team.
 
 ## Base station
 
-The base node is a MeshStick run by `meshtasticd` on a laptop. See
-[docs/base_station_setup.md](docs/base_station_setup.md) to get it on the
-mesh, and [docs/fts_system_plan.md](docs/fts_system_plan.md) for
-FreeTAKServer, the Webmap and the CoT bridge requirements.
+Run `base_station/up.sh` on a laptop (macOS, Linux, or WSL2) with the MeshStick
+plugged in. See [base_station/README.md](base_station/README.md).
 
-## Branches
+## License
 
-- `main`: integrated project state
-- `hardware`: PCB and schematic work
-- `meshtastic-time`: firmware fork, node tooling and base station work
+GPLv3 ([LICENSE](LICENSE)). The firmware is a modified fork of
+[Meshtastic](https://github.com/meshtastic/firmware), also GPLv3; see
+[NOTICE.md](NOTICE.md) for attribution and trademark. If you distribute nodes
+or binaries, point recipients to https://github.com/mrmcmah/firmware and tag
+the exact commit you built from (e.g. `wildfire-v1.0`).

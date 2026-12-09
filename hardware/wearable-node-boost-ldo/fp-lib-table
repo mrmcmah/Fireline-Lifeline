@@ -1,0 +1,11 @@
+(fp_lib_table
+	(version 7)
+	(lib (name "USB4085-GF-A_REVB") (type "KiCad") (uri "C:/Users/nicho/OneDrive/Documents/UMich/EECS473/Wildfire-Mesh-GPS-Node/hardware/libraries/footprints/USB4085-GF-A_REVB.pretty") (options "") (descr ""))
+	(lib (name "1042") (type "KiCad") (uri "C:/Users/nicho/OneDrive/Documents/UMich/EECS473/Wildfire-Mesh-GPS-Node/hardware/libraries/footprints/1042.pretty") (options "") (descr ""))
+	(lib (name "BQ25171QWDRCRQ1") (type "KiCad") (uri "C:/Users/nicho/OneDrive/Documents/UMich/EECS473/Wildfire-Mesh-GPS-Node/hardware/libraries/footprints/BQ25171QWDRCRQ1.pretty") (options "") (descr ""))
+	(lib (name "TPS63020QDSJRQ1") (type "KiCad") (uri "C:/Users/nicho/OneDrive/Documents/UMich/EECS473/Wildfire-Mesh-GPS-Node/hardware/libraries/footprints/TPS63020QDSJRQ1.pretty") (options "") (descr ""))
+	(lib (name "GPS-18037") (type "KiCad") (uri "C:/Users/nicho/OneDrive/Documents/UMich/EECS473/Wildfire-Mesh-GPS-Node/hardware/libraries/footprints/GPS-18037.pretty") (options "") (descr ""))
+	(lib (name "Wio-SX1262") (type "KiCad") (uri "C:/Users/nicho/OneDrive/Documents/UMich/EECS473/Wildfire-Mesh-GPS-Node/hardware/libraries/footprints/Wio-SX1262.pretty") (options "") (descr ""))
+	(lib (name "CMI-1295IC-0385T") (type "KiCad") (uri "C:/Users/nicho/OneDrive/Documents/UMich/EECS473/Wildfire-Mesh-GPS-Node/hardware/libraries/footprints/CMI-1295IC-0385T.pretty") (options "") (descr ""))
+	(lib (name "ML414H_IV01E") (type "KiCad") (uri "C:/Users/nicho/OneDrive/Documents/UMich/EECS473/Wildfire-Mesh-GPS-Node/hardware/libraries/footprints/ML414H_IV01E.pretty") (options "") (descr ""))
+)

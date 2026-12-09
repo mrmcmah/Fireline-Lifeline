@@ -15,3 +15,39 @@ fp-info-cache
 .DS_Store
 Thumbs.db
 desktop.ini
+
+# Python virtual environments
+.venv/
+
+# Downloaded Meshtastic firmware (node_config/devboard_bootstrap.sh)
+.firmware/
+
+# deployment 
+.env
+.env.*
+!.env.example
+
+base_station/certs/
+__pycache__
+# vscode sutff
+.vscode/
+__pycache__/
+
+# OpenTAKServer certificates
+/certs
+
+custom_web_app/
+
+# Databases
+*.db
+*.db-wal
+*.db-shm
+
+# Firmware builds: PlatformIO (temp_logger, test_firmware; the firmware
+# submodule ignores its own) and any stray build outputs
+.pio/
+.pioenvs/
+.piolibdeps/
+*.elf
+*.uf2
+*.map

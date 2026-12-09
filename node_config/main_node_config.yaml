@@ -1,0 +1,98 @@
+# Apply with: node_config/configure_node.py node_config/main_node_config.yaml <port> ["<name>"]
+# Unlisted settings (including each node's own keys) are left as they are on the radio.
+
+channel_url: !secret channel_url
+
+
+user:
+  longName: WFNode 1 # SET NODE NUMBER HERE
+  shortName: WFN1 # 4 characters max
+  isUnmessagable: false # false: people can DM this node
+
+config:
+  device:
+    role: CLIENT
+    nodeInfoBroadcastSecs: 3600 # firmware minimum
+    rebroadcastMode: LOCAL_ONLY
+
+  network:
+    wifiEnabled: false
+
+  lora:
+    region: US               
+    usePreset: true
+    modemPreset: LONG_FAST
+    # Frequency slot 40 of 104 = 911.875 MHz. With 0 the slot is hashed from
+    # the channel name, and our unnamed channel s on slot 20
+    # (906.875 MHz), the public default every stock LONG_FAST node uses.
+    # 40 avoids the other presets' default slots and is near 915 MHz where the antennas are tuned. 
+    # Must match on every node and the base. The valid range depends on bandwidth: 1-104 here.
+    channelNum: 40
+    hopLimit: 3
+    txEnabled: true
+    txPower: 22 # SX1262 maximum
+    sx126xRxBoostedGain: true
+    ignoreMqtt: true
+
+  position:
+    # GPS UART pins: GPS_RX_PIN/GPS_TX_PIN in variant.h
+    gpsMode: ENABLED          
+    # seconds between GPS reads (Wakes up the GPS module, reads a position, then powers it down again).
+    gpsUpdateInterval: 25
+    # set to true to use stored values for position (module not moving)
+    fixedPosition: false
+    positionBroadcastSmartEnabled: true
+    # Send position when the wearer has moved at least 10 m 
+    broadcastSmartMinimumDistance: 10
+    broadcastSmartMinimumIntervalSecs: 30
+    positionFlags: 811
+
+  # Firmware defaults, written out so a reused board doesn't keep old settings.
+  power:
+    isPowerSaving: true
+    onBatteryShutdownAfterSecs: 0   # 0 = never shut down on battery power
+    adcMultiplierOverride: 0        # 0 = use ADC_MULTIPLIER from the firmware
+    waitBluetoothSecs: 60           # stay awake this long for a phone to connect
+    lsSecs: 300                     # light sleep length
+    minWakeSecs: 10                 # stay awake at least this long after a wake
+    sdsSecs: 4294967295             # super deep sleep: never
+
+  bluetooth:
+    enabled: true
+    mode: FIXED_PIN
+    fixedPin: !secret ble_pin # same PIN on every node for phone pairing
+
+  security:
+    serialEnabled: true
+    debugLogApiEnabled: false
+    adminChannelEnabled: false
+    adminKey: !secret admin_keys
+    isManaged: false # true locks out USB/app config; leave off during development
+
+module_config:
+  telemetry:
+    environmentMeasurementEnabled: true
+    environmentUpdateInterval: 30
+    deviceTelemetryEnabled: true
+    deviceUpdateInterval: 1800
+
+  # Panic button
+  detectionSensor:
+    enabled: true
+    name: SOS                   # The message that get's sent when the button is pressed.
+    detectionTriggerType: FALLING_EDGE 
+    usePullup: true             # There's a 10k pull-up on the PCB
+    sendBell: false             # a panic must not sound every node's retreat buzzer
+    minimumBroadcastSecs: 15    # rate limit if the button is pressed repeatedly
+    stateBroadcastSecs: 0       # no periodic "still not pressed" messages
+
+
+  # Buzzer (plain on/off, not PWM)
+  externalNotification:
+    enabled: true
+    active: true                # pin high = buzzer on
+    outputMs: 250               # pulse length: on 250 ms, off 250 ms
+    nagTimeout: 15              # keep pulsing for 15 s after a bell
+    alertBell: true             # buzz on messages with a bell (base retreat call)
+    alertMessage: false         # don't buzz on every ordinary text message
+
