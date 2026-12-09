@@ -1,6 +1,3 @@
-// Bare SX1262 SPI test for the wearable board. Output on UART0, 115200 baud.
-// SPI runs at 500 kHz so a 24 MHz logic analyzer gets ~48 samples per clock.
-
 #include <Arduino.h>
 #include <SPI.h>
 

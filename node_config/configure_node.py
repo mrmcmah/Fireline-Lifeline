@@ -1,15 +1,7 @@
 #!/usr/bin/env python3
 """Apply a Meshtastic config YAML to one radio, then verify it with compare_node.py.
 
-    node_config/configure_node.py <config.yaml> <port> ["<long name>" [short name]]
     node_config/configure_node.py node_config/main_node_config.yaml /dev/ttyACM0 "Node 3"
-    node_config/configure_node.py node_config/base_config.yaml localhost "Base"
-
-<port> is a serial device or a meshtasticd host. The short name defaults to
-the long name's initials plus digits ("Node 3" -> N3).
-
-Only settings that differ are sent, one `--set` each: on firmware 2.7.15 a
-batched settings transaction never saves.
 """
 
 import os
