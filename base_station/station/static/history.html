@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Position History</title>
+<link rel="stylesheet" href="/static/styles/style.css">
+</head>
+<body>
+<h1>Position History</h1>
+<p><a href="/">Dashboard</a></p>
+<p>Node <select id="node"><option value="">All</option></select>
+   Last <select id="hours"><option>1</option><option>6</option><option selected>24</option></select> h</p>
+<table>
+  <thead><tr><th>Time</th><th>Node</th><th>Lat</th><th>Lon</th></tr></thead>
+  <tbody id="rows"></tbody>
+</table>
+<script>
+const names = {};
+
+async function draw() {
+    const q = new URLSearchParams({hours: hours.value});
+    if (node.value) q.set("node", node.value);
+    const pts = await (await fetch("/positions?" + q)).json();
+    rows.replaceChildren(...pts.reverse().map((p) => {  // newest first
+        const tr = document.createElement("tr");
+        for (const v of [new Date(p.received_at * 1000).toLocaleString(), names[p.node] || p.node,
+                         p.lat.toFixed(5), p.lon.toFixed(5)]) {
+            const td = document.createElement("td"); td.textContent = v; tr.append(td);
+        }
+        return tr;
+    }));
+}
+
+fetch("/nodes").then((r) => r.json()).then((d) => {
+    for (const n of d.nodes) {
+        names[n.node] = n.long_name || n.node;
+        node.add(new Option(names[n.node], n.node));
+    }
+    draw();
+});
+node.onchange = hours.onchange = draw;
+setInterval(draw, 30000);
+</script>
+</body>
+</html>
