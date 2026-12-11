@@ -1,13 +1,15 @@
 #!/bin/bash
 # Author: 9M2PJU - https://hamradio.my
 
-# One-shot init before supervisor starts: config, DB migrations, CA.
+# One-shot: generate config, run DB migrations, generate CA, then exit.
+# Called by entrypoint before supervisor starts all processes.
 set -euo pipefail
 
 export OTS_DATA_FOLDER="${OTS_DATA_FOLDER:-/data/ots}"
 CONFIG_FILE="${OTS_DATA_FOLDER}/config.yml"
 mkdir -p "${OTS_DATA_FOLDER}"
 
+# Generate config.yml from all OTS_* environment variables
 echo "Generating config.yml..."
 python3 << 'PYEOF'
 import os, yaml, secrets, string
@@ -15,11 +17,13 @@ import os, yaml, secrets, string
 config = {}
 for key, value in os.environ.items():
     if key.startswith("OTS_") or key in ("SQLALCHEMY_DATABASE_URI", "DEBUG", "SECRET_KEY", "SECURITY_PASSWORD_SALT"):
+        # Convert "True"/"False" strings to booleans
         if value.lower() == "true":
             value = True
         elif value.lower() == "false":
             value = False
         else:
+            # Convert numeric strings to int
             try:
                 value = int(value)
             except ValueError:
@@ -29,6 +33,7 @@ for key, value in os.environ.items():
                     pass
         config[key] = value
 
+# Set defaults if not provided
 config.setdefault("OTS_RABBITMQ_SERVER_ADDRESS", "rabbitmq")
 config.setdefault("OTS_RABBITMQ_USERNAME", "ots")
 config.setdefault("OTS_RABBITMQ_PASSWORD", "ots")
@@ -39,7 +44,11 @@ config.setdefault("OTS_DATA_FOLDER", "/data/ots")
 config_file = os.environ.get("OTS_DATA_FOLDER", "/data/ots") + "/config.yml"
 os.makedirs(os.path.dirname(config_file), exist_ok=True)
 
-# Keep existing secrets: regenerating them invalidates every password hash and session.
+# Preserve existing secret keys across restarts. These are used by Flask-Security
+# as a password pepper and by Flask for session signing - regenerating them on
+# every start invalidates all existing password hashes and sessions. Only
+# generate new random values when no value exists in either the environment or
+# the existing config.yml on disk.
 existing = {}
 if os.path.exists(config_file):
     with open(config_file) as f:
@@ -53,7 +62,11 @@ if not config.get("OTS_SECRET_KEY"):
 if not config.get("OTS_SECURITY_PASSWORD_SALT"):
     config["OTS_SECURITY_PASSWORD_SALT"] = secrets.token_hex(16)
 
-# Flask reads the unprefixed keys, which otherwise default to a new random value each start.
+# Flask (SECRET_KEY) and Flask-Security (SECURITY_PASSWORD_SALT) read the
+# non-prefixed config keys, which DefaultConfig defaults to a random value on
+# every import. Map the OTS_-prefixed values to the keys they actually read so
+# they are persisted in config.yml and loaded by app.config.from_file. Without
+# this, every restart generates a new pepper and breaks all password hashes.
 config["SECRET_KEY"] = config["OTS_SECRET_KEY"]
 config["SECURITY_PASSWORD_SALT"] = config["OTS_SECURITY_PASSWORD_SALT"]
 
@@ -61,7 +74,7 @@ with open(config_file, "w") as f:
     yaml.dump(config, f, default_flow_style=False)
 print(f"Config written to {config_file}")
 
-# Make OTS's Socket.IO broker URL use the RabbitMQ credentials.
+# Ensure OTS Socket.IO broker uses configured RabbitMQ credentials
 try:
     import opentakserver.app as ots_app
     import opentakserver.cot_parser.cot_parser as ots_cot
@@ -85,6 +98,7 @@ except Exception as e:
     print(f"Note: RabbitMQ Socket.IO patch check: {e}")
 PYEOF
 
+# Run DB migrations
 echo "Running DB migrations..."
 cd /data/ots
 python3 -c "
@@ -93,6 +107,7 @@ app = create_app(cli=False)
 print('Migrations complete')
 " 2>&1 || echo "Migration warning (will retry at runtime)"
 
+# Generate CA if needed
 if [ ! -f "${OTS_DATA_FOLDER}/ca/ca.pem" ]; then
   echo "Generating CA certs..."
   python3 -c "
@@ -103,12 +118,14 @@ import logging, yaml
 
 data_folder = os.environ.get('OTS_DATA_FOLDER', '/data/ots')
 
+# Load config
 config_file = os.path.join(data_folder, 'config.yml')
 config = {}
 if os.path.exists(config_file):
     with open(config_file) as f:
         config = yaml.safe_load(f) or {}
 
+# Fake app object
 class App:
     config = DefaultConfig.__dict__.copy()
     config.update(config)
