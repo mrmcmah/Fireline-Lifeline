@@ -20,7 +20,7 @@ No internet needed except for map tiles.
 Dashboard: http://127.0.0.1:8000. OpenTAKServer: http://127.0.0.1:8080.
 Ctrl+C stops everything. Click **Arm alarm sound** once so the browser can beep.
 
-![OpenTAKServer Webmap showing the wearable nodes](../docs/screenshots/OpenTAK.jpeg)
+<img src="../docs/screenshots/OpenTAK.jpeg" alt="OpenTAK Webmap" width="600">
 
 `up.sh` checks for Docker, `deployment/.env` and the MeshStick, starts
 OpenTAKServer (its RabbitMQ is the MQTT broker on :1883), then meshtasticd
@@ -42,7 +42,7 @@ OpenTAKServer (its RabbitMQ is the MQTT broker on :1883), then meshtasticd
 
 ## Dashboard
 
-![Station dashboard: map, node table, lost-node alarm and RETREAT button](../docs/screenshots/Dashboard.jpeg)
+<img src="../docs/screenshots/Dashboard.jpeg" alt="Station dashboard" width="600">
 
 | Feature | Behaviour |
 |---|---|
