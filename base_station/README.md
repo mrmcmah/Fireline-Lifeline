@@ -20,6 +20,8 @@ No internet needed except for map tiles.
 Dashboard: http://127.0.0.1:8000. OpenTAKServer: http://127.0.0.1:8080.
 Ctrl+C stops everything. Click **Arm alarm sound** once so the browser can beep.
 
+![OpenTAKServer Webmap showing the wearable nodes](../docs/screenshots/OpenTAK.jpeg)
+
 `up.sh` checks for Docker, `deployment/.env` and the MeshStick, starts
 OpenTAKServer (its RabbitMQ is the MQTT broker on :1883), then meshtasticd
 (:4403), then the dashboard. The first run creates `../.venv` and installs
@@ -40,6 +42,8 @@ OpenTAKServer (its RabbitMQ is the MQTT broker on :1883), then meshtasticd
 
 ## Dashboard
 
+![Station dashboard: map, node table, lost-node alarm and RETREAT button](../docs/screenshots/Dashboard.jpeg)
+
 | Feature | Behaviour |
 |---|---|
 | Node status | `live` < 10 min, `stale` after 10 min, `lost` after 15 min |
@@ -48,13 +52,12 @@ OpenTAKServer (its RabbitMQ is the MQTT broker on :1883), then meshtasticd
 | Remove node | ✕ hides a node until it's heard again (not while SOS is open) |
 | RETREAT | Bell-character channel message, max one per 10 s, no delivery receipt |
 
-`./retreat.sh ["message"]` sends a retreat without the dashboard.
 The server binds to `127.0.0.1` only; phones use OpenTAKServer / ATAK.
 
 ## Code layout
 
 ```
-up.sh, retreat.sh     Start everything / send a retreat
+up.sh                 Start everything
 deployment/           OpenTAKServer docker-compose and .env.example
 station/
   __main__.py         Entry point: radio, lost-node checker, GPS, web server
